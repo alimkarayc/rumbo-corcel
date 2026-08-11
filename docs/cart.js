@@ -159,6 +159,20 @@ document.addEventListener(
               El despacho se cotiza y confirma
               antes del pago.
             </p>
+            
+            <div
+  class="cart-personalization-notice"
+  data-cart-personalization-notice
+  hidden>
+  <strong>Productos personalizados</strong>
+  <p>
+    Producto personalizado, <b>sin derecho a retracto</b>.
+    La garantía legal se mantiene.
+    <a href="/cambios-devoluciones.html">
+      Ver Cambios y Devoluciones
+    </a>
+  </p>
+</div>
 
             <button
               class="cart-checkout"
@@ -221,6 +235,15 @@ document.addEventListener(
         ?.addEventListener(
           "click",
           handleCartAction
+        );
+        
+      document
+        .querySelector(
+          "[data-cart-content]"
+        )
+        ?.addEventListener(
+        "input",
+          handlePersonalizationInput_
         );
 
       document.addEventListener(
@@ -308,6 +331,9 @@ document.addEventListener(
       )
         .trim()
         .toUpperCase();
+        
+      const inventoryProduct =
+        inventory.get(sku) || null;
 
       const name =
         card.dataset.productName ||
@@ -368,15 +394,61 @@ document.addEventListener(
         existingProduct.quantity += 1;
         existingProduct.stock = stock;
         existingProduct.price = price;
+        
+        asegurarPersonalizaciones_(
+          existingProduct
+        );
       } else {
-        cart.push({
-          sku,
-          name,
-          price,
-          image,
-          stock,
-          quantity: 1
-        });
+        const newItem = {
+  sku,
+  name,
+  price,
+  image,
+  stock,
+  quantity: 1,
+
+  personalizacion:
+    Boolean(
+      inventoryProduct?.personalizacion
+    ),
+
+  minCaracteres:
+    Math.max(
+      0,
+      Number(
+        inventoryProduct?.minCaracteres
+      ) || 0
+    ),
+
+  maxCaracteres:
+    Number(
+      inventoryProduct?.maxCaracteres
+    ) > 0
+      ? Number(
+          inventoryProduct.maxCaracteres
+        )
+      : null,
+
+  componentesPersonalizables:
+    Array.isArray(
+      inventoryProduct
+        ?.componentesPersonalizables
+    )
+      ? inventoryProduct
+          .componentesPersonalizables
+      : [],
+
+  esKitVirtual:
+    Boolean(
+      inventoryProduct?.esKitVirtual
+    ),
+
+  personalizaciones: []
+};
+
+asegurarPersonalizaciones_(newItem);
+
+cart.push(newItem);
       }
 
       saveCart();
@@ -458,6 +530,32 @@ document.addEventListener(
 
           item.stock =
             available;
+            
+          item.personalizacion =
+              Boolean(product.personalizacion);
+
+          item.minCaracteres =
+              Math.max(
+                0,
+                Number(product.minCaracteres) || 0
+              );
+
+          item.maxCaracteres =
+              Number(product.maxCaracteres) > 0
+                  ? Number(product.maxCaracteres)
+                  : null;
+
+          item.componentesPersonalizables =
+            Array.isArray(
+              product.componentesPersonalizables
+            )
+            ? product.componentesPersonalizables
+          : [];
+
+          item.esKitVirtual =
+            Boolean(product.esKitVirtual);
+
+            asegurarPersonalizaciones_(item);
 
           if (
             item.quantity >
@@ -544,6 +642,8 @@ document.addEventListener(
       }
 
       product.quantity += 1;
+      
+      asegurarPersonalizaciones_(product);
 
       saveCart();
       renderCart();
@@ -561,6 +661,8 @@ document.addEventListener(
       }
 
       product.quantity -= 1;
+      
+      asegurarPersonalizaciones_(product);
 
       if (product.quantity <= 0) {
         removeProduct(sku);
@@ -598,6 +700,262 @@ document.addEventListener(
     }
 
 
+function asegurarPersonalizaciones_(item) {
+  if (!Array.isArray(item.personalizaciones)) {
+    item.personalizaciones = [];
+  }
+
+  while (
+    item.personalizaciones.length <
+    item.quantity
+  ) {
+    item.personalizaciones.push({});
+  }
+
+  if (
+    item.personalizaciones.length >
+    item.quantity
+  ) {
+    item.personalizaciones =
+      item.personalizaciones.slice(
+        0,
+        item.quantity
+      );
+  }
+}
+
+
+function obtenerCamposPersonalizacion_(item) {
+  if (!item.personalizacion) {
+    return [];
+  }
+
+  if (
+    item.esKitVirtual &&
+    Array.isArray(
+      item.componentesPersonalizables
+    ) &&
+    item.componentesPersonalizables.length
+  ) {
+    return item.componentesPersonalizables;
+  }
+
+  return [
+    {
+      sku: item.sku,
+      producto: item.name,
+      cantidad: 1,
+      minCaracteres:
+        item.minCaracteres || 3,
+      maxCaracteres:
+        item.maxCaracteres || null
+    }
+  ];
+}
+
+
+function renderPersonalizacion_(item) {
+  if (!item.personalizacion) {
+    return "";
+  }
+
+  asegurarPersonalizaciones_(item);
+
+  const campos =
+    obtenerCamposPersonalizacion_(item);
+
+  if (!campos.length) {
+    return "";
+  }
+
+  return `
+    <div class="cart-personalization">
+      <strong class="cart-personalization-title">
+        Personalización
+      </strong>
+
+      ${
+        item.esKitVirtual &&
+        campos.length > 1
+          ? `
+            <small class="cart-personalization-help">
+              Personaliza al menos uno de los
+              productos de cuero.
+            </small>
+          `
+          : `
+            <small class="cart-personalization-help">
+              Personalización obligatoria.
+            </small>
+          `
+      }
+
+      ${Array.from(
+        { length: item.quantity },
+        (_, unidadIndex) => {
+          const unidad =
+            item.personalizaciones[
+              unidadIndex
+            ] || {};
+
+          return `
+            <div
+              class="cart-personalization-unit">
+
+              ${
+                item.quantity > 1
+                  ? `
+                    <span
+                      class="cart-personalization-unit-title">
+                      Unidad ${unidadIndex + 1}
+                    </span>
+                  `
+                  : ""
+              }
+
+              ${campos
+                .map((campo) => {
+                  const key =
+                    String(campo.sku)
+                      .trim()
+                      .toUpperCase();
+
+                  const valor =
+                    String(
+                      unidad[key] || ""
+                    );
+
+                  const min =
+                    Math.max(
+                      1,
+                      Number(
+                        campo.minCaracteres
+                      ) || 3
+                    );
+
+                  const max =
+                    Number(
+                      campo.maxCaracteres
+                    ) > 0
+                      ? Number(
+                          campo.maxCaracteres
+                        )
+                      : null;
+
+                  return `
+                    <label
+                      class="cart-personalization-field">
+
+                      <span>
+                        ${escapeHtml(
+                          campo.producto
+                        )}
+                      </span>
+
+                      <input
+                        type="text"
+                        value="${escapeHtml(valor)}"
+                        data-personalization-input
+                        data-sku="${escapeHtml(
+                          item.sku
+                        )}"
+                        data-unit="${unidadIndex}"
+                        data-component="${escapeHtml(
+                          key
+                        )}"
+                        data-min="${min}"
+                        ${
+                          max
+                            ? `maxlength="${max}"`
+                            : ""
+                        }
+                        placeholder="Ej.: CYL"
+                        autocomplete="off">
+
+                      <small>
+                        Mínimo ${min} caracteres
+                        · A-Z · 0-9
+                        · sin Ñ, tildes ni símbolos
+                        ${
+                          max
+                            ? ` · máximo ${max}`
+                            : ""
+                        }
+                      </small>
+                    </label>
+                  `;
+                })
+                .join("")}
+            </div>
+          `;
+        }
+      ).join("")}
+    </div>
+  `;
+}
+
+
+function handlePersonalizationInput_(event) {
+  const input =
+    event.target.closest(
+      "[data-personalization-input]"
+    );
+
+  if (!input) {
+    return;
+  }
+
+  const sku =
+    String(input.dataset.sku || "")
+      .trim()
+      .toUpperCase();
+
+  const component =
+    String(
+      input.dataset.component || ""
+    )
+      .trim()
+      .toUpperCase();
+
+  const unit =
+    Math.max(
+      0,
+      Number(input.dataset.unit) || 0
+    );
+
+  const item =
+    cart.find(
+      (product) =>
+        product.sku === sku
+    );
+
+  if (!item) {
+    return;
+  }
+
+  asegurarPersonalizaciones_(item);
+
+  /*
+   * Mayúsculas y solamente A-Z / 0-9.
+   */
+  const limpio =
+    String(input.value || "")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "");
+
+  input.value = limpio;
+
+  item.personalizaciones[unit] =
+    item.personalizaciones[unit] || {};
+
+  item.personalizaciones[unit][
+    component
+  ] = limpio;
+
+  saveCart();
+}
+
+
     /* =====================================================
        MOSTRAR CARRITO
        ===================================================== */
@@ -627,6 +985,21 @@ document.addEventListener(
         document.querySelector(
           "[data-cart-clear]"
         );
+        
+      const personalizationNotice =
+        document.querySelector(
+          "[data-cart-personalization-notice]"
+        );
+        
+        const hasPersonalizedProducts =
+  cart.some(
+    (item) => item.personalizacion
+  );
+
+if (personalizationNotice) {
+  personalizationNotice.hidden =
+    !hasPersonalizedProducts;
+}
 
       if (
         !content ||
@@ -782,13 +1155,15 @@ document.addEventListener(
               </div>
 
               <small class="cart-item-stock">
-                Máximo disponible:
-                ${item.stock}
-              </small>
+  Máximo disponible:
+  ${item.stock}
+</small>
 
-            </div>
+${renderPersonalizacion_(item)}
 
-          </article>
+</div>
+
+</article>
           `
         )
         .join("");
@@ -921,10 +1296,39 @@ document.addEventListener(
                 ),
 
               quantity:
-                Math.max(
-                  1,
-                  Number(item.quantity) || 1
-                )
+  Math.max(
+    1,
+    Number(item.quantity) || 1
+  ),
+
+personalizacion:
+  Boolean(item.personalizacion),
+
+minCaracteres:
+  Math.max(
+    0,
+    Number(item.minCaracteres) || 0
+  ),
+
+maxCaracteres:
+  Number(item.maxCaracteres) > 0
+    ? Number(item.maxCaracteres)
+    : null,
+
+componentesPersonalizables:
+  Array.isArray(
+    item.componentesPersonalizables
+  )
+    ? item.componentesPersonalizables
+    : [],
+
+esKitVirtual:
+  Boolean(item.esKitVirtual),
+
+personalizaciones:
+  Array.isArray(item.personalizaciones)
+    ? item.personalizaciones
+    : []
             })
           );
 

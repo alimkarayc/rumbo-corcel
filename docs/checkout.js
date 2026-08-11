@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     turnstileSiteKey: "0x4AAAAAAEEIY8C7n9zxx6Bt",
     cartStorageKey: "rumboCorcelCartV2",
     reservationStorageKey: "rumboCorcelReservaV1",
-    requestTimeoutMs: 45000,
+    requestTimeoutMs: 90000,
 
     pickupAddress:
       "Aranjuez Pte. 399, 8700585 Quilicura, Región Metropolitana",
@@ -220,6 +220,190 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+function obtenerCamposPersonalizacion_(item) {
+  if (!item?.personalizacion) {
+    return [];
+  }
+
+  if (
+    item.esKitVirtual &&
+    Array.isArray(item.componentesPersonalizables) &&
+    item.componentesPersonalizables.length
+  ) {
+    return item.componentesPersonalizables;
+  }
+
+  return [
+    {
+      sku: item.sku,
+      producto: item.name,
+      minCaracteres:
+        Math.max(
+          1,
+          Number(item.minCaracteres) || 3
+        ),
+      maxCaracteres:
+        Number(item.maxCaracteres) > 0
+          ? Number(item.maxCaracteres)
+          : null
+    }
+  ];
+}
+
+
+function validarPersonalizacionesCarrito_(cart) {
+  for (const item of cart) {
+    if (!item.personalizacion) {
+      continue;
+    }
+
+    const campos =
+      obtenerCamposPersonalizacion_(item);
+
+    if (!campos.length) {
+      return {
+        ok: false,
+        error:
+          `No pudimos cargar la personalización de ${item.name}.`
+      };
+    }
+
+    const unidades =
+      Array.isArray(item.personalizaciones)
+        ? item.personalizaciones
+        : [];
+
+    for (
+      let unidadIndex = 0;
+      unidadIndex < item.quantity;
+      unidadIndex += 1
+    ) {
+      const unidad =
+        unidades[unidadIndex] || {};
+
+      let cantidadValidas = 0;
+
+      for (const campo of campos) {
+        const key =
+          String(campo.sku || "")
+            .trim()
+            .toUpperCase();
+
+        const valor =
+          String(unidad[key] || "")
+            .trim()
+            .toUpperCase();
+
+        if (!valor) {
+          continue;
+        }
+
+        if (!/^[A-Z0-9]+$/.test(valor)) {
+          return {
+            ok: false,
+            error:
+              `La personalización de ${campo.producto} solo puede contener letras A-Z y números 0-9.`
+          };
+        }
+
+        const min =
+          Math.max(
+            1,
+            Number(campo.minCaracteres) || 3
+          );
+
+        const max =
+          Number(campo.maxCaracteres) > 0
+            ? Number(campo.maxCaracteres)
+            : null;
+
+        if (valor.length < min) {
+          return {
+            ok: false,
+            error:
+              `La personalización de ${campo.producto} debe tener al menos ${min} caracteres.`
+          };
+        }
+
+        if (
+          max &&
+          valor.length > max
+        ) {
+          return {
+            ok: false,
+            error:
+              `La personalización de ${campo.producto} permite como máximo ${max} caracteres.`
+          };
+        }
+
+        cantidadValidas += 1;
+      }
+
+      /*
+       * Producto individual:
+       * su único campo es obligatorio.
+       *
+       * Kit:
+       * al menos uno de sus productos
+       * de cuero debe personalizarse.
+       */
+      if (cantidadValidas === 0) {
+        return {
+          ok: false,
+          error:
+            item.esKitVirtual
+              ? `Debes personalizar al menos un producto de cuero del kit "${item.name}".`
+              : `Debes ingresar la personalización de "${item.name}".`
+        };
+      }
+    }
+  }
+
+  return {
+    ok: true,
+    error: ""
+  };
+}
+
+
+function prepararPersonalizacionesParaEnvio_(item) {
+  if (
+    !item.personalizacion ||
+    !Array.isArray(item.personalizaciones)
+  ) {
+    return [];
+  }
+
+  return item.personalizaciones.map(
+    (unidad) => {
+      const resultado = {};
+
+      Object.entries(
+        unidad || {}
+      ).forEach(
+        ([sku, valor]) => {
+          const limpio =
+            String(valor || "")
+              .trim()
+              .toUpperCase()
+              .replace(/[^A-Z0-9]/g, "");
+
+          if (limpio) {
+            resultado[
+              String(sku)
+                .trim()
+                .toUpperCase()
+            ] = limpio;
+          }
+        }
+      );
+
+      return resultado;
+    }
+  );
+}
+
+
   function installCheckoutInterception() {
     document.addEventListener(
       "click",
@@ -249,15 +433,26 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
-        const cart = loadCart();
+const cart = loadCart();
 
-        if (cart.length === 0) {
-          showCartToast("Tu carrito está vacío.");
-          return;
-        }
+if (cart.length === 0) {
+  showCartToast("Tu carrito está vacío.");
+  return;
+}
 
-        showCheckoutForm();
-        openCheckout();
+const validacionPersonalizacion =
+  validarPersonalizacionesCarrito_(cart);
+
+if (!validacionPersonalizacion.ok) {
+  showCartToast(
+    validacionPersonalizacion.error
+  );
+
+  return;
+}
+
+showCheckoutForm();
+openCheckout();
       },
       true
     );
@@ -277,6 +472,17 @@ document.addEventListener("DOMContentLoaded", () => {
       showError("Tu carrito está vacío.");
       return;
     }
+    
+    const validacionPersonalizacion =
+  validarPersonalizacionesCarrito_(cart);
+
+if (!validacionPersonalizacion.ok) {
+  showError(
+    validacionPersonalizacion.error
+  );
+
+  return;
+}
     
     if (!turnstileToken) {
   showError(
@@ -298,6 +504,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const formData = new FormData(form);
+    const whatsapp = String(
+  formData.get("whatsapp") || ""
+).trim();
+
+const digitosWhatsapp = whatsapp.replace(/\D/g, "");
+
+const formatoWhatsappValido =
+  /^\+?[0-9\s()-]+$/.test(whatsapp);
+
+if (
+  !formatoWhatsappValido ||
+  digitosWhatsapp.length < 8 ||
+  digitosWhatsapp.length > 15
+) {
+  showError(
+    "Ingresa un número de WhatsApp válido. Ejemplo: +56 9 1234 5678."
+  );
+  
+  form
+    .querySelector('input[name="whatsapp"]')
+    ?.focus();
+
+  return;
+}
 
     const tipoEntrega = String(
       formData.get("tipoEntrega") || "Retiro"
@@ -377,9 +607,25 @@ document.addEventListener("DOMContentLoaded", () => {
       entrega: pendingDeliveryData,
 
       items: cart.map((item) => ({
-        sku: String(item.sku || "").trim().toUpperCase(),
-        cantidad: Math.max(1, Number(item.quantity) || 1)
-      }))
+  sku:
+    String(item.sku || "")
+      .trim()
+      .toUpperCase(),
+
+  cantidad:
+    Math.max(
+      1,
+      Number(item.quantity) || 1
+    ),
+
+  personalizacion:
+    Boolean(item.personalizacion),
+
+  personalizaciones:
+    prepararPersonalizacionesParaEnvio_(
+      item
+    )
+}))
     };
 
     pendingAction = "crearReserva";
@@ -430,19 +676,20 @@ document.addEventListener("DOMContentLoaded", () => {
 function isTrustedAppsScriptOrigin(origin) {
   try {
     const url = new URL(origin);
+    const hostname = url.hostname;
 
-    const trustedHostname =
-      url.hostname === "script.google.com" ||
-      url.hostname.endsWith(
-        ".script.googleusercontent.com"
-      ) ||
-      url.hostname.endsWith(
-        ".scriptmac.googleusercontent.com"
-      );
+    if (url.protocol !== "https:") {
+      return false;
+    }
 
     return (
-      url.protocol === "https:" &&
-      trustedHostname
+      hostname === "script.google.com" ||
+      hostname === "script.googleusercontent.com" ||
+      hostname === "scriptmac.googleusercontent.com" ||
+      hostname.endsWith(".script.googleusercontent.com") ||
+      hostname.endsWith("-script.googleusercontent.com") ||
+      hostname.endsWith(".scriptmac.googleusercontent.com") ||
+      hostname.endsWith("-scriptmac.googleusercontent.com")
     );
   } catch (_error) {
     return false;
@@ -450,15 +697,19 @@ function isTrustedAppsScriptOrigin(origin) {
 }
 
 
-
 function handleAppsScriptMessage(event) {
+  console.log(
+    "Mensaje recibido desde Apps Script:",
+    event.origin,
+    event.data
+  );
+
   const response = event.data;
 
   if (
     !response ||
     typeof response !== "object" ||
-    response.tipo !==
-      "rumbo-reserva-respuesta" ||
+    response.tipo !== "rumbo-reserva-respuesta" ||
     typeof response.ok !== "boolean"
   ) {
     return;
@@ -468,81 +719,76 @@ function handleAppsScriptMessage(event) {
     return;
   }
 
-    if (
-      !isTrustedAppsScriptOrigin(
-        event.origin
-      ) 
-    ) {
+  if (!isTrustedAppsScriptOrigin(event.origin)) {
     console.warn(
       "Respuesta de reserva bloqueada:",
-        event.origin
-      );
-
-    return; 
-    }
+      event.origin
+    );
+    return;
+  }
 
   window.clearTimeout(requestTimeout);
 
-    const action = pendingAction;
-    pendingAction = "";
+  const action = pendingAction;
+  pendingAction = "";
 
-    if (action === "informarTransferencia") {
-      setTransferPendingState(false);
+  if (action === "informarTransferencia") {
+    setTransferPendingState(false);
 
-      if (!response.ok) {
-        if (response.reservaVencida) {
-          removeActiveReservation();
-          renderExpiredReservation();
-          return;
-        }
-
-        showError(
-          response.error ||
-          "No fue posible registrar la transferencia."
-        );
+    if (!response.ok) {
+      if (response.reservaVencida) {
+        removeActiveReservation();
+        renderExpiredReservation();
         return;
       }
 
-      const currentReservation =
-        loadStoredReservationWithoutExpiryCheck() || {};
-
-      const updatedReservation = {
-        ...currentReservation,
-        ...response,
-        estado: "Pago informado",
-        savedAt: new Date().toISOString()
-      };
-
-      saveActiveReservation(updatedReservation);
-      showPaymentReportedScreen(updatedReservation);
-      return;
-    }
-
-    setPendingState(false);
-
-    if (!response.ok) {
       showError(
         response.error ||
-        "No fue posible crear la reserva."
+        "No fue posible registrar la transferencia."
       );
       return;
     }
 
-    const reservation = {
+    const currentReservation =
+      loadStoredReservationWithoutExpiryCheck() || {};
+
+    const updatedReservation = {
+      ...currentReservation,
       ...response,
-      entrega:
-        response.entrega ||
-        pendingDeliveryData ||
-        null,
+      estado: "Pago informado",
       savedAt: new Date().toISOString()
     };
 
-    pendingDeliveryData = null;
-
-    saveActiveReservation(reservation);
-    clearVisibleCart();
-    showTransferScreen(reservation);
+    saveActiveReservation(updatedReservation);
+    showPaymentReportedScreen(updatedReservation);
+    return;
   }
+
+  setPendingState(false);
+
+  if (!response.ok) {
+    showError(
+      response.error ||
+      "No fue posible crear la reserva."
+    );
+    return;
+  }
+
+  const reservation = {
+    ...response,
+    entrega:
+      response.entrega ||
+      pendingDeliveryData ||
+      null,
+    savedAt: new Date().toISOString()
+  };
+
+  pendingDeliveryData = null;
+
+  saveActiveReservation(reservation);
+  clearVisibleCart();
+  showTransferScreen(reservation);
+}
 
   function showCheckoutForm() {
     window.clearInterval(countdownTimer);
@@ -1158,7 +1404,7 @@ function handleAppsScriptMessage(event) {
           maxlength="120"
           autocomplete="name"
           data-transfer-holder
-          placeholder="Ej.: Camila Herrera"
+          placeholder="Ej.: Miguel O'Hara"
           required>
       </label>
 

@@ -1,146 +1,203 @@
 ---
 title: "Cambios, Devoluciones y Garantía – Rumbo Corcel"
-description: "Conoce cómo solicitar retracto, cambios, devoluciones y garantía legal por compras realizadas en Rumbo Corcel."
+description: "Conoce las condiciones de retracto, devoluciones, productos personalizados, garantía legal y problemas de despacho en Rumbo Corcel."
 lang: es
 ---
 
-::: {.legal-page}
-::: {.legal-card}
+:::: legal-page
+::: legal-card
+<p class="legal-updated">
 
-<p class="legal-updated">Última actualización: 1 de agosto de 2026</p>
+Última actualización: 11 de agosto de 2026
+
+</p>
 
 # Cambios, Devoluciones, Retracto y Garantía
 
-Esta política explica cómo solicitar retracto, cambio, devolución o garantía respecto de productos comprados en Rumbo Corcel.
+Esta política explica las condiciones aplicables a retractos, devoluciones, productos personalizados, garantía legal, errores de despacho y problemas ocurridos durante el transporte de productos comprados en Rumbo Corcel.
 
 ## 1. Identificación y contacto
 
-**Nombre de fantasía:** Rumbo Corcel  
-**Responsable legal o razón social:** Luis Cuevas  
-**Domicilio legal o comercial:** Aranjuez Pte. 399, 8700585 Quilicura, Región Metropolitana
-**Correo:** [rumbocorcel@gmail.com](mailto:rumbocorcel@gmail.com)  
+**Nombre de fantasía:** Rumbo Corcel\
+**Responsable de la tienda:** Luis Cuevas\
+**Correo:** [rumbocorcel\@gmail.com](mailto:rumbocorcel@gmail.com)\
 **WhatsApp:** [Contactar](https://wa.me/message/5PEO6Z2GUZLNP1)
 
-## 2. Derecho a retracto
+## 2. Derecho a retracto en compras por internet
 
-La persona compradora puede solicitar el retracto de una compra realizada por internet dentro de los **10 días corridos siguientes a la recepción del producto**, sin necesidad de indicar una causa, cuando legalmente corresponda.
+Cuando legalmente corresponda, la persona compradora podrá ejercer el **derecho a retracto dentro de los 10 días corridos siguientes a la recepción del producto (NO PERSONALIZADO)**, sin necesidad de indicar una causa.
 
-Para ejercerlo:
+Para solicitarlo:
 
-1. Escribe a `rumbocorcel@gmail.com` dentro del plazo.
-2. Indica el código del pedido.
-3. Señala tu nombre y los productos que deseas devolver.
-4. Adjunta fotografías del estado del producto y su embalaje.
-5. Espera instrucciones antes de realizar el envío o entrega.
+1.  Escribe a `rumbocorcel@gmail.com` dentro del plazo aplicable.
+2.  Indica el código del pedido y nombre de la persona compradora.
+3.  Señala el producto o pedido respecto del cual solicitas el retracto.
+4.  Adjunta fotografías del estado actual del producto y, cuando corresponda, de su embalaje.
+5.  Espera las instrucciones de Rumbo Corcel antes de realizar cualquier envío o entrega.
 
-El producto deberá:
+Para ejercer el retracto, el producto no deberá haber sido utilizado ni deteriorado por un hecho imputable a la persona compradora. Cuando corresponda, deberán restituirse en buen estado sus elementos originales de embalaje, etiquetas, accesorios y elementos de protección, o su valor previamente informado en los casos permitidos por la normativa.
 
-- No haber sido usado.
-- Mantenerse en buen estado.
-- Conservar embalajes, etiquetas, accesorios y elementos de protección.
-- Poder ser revisado por Rumbo Corcel.
+En el caso de mates, bombillas y accesorios relacionados con alimentos o bebidas, se considerará uso, entre otros, haberlos utilizado, curado, lavado, mojado, intervenido o alterado más allá de una inspección razonable.
 
-El deterioro atribuible al consumidor puede impedir el retracto.
+La falta de envío de la confirmación escrita de la contratación podrá producir los efectos que establezca la legislación vigente respecto del plazo de retracto.
 
-## 3. Exclusiones permitidas por la ley
+## 3. Productos excluidos del derecho a retracto
 
-El retracto puede excluirse únicamente en los casos permitidos por la ley, por ejemplo:
+El derecho a retracto no procederá en aquellos casos excepcionalmente excluidos por la legislación vigente, entre ellos, cuando corresponda:
 
-- Productos personalizados según especificaciones del cliente.
-- Productos que puedan deteriorarse o caducar con rapidez.
-- Bienes de uso personal o higiene sellados cuando el sello haya sido abierto.
-- Otros casos expresamente autorizados por la normativa.
+- Bienes que, por su naturaleza y después de haber sido utilizados más allá de su inspección, no puedan volver a comercializarse en las condiciones originalmente ofrecidas.
+- Bienes que puedan deteriorarse o caducar con rapidez en los términos establecidos por la normativa.
+- Bienes confeccionados, elaborados o **intervenidos, en todo o parte, de acuerdo con las especificaciones solicitadas por la persona compradora**.
+- Bienes de uso personal o higiene sellados, cuando su sello de seguridad haya sido abierto o retirado y ello genere un riesgo para la salud o higiene.
+- Otros casos expresamente contemplados por la legislación vigente.
 
-Cualquier exclusión deberá informarse de forma clara, destacada y antes de la compra.
+Cuando un producto esté excluido del derecho a retracto, Rumbo Corcel informará esta circunstancia **antes de la compra y del pago**, de manera clara y destacada, en el lugar o momento en que se informen su precio y características.
 
-La exclusión del retracto **no elimina la garantía legal** por fallas.
+La exclusión del derecho a retracto **no elimina ni limita la garantía legal** ni los derechos que correspondan cuando Rumbo Corcel haya incumplido lo ofrecido o las especificaciones solicitadas.
 
-## 4. Yerba y productos sellados
+## 4. Productos y kits personalizados
 
-La yerba y otros alimentos deben devolverse cerrados, sin daños y con su sello o envase original intacto.
+Se considera personalizado todo producto que haya sido elaborado o intervenido, total o parcialmente, siguiendo instrucciones específicas de la persona compradora, por ejemplo:
 
-Si el envase fue abierto o perdió sus condiciones de seguridad, la solicitud será evaluada según la naturaleza del producto y la normativa aplicable.
+- Nombre, iniciales, frase, logotipo o diseño incorporado al cuero de un mate.
+- Nombre, iniciales, frase, logotipo o diseño incorporado a una matera.
+- Modificaciones, grabados o intervenciones solicitadas especialmente para un pedido.
 
-## 5. Mates, bombillas y artículos de uso personal
+Los productos personalizados se encuentran excluidos del derecho a retracto cuando se cumplan las condiciones legales para ello y esta exclusión haya sido informada antes de la compra.
 
-Para ejercer retracto respecto de un mate, bombilla u otro artículo que entra en contacto con la boca o alimentos, el producto no debe haber sido usado, curado, lavado ni alterado.
+### Kits personalizados
 
-Esto no afecta el derecho a reclamar por fallas de fabricación o incumplimiento de lo ofrecido.
+Cuando Rumbo Corcel ofrezca un **kit personalizado como una única unidad comercial, con un solo producto o SKU y un precio conjunto**, la personalización de uno o más de sus componentes será informada antes del pago como una característica del kit personalizado.
 
-## 6. Garantía legal
+Por ejemplo, un kit compuesto por matera, mate, bombilla y yerba podrá comercializarse como una sola unidad, aunque la matera y/o el mate sean personalizados con el nombre solicitado por la persona compradora.
 
-Cuando un producto presenta una falla, no es apto para su uso normal, no cumple lo informado o fue entregado de forma distinta a lo ofrecido, la persona consumidora puede ejercer la garantía legal dentro de los **seis meses siguientes a la recepción**.
+En estos casos, Rumbo Corcel no ofrece retractos parciales de componentes individuales del kit como si hubieran sido adquiridos por separado. Esta regla comercial no limita los derechos que correspondan por garantía legal, errores de despacho o incumplimiento de las especificaciones solicitadas.
 
-Cuando corresponda, puede elegir entre:
+Si la personalización realizada **no coincide con lo pedido por la persona compradora**, la exclusión por personalización no podrá utilizarse para impedir los derechos que legalmente correspondan.
+
+## 5. Yerba y otros alimentos
+
+La yerba y otros alimentos deberán mantenerse cerrados, sin uso, sin contaminación, sin humedad y con su envase o sello original intacto cuando se pretenda ejercer un derecho que legalmente exija dichas condiciones.
+
+Un envase abierto, roto, contaminado, mojado o manipulado puede impedir que el producto vuelva a comercializarse y será evaluado conforme a la naturaleza del producto y a la normativa aplicable.
+
+Esto no limita los derechos de la persona compradora cuando el producto haya llegado abierto, roto, mojado, contaminado o en malas condiciones por una causa no imputable a ella.
+
+## 6. Mates, bombillas y artículos de uso personal
+
+Para ejercer el retracto respecto de un mate, bombilla u otro artículo que entre en contacto con la boca, alimentos o bebidas, el producto no deberá haber sido usado, curado, lavado ni alterado más allá de una inspección razonable.
+
+Esta condición no limita el derecho a reclamar cuando el producto presente una falla, no corresponda a lo comprado o exista otro incumplimiento imputable a Rumbo Corcel.
+
+## 7. No realizamos cambios comerciales por gusto
+
+Rumbo Corcel **no ofrece una política general de cambios comerciales por gusto, preferencia de color, modelo, material, tamaño o cambio de opinión**, salvo que Rumbo Corcel decida ofrecer voluntariamente una solución especial en un caso particular.
+
+Lo anterior no limita ni reemplaza el derecho a retracto cuando legalmente corresponda, la garantía legal ni los derechos derivados de un producto equivocado, faltante o de cualquier otro incumplimiento imputable a Rumbo Corcel.
+
+## 8. Garantía legal
+
+Cuando un producto nuevo presenta una falla, no es apto para su uso normal, no cumple lo informado, no corresponde a las especificaciones convenidas o se configura alguna otra causal establecida por la legislación vigente, la persona consumidora podrá ejercer la garantía legal dentro del **plazo legal aplicable, actualmente de seis meses desde la recepción del producto**.
+
+Cuando corresponda, la persona consumidora podrá optar entre las alternativas que contemple la legislación, tales como:
 
 - Reparación gratuita.
 - Cambio del producto.
-- Devolución del dinero.
+- Devolución de la cantidad pagada.
 
-La garantía legal no puede condicionarse a conservar embalajes originales.
+El ejercicio de la garantía legal no podrá condicionarse a conservar el embalaje original del producto.
 
-## 7. Variaciones normales de productos artesanales
+## 9. Variaciones normales de productos artesanales y materiales naturales
 
-En productos artesanales o elaborados con materiales naturales pueden existir variaciones de color, veta, forma, textura, medidas o terminación.
+Los mates, productos de cuero, calabazas y otros artículos artesanales o elaborados con materiales naturales pueden presentar variaciones razonables de color, veta, textura, forma, tamaño, espesor, costuras, terminaciones u otras características propias del material y del proceso de elaboración.
 
-Estas variaciones no constituyen por sí solas una falla si el producto conserva su funcionalidad y coincide razonablemente con la descripción.
+Estas variaciones no constituyen por sí solas una falla cuando el producto mantiene su funcionalidad y coincide razonablemente con la descripción, fotografías y características informadas al momento de la compra.
 
-## 8. Daños durante el transporte
+Esta sección no cubre daños, roturas, desprendimientos, humedad, deformaciones graves ni diferencias sustanciales respecto de lo ofrecido.
 
-Si el paquete llega abierto, golpeado, mojado o con señales de daño:
+## 10. Producto equivocado, personalización incorrecta o faltantes
 
-1. Fotografía el embalaje antes de abrirlo.
-2. Fotografía la etiqueta de transporte.
-3. Guarda el embalaje y todos sus elementos.
-4. Informa el problema lo antes posible.
-5. Adjunta el número de orden de Blue Express y fotografías del producto.
+Si Rumbo Corcel envía un producto diferente al adquirido, una variante distinta a la solicitada, una personalización incorrecta o falta algún componente del pedido, la persona compradora deberá comunicarse con nosotros para coordinar la solución correspondiente.
 
-Rumbo Corcel realizará las gestiones que correspondan sin limitar los derechos del consumidor.
+Ejemplos:
 
-## 9. Producto equivocado o faltante
+- Se compró un mate café y se recibió uno negro.
+- Se compró un mate de acero inoxidable y se recibió uno de calabaza.
+- El nombre solicitado fue escrito o grabado de manera distinta.
+- El pedido incluía una bombilla y esta no fue recibida.
 
-Si recibes un producto distinto o falta una unidad:
+Para facilitar la revisión, solicitaremos el código del pedido y fotografías del contenido recibido. Rumbo Corcel asumirá la gestión que corresponda cuando el error sea imputable a nosotros, sin trasladar al comprador costos derivados de nuestro propio error cuando legalmente no corresponda hacerlo.
 
-1. No uses el producto recibido por error.
-2. Comunícate con Rumbo Corcel.
-3. Envía fotografías del contenido del paquete.
-4. Indica el código del pedido.
+## 11. Envíos mediante Blue Express
 
-## 10. Procedimiento de devolución
+Los pedidos con despacho se envían actualmente mediante **Blue Express**, normalmente bajo modalidad de envío por pagar, salvo que se informe una condición distinta antes de la compra.
 
-No envíes productos sin coordinación previa.
+El costo del transporte podrá ser pagado por la persona compradora de acuerdo con la modalidad informada. El hecho de que el despacho sea pagado por el comprador **no elimina los derechos que legalmente le correspondan respecto de la compra**.
 
-Una vez aceptada la solicitud, Rumbo Corcel informará:
+Rumbo Corcel prepara y embala los pedidos procurando proteger adecuadamente los productos durante el transporte. También podrá conservar registros fotográficos o audiovisuales del estado de los productos y del embalaje antes de entregar el pedido al transportista.
+
+## 12. Paquetes dañados, mojados, abiertos, con faltantes o extraviados
+
+Si un pedido llega **abierto, mojado, húmedo, golpeado, roto, manipulado, con productos dañados o faltantes**, o si el paquete no es entregado, comunícate con Rumbo Corcel lo antes posible.
+
+Para ayudarnos a gestionar rápidamente el caso con el transportista, recomendamos informar el problema **idealmente dentro de las primeras 48 horas desde la recepción**, enviando:
+
+1.  Código del pedido.
+2.  Número de seguimiento u orden de transporte.
+3.  Fotografías del paquete antes de desechar el embalaje.
+4.  Fotografías de la etiqueta de transporte.
+5.  Fotografías o video de los productos y daños observados.
+6.  Descripción de cualquier producto faltante.
+
+Si el paquete se encuentra mojado, abierto o gravemente dañado, solicitamos fotografiar su estado antes de retirar o manipular los productos, siempre que ello sea posible.
+
+El plazo de 48 horas indicado anteriormente es una **recomendación operativa para facilitar y acelerar el reclamo frente al transportista** y no pretende reducir, reemplazar ni extinguir los derechos que la legislación otorgue a la persona consumidora.
+
+Rumbo Corcel evaluará los antecedentes, gestionará el reclamo ante Blue Express cuando corresponda y coordinará con la persona compradora la solución aplicable al caso. Los derechos del comprador frente a Rumbo Corcel no dependerán exclusivamente de que Blue Express acepte o pague una indemnización al remitente.
+
+## 13. Cobertura de transporte y pedidos de mayor valor
+
+Rumbo Corcel podrá declarar el contenido y valor de sus envíos y utilizar las coberturas de riesgo ofrecidas por Blue Express cuando corresponda.
+
+Para pedidos de mayor valor, Rumbo Corcel podrá contratar cobertura de transporte adicional de acuerdo con las condiciones vigentes del transportista. Estas coberturas forman parte de la relación entre Rumbo Corcel y la empresa de transporte. **No sustituyen ni limitan los derechos de la persona compradora**.
+
+## 14. Soluciones comerciales adicionales
+
+En determinadas situaciones, Rumbo Corcel podrá ofrecer voluntariamente una solución comercial adicional, por ejemplo:
+
+- Que la persona compradora conserve un producto con un daño o detalle aceptable para ella y reciba un **25% de descuento en una próxima compra**, junto con **envío gratuito** en dicha compra, sujeto a las condiciones informadas al momento de ofrecer el beneficio.
+
+Esta alternativa será siempre **voluntaria para la persona compradora** y solo procederá si ambas partes la aceptan expresamente.
+
+Una solución comercial adicional no sustituye ni restringe el derecho a retracto, la garantía legal ni cualquier otro derecho que legalmente corresponda. Si existe un derecho legal a devolución de dinero, Rumbo Corcel no aplicará unilateralmente descuentos, retenciones o porcentajes de devolución inferiores a los exigidos por la normativa.
+
+## 15. Procedimiento de devolución
+
+No envíes productos de regreso sin coordinación previa con Rumbo Corcel.
+
+Una vez revisada la solicitud, informaremos:
 
 - Dirección o modalidad de devolución.
 - Datos necesarios para identificar el envío.
-- Forma de revisión.
-- Responsabilidad por el costo de transporte según la causa y la normativa aplicable.
-- Forma y plazo de la solución.
+- Forma de revisión del producto.
+- Responsabilidad por los costos de transporte según la causa de la devolución y la normativa aplicable.
+- Solución y pasos siguientes.
 
-## 11. Devolución de dinero
+Cuando la devolución se origine en un error de Rumbo Corcel, un producto equivocado, un incumplimiento de las especificaciones o una falla cubierta por la legislación, los costos se determinarán respetando los derechos que correspondan a la persona consumidora.
 
-Cuando corresponda:
+## 16. Devolución de dinero
 
-- Se solicitarán datos suficientes para realizar la transferencia.
-- La devolución se realizará a la persona que efectuó el pago, salvo verificación distinta.
-- Rumbo Corcel no solicitará claves bancarias.
-- El reembolso se efectuará a la mayor brevedad y dentro del plazo legal aplicable.
+Cuando legalmente corresponda una devolución de dinero:
 
-## 12. Cambios voluntarios
+- Se solicitarán únicamente los datos necesarios para efectuar el reembolso.
+- El reembolso se realizará a la persona que efectuó el pago, salvo que se verifique una situación distinta.
+- Rumbo Corcel nunca solicitará claves bancarias, contraseñas ni códigos de seguridad.
+- No se aplicarán unilateralmente penalizaciones o retenciones que reduzcan una devolución exigida por la legislación.
+- La devolución se efectuará a la mayor brevedad posible y dentro del plazo legal aplicable.
 
-Rumbo Corcel podrá aceptar cambios voluntarios de productos sin falla cuando:
+## 17. Antecedentes recomendados para una solicitud
 
-- Se soliciten dentro de 10 días desde la recepción.
-- El producto esté sin uso y completo.
-- Exista stock de reemplazo.
-- El producto no esté excluido por razones legales, sanitarias o de personalización.
-
-Esta facilidad no reemplaza ni limita la garantía legal o el retracto.
-
-## 13. Antecedentes recomendados
-
-Incluye:
+Para facilitar la revisión, incluye:
 
 - Código del pedido.
 - Nombre de la persona compradora.
@@ -151,15 +208,17 @@ Incluye:
 - Fotografías o videos.
 - Número de seguimiento, si hubo despacho.
 
-## 14. Canales de atención
+La falta de fotografías no elimina por sí sola un derecho legal, pero contar con ellas puede ser especialmente importante para acreditar daños o faltantes ocurridos durante el transporte.
 
-**Correo:** [rumbocorcel@gmail.com](mailto:rumbocorcel@gmail.com)  
-**Asunto recomendado:** `Cambio, devolución o garantía – [código del pedido]`  
-**WhatsApp:** [Contactar a Rumbo Corcel](https://wa.me/message/5PEO6Z2GUZLNP1)
+## 18. Canales de atención para cambios, devolución o garantía
 
-## 15. Derechos del consumidor
+**Correo:** [rumbocorcel\@gmail.com](mailto:rumbocorcel@gmail.com)\
+**Asunto recomendado:** `Cambio/devolución/garantía – [código del pedido]`\
 
-Esta política complementa los derechos reconocidos por la legislación chilena y no puede interpretarse como una renuncia o limitación de derechos irrenunciables.
+## 19. Derechos del consumidor
 
+Esta política complementa los derechos reconocidos por la legislación chilena vigente y no puede interpretarse como una renuncia anticipada ni como una limitación de derechos irrenunciables.
+
+En caso de contradicción entre esta política y una norma legal imperativa aplicable, prevalecerá dicha norma.
 :::
-:::
+::::
