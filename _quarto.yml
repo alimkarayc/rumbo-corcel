@@ -2,13 +2,14 @@ project:
   type: website
   output-dir: docs
 
-  resources:
-    - images/**
-    - documentos/**
-    - script.js
-    - cart.js
-    - checkout.js
-    - checkout.css
+resources:
+  - images/**
+  - documentos/**
+  - admin/**
+  - script.js
+  - cart.js
+  - checkout.js
+  - checkout.css
 
 website:
   title: "Rumbo Corcel"
