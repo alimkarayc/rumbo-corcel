@@ -390,14 +390,24 @@ title-block-banner: false
 
         </article>
 
-        <!-- 2. Kit vendido y registrado -->
-        <article class="featured-card" data-product-sku="KIT-001">
+        
+        
+        
+        
+                <!-- BOMB-005 · BOMBILLÓN CURVO -->
+
+        <article
+          class="featured-card"
+          data-product-sku="BOMB-005"
+        >
 
           <div class="featured-media">
             <img
-              src="images/productos/nuevas/KIT-001.jpg"
-              alt="Kit El Primer Rumbo con mate, bombilla y yerba Baldo"
-              loading="lazy">
+              src="images/productos/agosto/bombillones/curva (0).jpg"
+              alt="Bombillón Curvo"
+              loading="lazy"
+            >
+
             <div class="image-placeholder">
               <strong>Rumbo Corcel</strong>
               <small>Foto próximamente</small>
@@ -407,30 +417,42 @@ title-block-banner: false
           <div class="featured-body">
 
             <div class="featured-labels">
-              <span class="product-category">Kit</span>
-              <span class="product-badge">Ideal para comenzar</span>
+              <span class="product-category">
+                Bombillón
+              </span>
+
+              <span class="product-badge">
+                ✦ Nuevo
+              </span>
             </div>
 
-            <h3>El Primer Rumbo</h3>
+            <h3>
+              Bombillón Curvo
+            </h3>
 
             <p>
-              Camionero Algarrobo, bombilla de acero y yerba Baldo de 1 kg.
+              Bombillón artesanal de diseño curvo,
+              cómodo y con terminaciones trabajadas.
             </p>
 
             <p
               class="stock-status is-loading"
               data-stock-status
-              aria-live="polite">
+              aria-live="polite"
+            >
               Consultando stock…
             </p>
 
-            <strong class="featured-price">$37.990</strong>
+            <strong class="featured-price">
+              $37.990
+            </strong>
 
             <a
               href="https://wa.me/message/5PEO6Z2GUZLNP1"
               class="product-cta"
               target="_blank"
-              rel="noopener noreferrer">
+              rel="noopener noreferrer"
+            >
               Consultar
             </a>
 
@@ -438,47 +460,181 @@ title-block-banner: false
 
         </article>
 
-        <!-- 3. Kit vendido y registrado -->
-        <article class="featured-card" data-product-sku="KIT-002">
+
+
+        <!-- MATE-007 · CAFÉ / MORADO -->
+
+        <article
+          class="featured-card"
+          data-product-sku="MATE-007_CAFE"
+          data-featured-variant-card
+        >
 
           <div class="featured-media">
+
             <img
-              src="images/productos/nuevas/KIT-002.jpg"
-              alt="Kit El Virola con mate, bombilla y yerba Baldo"
-              loading="lazy">
+              src="images/productos/agosto/mates/MATE-007_CAFE (0).jpg"
+              alt="Mate Imperial MATE-007 color café"
+              loading="lazy"
+              data-featured-variant-image
+            >
+
             <div class="image-placeholder">
               <strong>Rumbo Corcel</strong>
               <small>Foto próximamente</small>
             </div>
+
           </div>
+
 
           <div class="featured-body">
 
             <div class="featured-labels">
-              <span class="product-category">Kit</span>
-              <span class="product-badge">Favorito</span>
+
+              <span class="product-category">
+                Mate
+              </span>
+
+              <span class="product-badge">
+                ✦ Nuevo
+              </span>
+
             </div>
 
-            <h3>El Virola</h3>
+
+            <h3>
+              Imperial Cincelado
+            </h3>
+
 
             <p>
-              Imperial Uruguayo Cincelada, bombilla de acero y yerba Baldo.
+              Mate imperial artesanal disponible en café
+              y morado, con terminaciones cinceladas.
             </p>
+
+
+            <div class="product-variants">
+
+              <div class="variant-label">
+                Color:
+                <strong data-featured-selected-variant>
+                  Café
+                </strong>
+              </div>
+
+
+              <div class="variant-options">
+
+                <button
+                  type="button"
+                  class="variant-option is-active"
+                  aria-pressed="true"
+
+                  onclick="
+                    const card = this.closest('[data-product-sku]');
+                    const image = card.querySelector('[data-featured-variant-image]');
+                    const label = card.querySelector('[data-featured-selected-variant]');
+                    const detail = card.querySelector('[data-featured-variant-detail]');
+
+                    card.dataset.productSku = 'MATE-007_CAFE';
+
+                    image.src = 'images/productos/agosto/mates/MATE-007_CAFE (0).jpg';
+                    image.alt = 'Mate Imperial MATE-007 color café';
+
+                    label.textContent = 'Café';
+
+                    if (detail) {
+                      detail.textContent = 'Tamaño grande';
+                    }
+
+                    card.querySelectorAll('.variant-option').forEach(btn => {
+                      btn.classList.remove('is-active');
+                      btn.setAttribute('aria-pressed', 'false');
+                    });
+
+                    this.classList.add('is-active');
+                    this.setAttribute('aria-pressed', 'true');
+
+                    if (typeof window.RUMBO_SELECT_PRODUCT_SKU === 'function') {
+                      window.RUMBO_SELECT_PRODUCT_SKU(card, 'MATE-007_CAFE');
+                    }
+                  "
+                >
+                  Café
+                </button>
+
+
+                <button
+                  type="button"
+                  class="variant-option"
+                  aria-pressed="false"
+
+                  onclick="
+                    const card = this.closest('[data-product-sku]');
+                    const image = card.querySelector('[data-featured-variant-image]');
+                    const label = card.querySelector('[data-featured-selected-variant]');
+                    const detail = card.querySelector('[data-featured-variant-detail]');
+
+                    card.dataset.productSku = 'MATE-007_PURP';
+
+                    image.src = 'images/productos/agosto/mates/MATE-007_PURP (0).jpg';
+                    image.alt = 'Mate Imperial MATE-007 color morado';
+
+                    label.textContent = 'Morado';
+
+                    if (detail) {
+                      detail.textContent = 'Tamaño más compacto';
+                    }
+
+                    card.querySelectorAll('.variant-option').forEach(btn => {
+                      btn.classList.remove('is-active');
+                      btn.setAttribute('aria-pressed', 'false');
+                    });
+
+                    this.classList.add('is-active');
+                    this.setAttribute('aria-pressed', 'true');
+
+                    if (typeof window.RUMBO_SELECT_PRODUCT_SKU === 'function') {
+                      window.RUMBO_SELECT_PRODUCT_SKU(card, 'MATE-007_PURP');
+                    }
+                  "
+                >
+                  Morado
+                </button>
+
+              </div>
+
+
+              <div
+                class="variant-detail"
+                data-featured-variant-detail
+              >
+                Tamaño grande
+              </div>
+
+            </div>
+
 
             <p
               class="stock-status is-loading"
               data-stock-status
-              aria-live="polite">
+              aria-live="polite"
+            >
               Consultando stock…
             </p>
 
-            <strong class="featured-price">$51.990</strong>
+
+            <strong class="featured-price">
+              $32.990
+            </strong>
+
 
             <a
               href="https://wa.me/message/5PEO6Z2GUZLNP1"
               class="product-cta"
               target="_blank"
-              rel="noopener noreferrer">
+              rel="noopener noreferrer"
+            >
               Consultar
             </a>
 
@@ -486,46 +642,163 @@ title-block-banner: false
 
         </article>
 
-        <!-- 4. Venta individual registrada y componente de kits -->
-        <article class="featured-card" data-product-sku="BOMB-001">
+
+
+        <!-- MATE-008 · CAFÉ / NEGRO -->
+
+        <article
+          class="featured-card"
+          data-product-sku="MATE-008_CAF"
+          data-featured-variant-card
+        >
 
           <div class="featured-media">
+
             <img
-              src="images/productos/nuevas/BOMB-001 (1).png"
-              alt="Bombillas de acero inoxidable surtidas"
-              loading="lazy">
+              src="images/productos/agosto/mates/MATE-008_CAF (0).jpg"
+              alt="Mate Imperial MATE-008 color café"
+              loading="lazy"
+              data-featured-variant-image
+            >
+
             <div class="image-placeholder">
               <strong>Rumbo Corcel</strong>
               <small>Foto próximamente</small>
             </div>
+
           </div>
+
 
           <div class="featured-body">
 
             <div class="featured-labels">
-              <span class="product-category">Bombillas</span>
+
+              <span class="product-category">
+                Mate
+              </span>
+
+              <span class="product-badge">
+                ✦ Nuevo
+              </span>
+
             </div>
 
-            <h3>Bombillas de acero</h3>
+
+            <h3>
+              Imperial Cincelado
+            </h3>
+
 
             <p>
-              Acero inoxidable y modelos surtidos para acompañar distintos estilos de mate.
+              Mate imperial artesanal disponible en cuero
+              café y negro, con virola cincelada.
             </p>
+
+
+            <div class="product-variants">
+
+              <div class="variant-label">
+                Color:
+                <strong data-featured-selected-variant>
+                  Café
+                </strong>
+              </div>
+
+
+              <div class="variant-options">
+
+                <button
+                  type="button"
+                  class="variant-option is-active"
+                  aria-pressed="true"
+
+                  onclick="
+                    const card = this.closest('[data-product-sku]');
+                    const image = card.querySelector('[data-featured-variant-image]');
+                    const label = card.querySelector('[data-featured-selected-variant]');
+
+                    card.dataset.productSku = 'MATE-008_CAF';
+
+                    image.src = 'images/productos/agosto/mates/MATE-008_CAF (0).jpg';
+                    image.alt = 'Mate Imperial MATE-008 color café';
+
+                    label.textContent = 'Café';
+
+                    card.querySelectorAll('.variant-option').forEach(btn => {
+                      btn.classList.remove('is-active');
+                      btn.setAttribute('aria-pressed', 'false');
+                    });
+
+                    this.classList.add('is-active');
+                    this.setAttribute('aria-pressed', 'true');
+
+                    if (typeof window.RUMBO_SELECT_PRODUCT_SKU === 'function') {
+                      window.RUMBO_SELECT_PRODUCT_SKU(card, 'MATE-008_CAF');
+                    }
+                  "
+                >
+                  Café
+                </button>
+
+
+                <button
+                  type="button"
+                  class="variant-option"
+                  aria-pressed="false"
+
+                  onclick="
+                    const card = this.closest('[data-product-sku]');
+                    const image = card.querySelector('[data-featured-variant-image]');
+                    const label = card.querySelector('[data-featured-selected-variant]');
+
+                    card.dataset.productSku = 'MATE-008_NEG';
+
+                    image.src = 'images/productos/agosto/mates/MATE-008_NEG (0).jpg';
+                    image.alt = 'Mate Imperial MATE-008 color negro';
+
+                    label.textContent = 'Negro';
+
+                    card.querySelectorAll('.variant-option').forEach(btn => {
+                      btn.classList.remove('is-active');
+                      btn.setAttribute('aria-pressed', 'false');
+                    });
+
+                    this.classList.add('is-active');
+                    this.setAttribute('aria-pressed', 'true');
+
+                    if (typeof window.RUMBO_SELECT_PRODUCT_SKU === 'function') {
+                      window.RUMBO_SELECT_PRODUCT_SKU(card, 'MATE-008_NEG');
+                    }
+                  "
+                >
+                  Negro
+                </button>
+
+              </div>
+
+            </div>
+
 
             <p
               class="stock-status is-loading"
               data-stock-status
-              aria-live="polite">
+              aria-live="polite"
+            >
               Consultando stock…
             </p>
 
-            <strong class="featured-price">$9.990</strong>
+
+            <strong class="featured-price">
+              $38.990
+            </strong>
+
 
             <a
               href="https://wa.me/message/5PEO6Z2GUZLNP1"
               class="product-cta"
               target="_blank"
-              rel="noopener noreferrer">
+              rel="noopener noreferrer"
+            >
               Consultar
             </a>
 
@@ -533,53 +806,104 @@ title-block-banner: false
 
         </article>
 
-        <!-- 5. Mate con venta identificada -->
-        <article class="featured-card" data-product-sku="MATE-005">
+
+
+        <!-- MATE-005 -->
+
+        <article
+          class="featured-card"
+          data-product-sku="MATE-005"
+        >
 
           <div class="featured-media">
+
             <img
-              src="images/productos/nuevas/MATE-005 (2).jpg"
+              src="images/productos/nuevas/MATE-005 (0).jpg"
               alt="Mate Imperial Uruguayo Alpaca Cincelada"
-              loading="lazy">
+              loading="lazy"
+            >
+
             <div class="image-placeholder">
               <strong>Rumbo Corcel</strong>
               <small>Foto próximamente</small>
             </div>
+
           </div>
+
 
           <div class="featured-body">
 
             <div class="featured-labels">
-              <span class="product-category">Mate</span>
-              <span class="product-badge">Pieza única</span>
+
+              <span class="product-category">
+                Mate
+              </span>
+
+              <span class="product-badge">
+                Pieza única
+              </span>
+
             </div>
 
-            <h3>Imperial Uruguayo Cincelada</h3>
+
+            <h3>
+              Imperial Uruguayo Cincelada
+            </h3>
+
 
             <p>
-              Calabaza forrada en cuero, con virola de alpaca cincelada a mano.
+              Calabaza forrada en cuero,
+              con virola de alpaca cincelada a mano.
             </p>
+
 
             <p
               class="stock-status is-loading"
               data-stock-status
-              aria-live="polite">
+              aria-live="polite"
+            >
               Consultando stock…
             </p>
 
-            <strong class="featured-price">$39.990</strong>
+
+            <strong class="featured-price">
+              $39.990
+            </strong>
+
 
             <a
               href="https://wa.me/message/5PEO6Z2GUZLNP1"
               class="product-cta"
               target="_blank"
-              rel="noopener noreferrer">
+              rel="noopener noreferrer"
+            >
               Consultar
             </a>
 
           </div>
 
         </article>
+
+
+      </div>
+
+
+      <button
+        class="carousel-arrow carousel-arrow-right"
+        type="button"
+        aria-label="Ver productos siguientes"
+      >
+        ›
+      </button>
+
+    </div>
+        
+        
+        
+        
+        
+        
+        
 
       </div>
 
