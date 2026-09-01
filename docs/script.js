@@ -504,16 +504,24 @@ function updateStockStatus(
     );
 
     if (!product) {
-      statusElement.className =
-        "stock-status is-error";
+  statusElement.className =
+    "stock-status is-error";
 
-      statusElement.textContent =
-        "Disponibilidad no encontrada";
+  statusElement.textContent =
+    "Disponibilidad no encontrada";
 
-      disableAction(action);
+  disableAction(action);
 
-      return;
-    }
+  /*
+   * Evita conservar información
+   * de una variante anterior.
+   */
+  card.dataset.liveStock = "0";
+  card.dataset.livePrice = "0";
+  card.dataset.productName = "";
+
+  return;
+}
 
     const available = Math.max(
       0,
@@ -633,6 +641,31 @@ function updateStockStatus(
           ]
         )
       );
+      
+      window.RUMBO_PRODUCT_INDEX =
+  productsBySku;
+
+window.RUMBO_SELECT_PRODUCT_SKU =
+  function (card, sku) {
+
+    const normalizedSku =
+      String(sku || "")
+        .trim()
+        .toUpperCase();
+
+    card.dataset.productSku =
+      normalizedSku;
+
+    const product =
+      productsBySku.get(
+        normalizedSku
+      );
+
+    updateProductCard(
+      card,
+      product
+    );
+  };
 
       productCards.forEach((card) => {
 

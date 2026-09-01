@@ -91,6 +91,68 @@ title-block-banner: false
     font-size: 0.8rem;
     color: rgba(34, 48, 42, 0.7);
   }
+    /* ==============================
+     VARIANTES DE PRODUCTO
+     ============================== */
+
+  .product-variants {
+    margin: 0.9rem 0 0.8rem;
+  }
+
+  .variant-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.82rem;
+    color: rgba(34, 48, 42, 0.72);
+  }
+
+  .variant-label strong {
+    color: #22302a;
+  }
+
+  .variant-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .variant-option {
+    padding: 0.48rem 0.9rem;
+    color: #22302a;
+    background: #fffdf9;
+    border: 1px solid #cfc4b2;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .variant-option:hover {
+    border-color: #c49a4a;
+    transform: translateY(-1px);
+  }
+
+  .variant-option.is-active {
+    color: #fff;
+    background: #22302a;
+    border-color: #22302a;
+  }
+
+  .variant-detail {
+    min-height: 1.1rem;
+    margin-top: 0.45rem;
+    color: rgba(34, 48, 42, 0.65);
+    font-size: 0.75rem;
+  }
+
+  .catalog-gallery-thumb[hidden] {
+    display: none;
+  }
+  
 </style>
 
 <section class="catalog-hero">
@@ -248,7 +310,820 @@ title-block-banner: false
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
+      
+      
+            <!-- MATE-006 -->
 
+      <article
+        class="catalog-card"
+        data-category="mates"
+        data-product-sku="MATE-006"
+      >
+
+        <div
+          class="catalog-media catalog-gallery"
+          data-gallery
+        >
+
+          <div class="catalog-gallery-stage">
+
+            <img
+              class="catalog-gallery-main"
+              src="images/productos/agosto/mates/MATE-006 (0).jpg"
+              alt="Imperial Cincelado"
+              loading="lazy"
+            >
+
+            <button
+              class="catalog-gallery-button catalog-gallery-prev"
+              type="button"
+              data-gallery-prev
+              aria-label="Imagen anterior"
+            >
+              ‹
+            </button>
+
+            <button
+              class="catalog-gallery-button catalog-gallery-next"
+              type="button"
+              data-gallery-next
+              aria-label="Imagen siguiente"
+            >
+              ›
+            </button>
+
+            <span
+              class="catalog-gallery-count"
+              data-gallery-count
+            >
+              1 / 4
+            </span>
+
+          </div>
+
+
+          <div
+            class="catalog-gallery-thumbs"
+            aria-label="Imágenes de Imperial Cincelado"
+          >
+
+            <button
+              class="catalog-gallery-thumb is-active"
+              type="button"
+              data-gallery-image="images/productos/agosto/mates/MATE-006 (0).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-006 (0).jpg"
+                alt="Imperial Cincelado, vista 1"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/mates/MATE-006 (1).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-006 (1).jpg"
+                alt="Imperial Cincelado, vista 2"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/mates/MATE-006 (2).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-006 (2).jpg"
+                alt="Imperial Cincelado, vista 3"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/mates/MATE-006 (3).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-006 (3).jpg"
+                alt="Imperial Cincelado, vista 4"
+                loading="lazy"
+              >
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="catalog-body">
+
+          <span class="product-category">
+            Mate
+          </span>
+
+          <h2>
+            Mate Imperial Fleje y Virola de Alpaca Premium
+          </h2>
+
+          <div class="catalog-tags">
+            <span>Necesita curado</span>
+            <span>Interior de calabaza</span>
+            <span>Virola cincelada</span>
+            <span>Hecho a mano</span>
+          </div>
+
+          <p>
+            Mate imperial artesanal con virola cincelada y
+            terminaciones trabajadas a mano.
+          </p>
+
+          <p
+            class="stock-status is-loading"
+            data-stock-status
+            aria-live="polite"
+          >
+            Consultando stock…
+          </p>
+
+          <strong class="catalog-price">
+            $36.990
+          </strong>
+
+          <a
+            href="https://wa.me/message/5PEO6Z2GUZLNP1"
+            class="product-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar
+          </a>
+
+        </div>
+
+      </article>
+      
+      
+      
+      
+            <!-- MATE-007 · CAFÉ / MORADO -->
+
+      <article
+        class="catalog-card"
+        data-category="mates"
+        data-product-sku="MATE-007_CAFE"
+      >
+
+        <div
+          class="catalog-media catalog-gallery"
+          data-gallery
+        >
+
+          <div class="catalog-gallery-stage">
+
+            <img
+              class="catalog-gallery-main"
+              src="images/productos/agosto/mates/MATE-007_CAFE (0).jpg"
+              alt="Mate MATE-007 color café"
+              loading="lazy"
+            >
+
+            <button
+              class="catalog-gallery-button catalog-gallery-prev"
+              type="button"
+              data-gallery-prev
+              aria-label="Imagen anterior"
+            >
+              ‹
+            </button>
+
+            <button
+              class="catalog-gallery-button catalog-gallery-next"
+              type="button"
+              data-gallery-next
+              aria-label="Imagen siguiente"
+            >
+              ›
+            </button>
+
+            <span
+              class="catalog-gallery-count"
+              data-gallery-count
+            >
+              1 / 2
+            </span>
+
+          </div>
+
+
+          <div
+            class="catalog-gallery-thumbs"
+            aria-label="Imágenes del mate"
+          >
+
+            <!-- CAFÉ -->
+
+            <button
+              class="catalog-gallery-thumb is-active"
+              type="button"
+              data-variant-sku="MATE-007_CAFE"
+              data-gallery-image="images/productos/agosto/mates/MATE-007_CAFE (0).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-007_CAFE (0).jpg"
+                alt="Mate color café, vista 1"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-007_CAFE"
+              data-gallery-image="images/productos/agosto/mates/MATE-007_CAFE (2).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-007_CAFE (2).jpg"
+                alt="Mate color café, vista 2"
+                loading="lazy"
+              >
+            </button>
+
+
+            <!-- MORADO -->
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-007_PURP"
+              data-gallery-image="images/productos/agosto/mates/MATE-007_PURP (0).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-007_PURP (0).jpg"
+                alt="Mate color morado, vista 1"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-007_PURP"
+              data-gallery-image="images/productos/agosto/mates/MATE-007_PURP (2).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-007_PURP (2).jpg"
+                alt="Mate color morado, vista 2"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-007_PURP"
+              data-gallery-image="images/productos/agosto/mates/MATE-007_PURP (3).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-007_PURP (3).jpg"
+                alt="Mate color morado, vista 3"
+                loading="lazy"
+              >
+            </button>
+
+          </div>
+        </div>
+
+
+        <div class="catalog-body">
+
+          <span class="product-category">
+            Mate
+          </span>
+
+          <h2>
+            Mate Imperial Fleje y Virola de Acero Inoxidable Premium
+          </h2>
+
+          <div class="catalog-tags">
+            <span>Necesita curado</span>
+            <span>Interior de calabaza</span>
+            <span>Virola cincelada</span>
+            <span>Hecho a mano</span>
+          </div>
+
+          <p>
+            Mate imperial artesanal con terminaciones cinceladas.
+            Disponible en café y morado.
+          </p>
+
+
+          <div class="product-variants">
+
+            <div class="variant-label">
+              Color:
+              <strong data-selected-variant>
+                Café
+              </strong>
+            </div>
+
+            <div class="variant-options">
+
+              <button
+                type="button"
+                class="variant-option is-active"
+                data-variant-option
+                data-variant-sku="MATE-007_CAFE"
+                data-variant-label="Café"
+                data-variant-detail="Tamaño grande"
+                aria-pressed="true"
+              >
+                Café
+              </button>
+
+              <button
+                type="button"
+                class="variant-option"
+                data-variant-option
+                data-variant-sku="MATE-007_PURP"
+                data-variant-label="Morado"
+                data-variant-detail="Tamaño más compacto"
+                aria-pressed="false"
+              >
+                Morado
+              </button>
+
+            </div>
+
+            <div
+              class="variant-detail"
+              data-variant-description
+            >
+              Tamaño grande
+            </div>
+
+          </div>
+
+
+          <p
+            class="stock-status is-loading"
+            data-stock-status
+            aria-live="polite"
+          >
+            Consultando stock…
+          </p>
+
+          <strong class="catalog-price">
+            $32.990
+          </strong>
+
+          <a
+            href="https://wa.me/message/5PEO6Z2GUZLNP1"
+            class="product-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar
+          </a>
+
+        </div>
+
+      </article>
+      
+      
+      
+      
+      
+      
+      
+            <!-- MATE-008 · CAFÉ / NEGRO -->
+
+      <article
+        class="catalog-card"
+        data-category="mates"
+        data-product-sku="MATE-008_CAF"
+      >
+
+        <div
+          class="catalog-media catalog-gallery"
+          data-gallery
+        >
+
+          <div class="catalog-gallery-stage">
+
+            <img
+              class="catalog-gallery-main"
+              src="images/productos/agosto/mates/MATE-008_CAF (0).jpg"
+              alt="Mate MATE-008 color café"
+              loading="lazy"
+            >
+
+            <button
+              class="catalog-gallery-button catalog-gallery-prev"
+              type="button"
+              data-gallery-prev
+              aria-label="Imagen anterior"
+            >
+              ‹
+            </button>
+
+            <button
+              class="catalog-gallery-button catalog-gallery-next"
+              type="button"
+              data-gallery-next
+              aria-label="Imagen siguiente"
+            >
+              ›
+            </button>
+
+            <span
+              class="catalog-gallery-count"
+              data-gallery-count
+            >
+              1 / 4
+            </span>
+
+          </div>
+
+
+          <div
+            class="catalog-gallery-thumbs"
+            aria-label="Imágenes del mate"
+          >
+
+            <!-- CAFÉ -->
+
+            <button
+              class="catalog-gallery-thumb is-active"
+              type="button"
+              data-variant-sku="MATE-008_CAF"
+              data-gallery-image="images/productos/agosto/mates/MATE-008_CAF (0).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-008_CAF (0).jpg"
+                alt="Mate color café, vista 1"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-008_CAF"
+              data-gallery-image="images/productos/agosto/mates/MATE-008_CAF (2).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-008_CAF (2).jpg"
+                alt="Mate color café, vista 2"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-008_CAF"
+              data-gallery-image="images/productos/agosto/mates/MATE-008_CAF (3).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-008_CAF (3).jpg"
+                alt="Mate color café, vista 3"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-008_CAF"
+              data-gallery-image="images/productos/agosto/mates/MATE-008_CAF (4).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-008_CAF (4).jpg"
+                alt="Mate color café, vista 4"
+                loading="lazy"
+              >
+            </button>
+
+
+            <!-- NEGRO -->
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-008_NEG"
+              data-gallery-image="images/productos/agosto/mates/MATE-008_NEG (0).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-008_NEG (0).jpg"
+                alt="Mate color negro, vista 1"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-008_NEG"
+              data-gallery-image="images/productos/agosto/mates/MATE-008_NEG (2).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-008_NEG (2).jpg"
+                alt="Mate color negro, vista 2"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-008_NEG"
+              data-gallery-image="images/productos/agosto/mates/MATE-008_NEG (3).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-008_NEG (3).jpg"
+                alt="Mate color negro, vista 3"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-variant-sku="MATE-008_NEG"
+              data-gallery-image="images/productos/agosto/mates/MATE-008_NEG (4).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-008_NEG (4).jpg"
+                alt="Mate color negro, vista 4"
+                loading="lazy"
+              >
+            </button>
+
+          </div>
+        </div>
+
+
+        <div class="catalog-body">
+
+          <span class="product-category">
+            Mate
+          </span>
+
+          <h2>
+            Mate Torpedo Alpaca Cincelado Premium
+          </h2>
+
+          <div class="catalog-tags">
+            <span>Necesita curado</span>
+            <span>Interior de calabaza</span>
+            <span>Virola cincelada</span>
+            <span>Hecho a mano</span>
+          </div>
+
+          <p>
+            Mate imperial artesanal disponible en cuero café y negro.
+          </p>
+
+
+          <div class="product-variants">
+
+            <div class="variant-label">
+              Color:
+              <strong data-selected-variant>
+                Café
+              </strong>
+            </div>
+
+            <div class="variant-options">
+
+              <button
+                type="button"
+                class="variant-option is-active"
+                data-variant-option
+                data-variant-sku="MATE-008_CAF"
+                data-variant-label="Café"
+                data-variant-detail=""
+                aria-pressed="true"
+              >
+                Café
+              </button>
+
+              <button
+                type="button"
+                class="variant-option"
+                data-variant-option
+                data-variant-sku="MATE-008_NEG"
+                data-variant-label="Negro"
+                data-variant-detail=""
+                aria-pressed="false"
+              >
+                Negro
+              </button>
+
+            </div>
+
+            <div
+              class="variant-detail"
+              data-variant-description
+            ></div>
+
+          </div>
+
+
+          <p
+            class="stock-status is-loading"
+            data-stock-status
+            aria-live="polite"
+          >
+            Consultando stock…
+          </p>
+
+          <strong class="catalog-price">
+            $38.990
+          </strong>
+
+          <a
+            href="https://wa.me/message/5PEO6Z2GUZLNP1"
+            class="product-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar
+          </a>
+
+        </div>
+
+      </article>
+      
+      
+      
+      
+      
+      
+      <!-- MATE-009 -->
+
+      <article
+        class="catalog-card"
+        data-category="mates"
+        data-product-sku="MATE-009"
+      >
+
+        <div
+          class="catalog-media catalog-gallery"
+          data-gallery
+        >
+
+          <div class="catalog-gallery-stage">
+
+            <img
+              class="catalog-gallery-main"
+              src="images/productos/agosto/mates/MATE-009 (0).jpg"
+              alt="Mate MATE-009"
+              loading="lazy"
+            >
+
+            <button
+              class="catalog-gallery-button catalog-gallery-prev"
+              type="button"
+              data-gallery-prev
+              aria-label="Imagen anterior"
+            >
+              ‹
+            </button>
+
+            <button
+              class="catalog-gallery-button catalog-gallery-next"
+              type="button"
+              data-gallery-next
+              aria-label="Imagen siguiente"
+            >
+              ›
+            </button>
+
+            <span
+              class="catalog-gallery-count"
+              data-gallery-count
+            >
+              1 / 4
+            </span>
+
+          </div>
+
+
+          <div
+            class="catalog-gallery-thumbs"
+            aria-label="Imágenes de MATE-009"
+          >
+
+            <button
+              class="catalog-gallery-thumb is-active"
+              type="button"
+              data-gallery-image="images/productos/agosto/mates/MATE-009 (0).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-009 (0).jpg"
+                alt="Mate MATE-009, vista 1"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/mates/MATE-009 (1).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-009 (1).jpg"
+                alt="Mate MATE-009, vista 2"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/mates/MATE-009 (2).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-009 (2).jpg"
+                alt="Mate MATE-009, vista 3"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/mates/MATE-009 (3).jpg"
+            >
+              <img
+                src="images/productos/agosto/mates/MATE-009 (3).jpg"
+                alt="Mate MATE-009, vista 4"
+                loading="lazy"
+              >
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="catalog-body">
+
+          <span class="product-category">
+            Mate
+          </span>
+
+          <h2>
+  Imperial Fleje y Virola de Alpaca — Cuero Croco
+          </h2>
+
+          <div class="catalog-tags">
+            <span>Necesita curado</span>
+            <span>Interior de calabaza</span>
+            <span>Hecho a mano</span>
+          </div>
+
+          <p>
+  Mate imperial forrado en cuero croco,
+  con fleje y virola de alpaca.
+          </p>
+
+          <p
+            class="stock-status is-loading"
+            data-stock-status
+            aria-live="polite"
+          >
+            Consultando stock…
+          </p>
+
+          <strong class="catalog-price">
+            $39.990
+          </strong>
+
+          <a
+            href="https://wa.me/message/5PEO6Z2GUZLNP1"
+            class="product-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar
+          </a>
+
+        </div>
+
+      </article>
+      
+      
+      
+      
+      
+      
       <!-- BOMBILLAS -->
 
       <article class="catalog-card" data-category="bombillas" data-product-sku="BOMB-001">
@@ -276,6 +1151,481 @@ title-block-banner: false
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
+      
+      
+      
+            <!-- BOMB-003 · BOMBILLÓN CURVO -->
+
+      <article
+        class="catalog-card"
+        data-category="bombillas"
+        data-product-sku="BOMB-005"
+      >
+
+        <div
+          class="catalog-media catalog-gallery"
+          data-gallery
+        >
+
+          <div class="catalog-gallery-stage">
+
+            <img
+              class="catalog-gallery-main"
+              src="images/productos/agosto/bombillones/curva (0).jpg"
+              alt="Bombillón Curvo"
+              loading="lazy"
+            >
+
+            <button
+              class="catalog-gallery-button catalog-gallery-prev"
+              type="button"
+              data-gallery-prev
+              aria-label="Imagen anterior"
+            >
+              ‹
+            </button>
+
+            <button
+              class="catalog-gallery-button catalog-gallery-next"
+              type="button"
+              data-gallery-next
+              aria-label="Imagen siguiente"
+            >
+              ›
+            </button>
+
+            <span
+              class="catalog-gallery-count"
+              data-gallery-count
+            >
+              1 / 4
+            </span>
+
+          </div>
+
+
+          <div
+            class="catalog-gallery-thumbs"
+            aria-label="Imágenes de Bombillón Curvo"
+          >
+
+            <button
+              class="catalog-gallery-thumb is-active"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/curva (0).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/curva (0).jpg"
+                alt="Bombillón Curvo, vista 1"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/curva (1).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/curva (1).jpg"
+                alt="Bombillón Curvo, vista 2"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/curva (2).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/curva (2).jpg"
+                alt="Bombillón Curvo, vista 3"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/curva (3).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/curva (3).jpg"
+                alt="Bombillón Curvo, vista 4"
+                loading="lazy"
+              >
+            </button>
+
+          </div>
+        </div>
+
+
+        <div class="catalog-body">
+
+          <span class="product-category">
+            Bombillón
+          </span>
+
+          <h2>
+            Bombillón Curvo
+          </h2>
+
+          <div class="catalog-tags">
+            <span>Alpaca</span>
+            <span>Curvo</span>
+            <span>Artesanal</span>
+          </div>
+
+          <p>
+            Bombillón artesanal de diseño curvo,
+            pensado para una posición cómoda al tomar mate.
+          </p>
+
+          <p
+            class="stock-status is-loading"
+            data-stock-status
+            aria-live="polite"
+          >
+            Consultando stock…
+          </p>
+
+          <strong class="catalog-price">
+            $37.990
+          </strong>
+
+          <a
+            href="https://wa.me/message/5PEO6Z2GUZLNP1"
+            class="product-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar
+          </a>
+
+        </div>
+
+      </article>
+      
+      
+      
+      
+            <!-- BOMB-004 · BOMBILLÓN PICO LORO -->
+
+      <article
+        class="catalog-card"
+        data-category="bombillas"
+        data-product-sku="BOMB-003"
+      >
+
+        <div
+          class="catalog-media catalog-gallery"
+          data-gallery
+        >
+
+          <div class="catalog-gallery-stage">
+
+            <img
+              class="catalog-gallery-main"
+              src="images/productos/agosto/bombillones/pico_loro (0).jpg"
+              alt="Bombillón Pico Loro"
+              loading="lazy"
+            >
+
+            <button
+              class="catalog-gallery-button catalog-gallery-prev"
+              type="button"
+              data-gallery-prev
+              aria-label="Imagen anterior"
+            >
+              ‹
+            </button>
+
+            <button
+              class="catalog-gallery-button catalog-gallery-next"
+              type="button"
+              data-gallery-next
+              aria-label="Imagen siguiente"
+            >
+              ›
+            </button>
+
+            <span
+              class="catalog-gallery-count"
+              data-gallery-count
+            >
+              1 / 4
+            </span>
+
+          </div>
+
+
+          <div
+            class="catalog-gallery-thumbs"
+            aria-label="Imágenes de Bombillón Pico Loro"
+          >
+
+            <button
+              class="catalog-gallery-thumb is-active"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/pico_loro (0).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/pico_loro (0).jpg"
+                alt="Bombillón Pico Loro, vista 1"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/pico_loro (1).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/pico_loro (1).jpg"
+                alt="Bombillón Pico Loro, vista 2"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/pico_loro (2).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/pico_loro (2).jpg"
+                alt="Bombillón Pico Loro, vista 3"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/pico_loro (3).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/pico_loro (3).jpg"
+                alt="Bombillón Pico Loro, vista 4"
+                loading="lazy"
+              >
+            </button>
+
+          </div>
+        </div>
+
+
+        <div class="catalog-body">
+
+          <span class="product-category">
+            Bombillón
+          </span>
+
+          <h2>
+            Bombillón Pico Loro
+          </h2>
+
+          <div class="catalog-tags">
+            <span>Alpaca</span>
+            <span>Pico loro</span>
+            <span>Artesanal</span>
+          </div>
+
+          <p>
+            Bombillón artesanal con boquilla tipo pico loro
+            y terminaciones trabajadas a mano.
+          </p>
+
+          <p
+            class="stock-status is-loading"
+            data-stock-status
+            aria-live="polite"
+          >
+            Consultando stock…
+          </p>
+
+          <strong class="catalog-price">
+            $35.990
+          </strong>
+
+          <a
+            href="https://wa.me/message/5PEO6Z2GUZLNP1"
+            class="product-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar
+          </a>
+
+        </div>
+
+      </article>
+      
+      
+      
+      
+      
+      
+      
+      <!-- BOMB-005 · BOMBILLÓN RECTO -->
+
+      <article
+        class="catalog-card"
+        data-category="bombillas"
+        data-product-sku="BOMB-004"
+      >
+
+        <div
+          class="catalog-media catalog-gallery"
+          data-gallery
+        >
+
+          <div class="catalog-gallery-stage">
+
+            <img
+              class="catalog-gallery-main"
+              src="images/productos/agosto/bombillones/recto (0).jpg"
+              alt="Bombillón Recto"
+              loading="lazy"
+            >
+
+            <button
+              class="catalog-gallery-button catalog-gallery-prev"
+              type="button"
+              data-gallery-prev
+              aria-label="Imagen anterior"
+            >
+              ‹
+            </button>
+
+            <button
+              class="catalog-gallery-button catalog-gallery-next"
+              type="button"
+              data-gallery-next
+              aria-label="Imagen siguiente"
+            >
+              ›
+            </button>
+
+            <span
+              class="catalog-gallery-count"
+              data-gallery-count
+            >
+              1 / 4
+            </span>
+
+          </div>
+
+
+          <div
+            class="catalog-gallery-thumbs"
+            aria-label="Imágenes de Bombillón Recto"
+          >
+
+            <button
+              class="catalog-gallery-thumb is-active"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/recto (0).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/recto (0).jpg"
+                alt="Bombillón Recto, vista 1"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/recto (1).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/recto (1).jpg"
+                alt="Bombillón Recto, vista 2"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/recto (2).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/recto (2).jpg"
+                alt="Bombillón Recto, vista 3"
+                loading="lazy"
+              >
+            </button>
+
+            <button
+              class="catalog-gallery-thumb"
+              type="button"
+              data-gallery-image="images/productos/agosto/bombillones/recto (3).jpg"
+            >
+              <img
+                src="images/productos/agosto/bombillones/recto (3).jpg"
+                alt="Bombillón Recto, vista 4"
+                loading="lazy"
+              >
+            </button>
+
+          </div>
+        </div>
+
+
+        <div class="catalog-body">
+
+          <span class="product-category">
+            Bombillón
+          </span>
+
+          <h2>
+            Bombillón Recto
+          </h2>
+
+          <div class="catalog-tags">
+            <span>Alpaca</span>
+            <span>Recto</span>
+            <span>Artesanal</span>
+          </div>
+
+          <p>
+            Bombillón artesanal de perfil recto,
+            con diseño clásico y terminaciones trabajadas.
+          </p>
+
+          <p
+            class="stock-status is-loading"
+            data-stock-status
+            aria-live="polite"
+          >
+            Consultando stock…
+          </p>
+
+          <strong class="catalog-price">
+            $35.990
+          </strong>
+
+          <a
+            href="https://wa.me/message/5PEO6Z2GUZLNP1"
+            class="product-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar
+          </a>
+
+        </div>
+
+      </article>
+      
+      
+      
+      
+      
 
       <!-- MATERAS -->
 
@@ -427,46 +1777,368 @@ title-block-banner: false
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("[data-gallery]").forEach((gallery) => {
-      const mainImage = gallery.querySelector(".catalog-gallery-main");
-      const thumbnails = Array.from(
-        gallery.querySelectorAll("[data-gallery-image]")
-      );
-      const count = gallery.querySelector("[data-gallery-count]");
-      const previous = gallery.querySelector("[data-gallery-prev]");
-      const next = gallery.querySelector("[data-gallery-next]");
 
-      if (!mainImage || thumbnails.length === 0) return;
+    const normalizeSku = (value) =>
+      String(value || "")
+        .trim()
+        .toUpperCase();
 
-      let currentIndex = 0;
 
-      const showImage = (index) => {
-        currentIndex = (index + thumbnails.length) % thumbnails.length;
-        const selected = thumbnails[currentIndex];
-        const selectedImage = selected.querySelector("img");
+    /* =====================================
+       GALERÍAS DE PRODUCTO
+       ===================================== */
 
-        mainImage.src = selected.dataset.galleryImage;
-        mainImage.alt = selectedImage?.alt || mainImage.alt;
+    document
+      .querySelectorAll("[data-gallery]")
+      .forEach((gallery) => {
 
-        thumbnails.forEach((thumbnail, thumbnailIndex) => {
-          thumbnail.classList.toggle(
-            "is-active",
-            thumbnailIndex === currentIndex
+        const card =
+          gallery.closest("[data-product-sku]");
+
+        const mainImage =
+          gallery.querySelector(
+            ".catalog-gallery-main"
           );
-        });
 
-        if (count) {
-          count.textContent = `${currentIndex + 1} / ${thumbnails.length}`;
-        }
-      };
+        const previous =
+          gallery.querySelector(
+            "[data-gallery-prev]"
+          );
 
-      thumbnails.forEach((thumbnail, index) => {
-        thumbnail.addEventListener("click", () => showImage(index));
+        const next =
+          gallery.querySelector(
+            "[data-gallery-next]"
+          );
+
+        const count =
+          gallery.querySelector(
+            "[data-gallery-count]"
+          );
+
+        let currentIndex = 0;
+
+
+        const allThumbs = () =>
+          Array.from(
+            gallery.querySelectorAll(
+              "[data-gallery-image]"
+            )
+          );
+
+
+        /*
+         * Devuelve solamente las imágenes
+         * de la variante seleccionada.
+         *
+         * Los productos antiguos que no
+         * tengan data-variant-sku siguen
+         * funcionando normalmente.
+         */
+        const activeThumbs = () => {
+
+          const selectedSku =
+            normalizeSku(
+              card?.dataset.productSku
+            );
+
+          const filtered =
+            allThumbs().filter(
+              (thumb) => {
+
+                const variantSku =
+                  normalizeSku(
+                    thumb.dataset.variantSku
+                  );
+
+                return (
+                  !variantSku ||
+                  variantSku === selectedSku
+                );
+              }
+            );
+
+          return filtered.length
+            ? filtered
+            : allThumbs();
+        };
+
+
+        /*
+         * Oculta las miniaturas de otros
+         * colores/variantes.
+         */
+        const syncVisibility = () => {
+
+          const selectedSku =
+            normalizeSku(
+              card?.dataset.productSku
+            );
+
+          allThumbs().forEach(
+            (thumb) => {
+
+              const variantSku =
+                normalizeSku(
+                  thumb.dataset.variantSku
+                );
+
+              thumb.hidden =
+                Boolean(
+                  variantSku &&
+                  variantSku !== selectedSku
+                );
+            }
+          );
+        };
+
+
+        const showImage = (index) => {
+
+          syncVisibility();
+
+          const thumbs =
+            activeThumbs();
+
+          if (
+            !mainImage ||
+            !thumbs.length
+          ) {
+            return;
+          }
+
+          currentIndex =
+            (
+              index +
+              thumbs.length
+            ) %
+            thumbs.length;
+
+          const selected =
+            thumbs[currentIndex];
+
+          const selectedImage =
+            selected.querySelector("img");
+
+          mainImage.src =
+            selected.dataset.galleryImage;
+
+          mainImage.alt =
+            selectedImage?.alt ||
+            mainImage.alt;
+
+          allThumbs().forEach(
+            (thumb) =>
+              thumb.classList.remove(
+                "is-active"
+              )
+          );
+
+          selected.classList.add(
+            "is-active"
+          );
+
+          if (count) {
+            count.textContent =
+              `${currentIndex + 1} / ${thumbs.length}`;
+          }
+        };
+
+
+        /*
+         * Click sobre miniaturas.
+         */
+        gallery.addEventListener(
+          "click",
+          (event) => {
+
+            const thumb =
+              event.target.closest(
+                "[data-gallery-image]"
+              );
+
+            if (
+              !thumb ||
+              thumb.hidden ||
+              !gallery.contains(thumb)
+            ) {
+              return;
+            }
+
+            const thumbs =
+              activeThumbs();
+
+            const index =
+              thumbs.indexOf(thumb);
+
+            if (index >= 0) {
+              showImage(index);
+            }
+          }
+        );
+
+
+        /*
+         * Flechas.
+         */
+        previous?.addEventListener(
+          "click",
+          () =>
+            showImage(
+              currentIndex - 1
+            )
+        );
+
+        next?.addEventListener(
+          "click",
+          () =>
+            showImage(
+              currentIndex + 1
+            )
+        );
+
+
+        /*
+         * Esto permitirá que el selector
+         * de color reinicie la galería.
+         */
+        gallery._resetVariantGallery =
+          () => showImage(0);
+
+
+        showImage(0);
       });
 
-      previous?.addEventListener("click", () => showImage(currentIndex - 1));
-      next?.addEventListener("click", () => showImage(currentIndex + 1));
-    });
+
+    /* =====================================
+       SELECTORES DE VARIANTES
+       ===================================== */
+
+    document
+      .querySelectorAll(
+        "[data-variant-option]"
+      )
+      .forEach((button) => {
+
+        button.addEventListener(
+          "click",
+          () => {
+
+            const card =
+              button.closest(
+                "[data-product-sku]"
+              );
+
+            if (!card) {
+              return;
+            }
+
+            const sku =
+              normalizeSku(
+                button.dataset.variantSku
+              );
+
+            if (!sku) {
+              return;
+            }
+
+
+            /*
+             * 1. Cambiar SKU de la ficha
+             */
+            card.dataset.productSku =
+              sku;
+
+
+            /*
+             * 2. Marcar botón seleccionado
+             */
+            card
+              .querySelectorAll(
+                "[data-variant-option]"
+              )
+              .forEach(
+                (option) => {
+
+                  option.classList.toggle(
+                    "is-active",
+                    option === button
+                  );
+
+                  option.setAttribute(
+                    "aria-pressed",
+                    option === button
+                      ? "true"
+                      : "false"
+                  );
+                }
+              );
+
+
+            /*
+             * 3. Cambiar nombre visible
+             *    de variante
+             */
+            const label =
+              card.querySelector(
+                "[data-selected-variant]"
+              );
+
+            if (label) {
+              label.textContent =
+                button.dataset.variantLabel ||
+                button.textContent.trim();
+            }
+
+
+            /*
+             * 4. Cambiar información extra,
+             *    por ejemplo tamaño
+             */
+            const detail =
+              card.querySelector(
+                "[data-variant-description]"
+              );
+
+            if (detail) {
+              detail.textContent =
+                button.dataset.variantDetail ||
+                "";
+            }
+
+
+            /*
+             * 5. Cambiar imágenes
+             */
+            const gallery =
+              card.querySelector(
+                "[data-gallery]"
+              );
+
+            gallery
+              ?._resetVariantGallery?.();
+
+
+            /*
+             * 6. Cambiar stock/precio
+             *
+             * Esta función la agregaremos
+             * después en script.js.
+             */
+            if (
+              typeof window
+                .RUMBO_SELECT_PRODUCT_SKU ===
+              "function"
+            ) {
+              window
+                .RUMBO_SELECT_PRODUCT_SKU(
+                  card,
+                  sku
+                );
+            }
+          }
+        );
+      });
+
   });
 </script>
 ```
