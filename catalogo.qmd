@@ -1836,7 +1836,7 @@ title-block-banner: false
       <!-- YERBA -->
 
       <article class="catalog-card" data-category="yerba" data-product-sku="YERB-001">
-        <div class="catalog-media"><img src="images/productos/yerba-baldo.jpeg" alt="Yerba Baldo de un kilogramo" loading="lazy"></div>
+        <div class="catalog-media"><img src="images/productos/yerba-baldo.jpeg" alt="Paquete de yerba mate Baldo de 1 kg" loading="lazy"></div>
         <div class="catalog-body">
           <span class="product-category">Yerba</span>
           <h2>Yerba Baldo 1 kg</h2>
