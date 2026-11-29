@@ -9,13 +9,13 @@ document.addEventListener("DOMContentLoaded", () => {
     requestTimeoutMs: 90000,
 
     pickupAddress:
-      "Aranjuez Pte. 399, 8700585 Quilicura, Región Metropolitana",
+      "Rancagua (te enviamos la dirección exacta al confirmar el pedido)",
 
     pickupRegion:
-      "Región Metropolitana",
+      "Región del Libertador General Bernardo O'Higgins",
 
     pickupCommune:
-      "Quilicura",
+      "Rancagua",
 
     blueExpressTransitDays: Object.freeze({
       "Región Metropolitana": 1,
@@ -852,7 +852,7 @@ function handleAppsScriptMessage(event) {
                 checked>
 
               <span>
-                <strong>Retiro en Quilicura</strong>
+                <strong>Retiro en Rancagua</strong>
                 <small>Sin costo de envío</small>
               </span>
             </label>
@@ -1277,7 +1277,7 @@ function handleAppsScriptMessage(event) {
     if (esRetiro) {
       return `
         <div class="delivery-summary">
-          <strong>Retiro en Quilicura</strong>
+          <strong>Retiro en Rancagua</strong>
 
           <p>
             ${escapeHtml(

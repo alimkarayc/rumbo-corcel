@@ -10,7 +10,7 @@ title-block-banner: false
   <div class="home-carousel-viewport">
     <div class="home-carousel-track" data-home-carousel-track>
 
-      <article class="home-slide home-slide-cover" data-home-slide aria-label="1 de 5">
+      <article class="home-slide home-slide-cover" data-home-slide aria-label="1 de 4">
 
         <div class="hero-background" aria-hidden="true"></div>
         <div class="hero-overlay" aria-hidden="true"></div>
@@ -50,7 +50,7 @@ title-block-banner: false
 
               <div>
                 <strong>Envíos a todo Chile</strong>
-                <small>Retiro en Quilicura o envío por Blue Express</small>
+                <small>Retiro y delivery en Rancagua, o envío por pagar a todo Chile</small>
               </div>
             </div>
 
@@ -72,7 +72,7 @@ title-block-banner: false
       <article
         class="home-slide home-slide-novedad"
         data-home-slide
-        aria-label="2 de 5"
+        aria-label="2 de 4"
       >
 
         <div class="home-novedad-inner">
@@ -141,44 +141,7 @@ title-block-banner: false
 
 
 
-      <article class="home-slide home-slide-novedad" data-home-slide aria-label="3 de 5">
-        <div class="home-novedad-inner">
-
-          <div class="home-novedad-copy">
-            <p class="home-novedad-kicker">MITOS DEL MATE</p>
-            <h2>¿El mate da cáncer?</h2>
-            <p>
-              La respuesta no está en la yerba, sino en cómo entendemos la temperatura.
-              Revisa esta guía visual y conoce el contexto detrás del mito.
-            </p>
-            <div class="home-novedad-actions">
-              <a href="novedad-mate-cancer.html"
-                 class="button button-primary"
-                 data-novedad-open
-                 data-home-slide-index="2">
-                Abrir publicación
-              </a>
-              <a href="novedades.html" class="home-novedad-secondary">
-                Ver todas las novedades
-              </a>
-            </div>
-          </div>
-
-          <a href="novedad-mate-cancer.html"
-             class="home-novedad-cover"
-             data-novedad-open
-             data-home-slide-index="2"
-             aria-label="Abrir publicación sobre el mate y el cáncer">
-            <img
-              src="images/novedades/mate-cancer/portada.png"
-              alt="Portada de la publicación El mate da cáncer">
-            <span>Leer publicación completa →</span>
-          </a>
-
-        </div>
-      </article>
-
-      <article class="home-slide home-slide-novedad" data-home-slide aria-label="4 de 5">
+      <article class="home-slide home-slide-novedad" data-home-slide aria-label="3 de 4">
         <div class="home-novedad-inner">
 
           <div class="home-novedad-copy">
@@ -192,7 +155,7 @@ title-block-banner: false
               <a href="novedad-calabaza-acero.html"
                  class="button button-primary"
                  data-novedad-open
-                 data-home-slide-index="3">
+                 data-home-slide-index="2">
                 Ver comparación
               </a>
               <a href="novedades.html" class="home-novedad-secondary">
@@ -204,7 +167,7 @@ title-block-banner: false
           <a href="novedad-calabaza-acero.html"
              class="home-novedad-cover"
              data-novedad-open
-             data-home-slide-index="3"
+             data-home-slide-index="2"
              aria-label="Abrir comparación entre mate de calabaza y acero inoxidable">
             <img
               src="images/novedades/calabaza-acero/portada.png"
@@ -215,7 +178,7 @@ title-block-banner: false
         </div>
       </article>
 
-      <article class="home-slide home-slide-novedad" data-home-slide aria-label="5 de 5">
+      <article class="home-slide home-slide-novedad" data-home-slide aria-label="4 de 4">
         <div class="home-novedad-inner">
 
           <div class="home-novedad-copy">
@@ -229,7 +192,7 @@ title-block-banner: false
               <a href="novedad-mate-costumbre.html"
                  class="button button-primary"
                  data-novedad-open
-                 data-home-slide-index="4">
+                 data-home-slide-index="3">
                 Descubrir razones
               </a>
               <a href="novedades.html" class="home-novedad-secondary">
@@ -241,7 +204,7 @@ title-block-banner: false
           <a href="novedad-mate-costumbre.html"
              class="home-novedad-cover"
              data-novedad-open
-             data-home-slide-index="4"
+             data-home-slide-index="3"
              aria-label="Abrir publicación sobre tomar mate por costumbre">
             <img
               src="images/novedades/mate-costumbre/portada.png"
@@ -290,20 +253,13 @@ title-block-banner: false
     <button
       type="button"
       data-home-dot="2"
-      aria-label="Ver El mate da cáncer"
-      aria-selected="false"
-    ></button>
-
-    <button
-      type="button"
-      data-home-dot="3"
       aria-label="Ver Calabaza o acero"
       aria-selected="false"
     ></button>
 
     <button
       type="button"
-      data-home-dot="4"
+      data-home-dot="3"
       aria-label="Ver Mate por costumbre"
       aria-selected="false"
     ></button>
@@ -313,7 +269,7 @@ title-block-banner: false
   <div class="home-carousel-counter" aria-live="polite">
     <span data-home-current>01</span>
     <span aria-hidden="true">/</span>
-    <span>05</span>
+    <span>04</span>
   </div>
 
 </section>
@@ -503,7 +459,7 @@ title-block-banner: false
 
 
             <h3>
-              Imperial Cincelado
+              Imperial Fleje y Virola de Acero
             </h3>
 
 
@@ -685,12 +641,12 @@ title-block-banner: false
 
 
             <h3>
-              Imperial Cincelado
+              Mate Torpedo Cincelado
             </h3>
 
 
             <p>
-              Mate imperial artesanal disponible en cuero
+              Mate torpedo artesanal disponible en cuero
               café y negro, con virola cincelada.
             </p>
 
