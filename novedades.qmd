@@ -1,5 +1,6 @@
 ---
 title: "Novedades"
+description: "Cultura matera, consejos y lo nuevo de Rumbo Corcel."
 page-layout: full
 ---
 

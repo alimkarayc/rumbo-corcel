@@ -298,8 +298,34 @@ document.addEventListener(
         </button>
       `;
 
-      if (rightNavbar) {
-        rightNavbar.prepend(wrapper);
+      // En celular el menú se colapsa: el carrito sale del menú y queda
+      // siempre visible en la barra, junto a la lupa.
+      const navbarContainer =
+        document.querySelector(".navbar .navbar-container");
+
+      const mobileQuery =
+        window.matchMedia("(max-width: 991.98px)");
+
+      const placeCartButton = () => {
+        if (mobileQuery.matches && navbarContainer) {
+          wrapper.classList.add("cart-nav-mobile");
+
+          const search =
+            navbarContainer.querySelector("#quarto-search");
+
+          navbarContainer.insertBefore(
+            wrapper,
+            search || navbarContainer.querySelector(".navbar-toggler")
+          );
+        } else if (rightNavbar) {
+          wrapper.classList.remove("cart-nav-mobile");
+          rightNavbar.prepend(wrapper);
+        }
+      };
+
+      if (rightNavbar || navbarContainer) {
+        placeCartButton();
+        mobileQuery.addEventListener("change", placeCartButton);
       } else {
         wrapper.classList.add(
           "cart-nav-fallback"

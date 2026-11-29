@@ -15,7 +15,7 @@
   visibility: hidden;
   opacity: 0;
 
-  background: rgba(15, 11, 9, 0.72);
+  background: rgba(10, 16, 13, 0.72);
 
   transition:
     opacity 220ms ease,
@@ -206,7 +206,7 @@
 }
 
 .checkout-submit:hover:not(:disabled) {
-  color: #241a16;
+  color: #1b2621;
   background: var(--bronze);
   border-color: var(--bronze);
 }
