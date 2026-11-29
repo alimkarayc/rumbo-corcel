@@ -1787,7 +1787,7 @@ title-block-banner: false
           <span class="product-category">Kit</span>
           <h2>El Primer Rumbo — con yerba</h2>
           <div class="catalog-tags"><span>Camionero</span><span>Bombilla</span><span>Yerba Baldo</span></div>
-          <p>Camionero Algarrobo, bombilla de acero y yerba Baldo de 1 kg.</p>
+          <p>Mate camionero de algarrobo, bombilla de acero y 1 kg de yerba Baldo.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$37.990</strong>
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
@@ -1799,9 +1799,7 @@ title-block-banner: false
         <div class="catalog-body">
           <span class="product-category">Kit</span>
           <h2>El Virola — con yerba</h2>
-          <div class="catalog-tags"><span>Imperial Virola</span><span>Bombilla</span><span>Yerba Baldo</span></div>
-          <p>Imperial Virola Deluxe, bombilla de acero y yerba Baldo de 1 kg.</p>
-          <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
+                    <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$51.990</strong>
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
@@ -1813,23 +1811,93 @@ title-block-banner: false
           <span class="product-category">Kit</span>
           <h2>Matera Lista — con yerba</h2>
           <div class="catalog-tags"><span>Camionero</span><span>Matera</span><span>Bombilla y yerba</span></div>
-          <p>Camionero, matera símil cuero, bombilla de acero y yerba Baldo.</p>
+          <p>Matera, mate, bombilla y yerba.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$55.990</strong>
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
 
-      <article class="catalog-card" data-category="kits" data-product-sku="KIT-008">
-        <div class="catalog-media"><img src="images/productos/nuevas/KIT-008.jpg" alt="Kit El Virola sin yerba" loading="lazy"></div>
+      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-005">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-005.jpg" alt="Kit El Maestro: matera de cuero negra, mate imperial cincelado café y bombillón curvo" loading="lazy"></div>
         <div class="catalog-body">
-          <div class="featured-labels"><span class="product-category">Kit</span><span class="product-badge">Sin yerba</span></div>
-          <h2>El Virola — sin yerba</h2>
-          <div class="catalog-tags"><span>Imperial Virola</span><span>Bombilla de acero</span></div>
-          <p>Imperial Virola Deluxe y bombilla de acero, sin incluir yerba.</p>
-          <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
-          <strong class="catalog-price">$40.990</strong>
-          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
+          <span class="product-category">Kit</span>
+          <h2>El Maestro</h2>
+          <p>Mate imperial cincelado café, bombillón de alpaca curvo, matera de cuero negra y 1 kg de yerba Baldo.</p>
+          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <strong class="catalog-price">$114.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-003">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-003.jpg" alt="Kit El Compañero" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>El Compañero</h2>
+          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <strong class="catalog-price">$74.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-015">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-015.jpg" alt="Kit Imperial Croco Negro con bombillón de alpaca" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Kit Imperial Croco Negro</h2>
+          <p>Mate imperial de calabaza, cuero grabado croco y virola de alpaca, más bombillón de alpaca.</p>
+          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <strong class="catalog-price">$68.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-016">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-016.jpg" alt="Kit Torpedo Cincelado Negro con bombillón de alpaca" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Kit Torpedo Cincelado Negro</h2>
+          <p>Mate Torpedo Cincelado Negro, más bombillón de alpaca.</p>
+          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <strong class="catalog-price">$67.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-014">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-014.jpg" alt="Kit Imperial Alpaca Rojizo con bombillón de alpaca" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Kit Imperial Alpaca Rojizo</h2>
+          <p>Mate imperial de calabaza, cuero rojizo y virola de alpaca, más bombillón de alpaca.</p>
+          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <strong class="catalog-price">$65.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-012">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-012.jpg" alt="Dúo Premium: mate imperial negro y bombillón" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Dúo Premium</h2>
+          <p>Mate imperial de acero inoxidable, cuero negro y virola de alpaca, más bombillón.</p>
+          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <strong class="catalog-price">$63.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-013">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-013.jpg" alt="Kit Imperial Borravino con bombillón de alpaca" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Kit Imperial Borravino</h2>
+          <p>Mate imperial de calabaza, cuero borravino y virola de acero, más bombillón de alpaca.</p>
+          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <strong class="catalog-price">$61.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
       </article>
 
