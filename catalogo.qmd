@@ -245,7 +245,7 @@ title-block-banner: false
         </div>
         <div class="catalog-body">
           <span class="product-category">Mate</span>
-          <h2>Mate Camionero de algarrobo y virola de acero</h2>
+          <h2>Camionero de algarrobo</h2>
           <div class="catalog-tags"><span>Necesita curado</span><span>Algarrobo</span><span>Virola de acero</span><span>Boca ancha</span></div>
           <p>Algarrobo macizo, resistente y cómodo para el uso diario. Necesita curado.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
@@ -270,7 +270,7 @@ title-block-banner: false
         </div>
         <div class="catalog-body">
           <span class="product-category">Mate</span>
-          <h2>Mate Imperial de algarrobo y virola de alpaca</h2>
+          <h2>Imperial de algarrobo</h2>
           <div class="catalog-tags"><span>Necesita curado</span><span>Algarrobo</span><span>Virola de alpaca</span></div>
           <p>Algarrobo firme, con virola de alpaca cincelada y buen peso en mano. Necesita curado.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
@@ -297,7 +297,7 @@ title-block-banner: false
         </div>
         <div class="catalog-body">
           <span class="product-category">Mate</span>
-          <h2>Mate Imperial de acero inoxidable, cuero negro y virola de alpaca</h2>
+          <h2>Imperial negro</h2>
           <div class="catalog-tags"><span>Virola de alpaca</span><span>Interior a elección</span></div>
           <p>Interior de calabaza o acero inoxidable, según disponibilidad.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
@@ -327,7 +327,7 @@ title-block-banner: false
         </div>
         <div class="catalog-body">
           <span class="product-category">Mate</span>
-          <h2>Mate Imperial de calabaza, cuero café y virola de alpaca cincelada</h2>
+          <h2>Imperial café cincelado</h2>
           <div class="catalog-tags"><span>Necesita curado</span><span>Cuero café</span><span>Interior de calabaza</span><span>Pieza única</span></div>
           <p>Calabaza forrada en cuero café con virola de alpaca cincelada a mano.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
@@ -460,7 +460,7 @@ title-block-banner: false
 </div>
 
           <h2>
-            Mate Imperial de calabaza, cuero rojizo y virola de alpaca
+            Imperial rojizo · alpaca
           </h2>
 
           <div class="catalog-tags">
@@ -646,7 +646,7 @@ title-block-banner: false
 </div>
 
           <h2>
-            Mate Imperial de calabaza y virola de acero
+            Imperial · virola de acero
           </h2>
 
           <div class="catalog-tags">
@@ -922,7 +922,7 @@ title-block-banner: false
 </div>
 
           <h2>
-            Mate Torpedo Cincelado
+            Torpedo cincelado
           </h2>
 
           <div class="catalog-tags">
@@ -1134,7 +1134,7 @@ title-block-banner: false
 </div>
 
           <h2>
-  Mate Imperial de calabaza, cuero grabado croco y virola de alpaca
+  Imperial croco
           </h2>
 
           <div class="catalog-tags">
@@ -1329,7 +1329,7 @@ title-block-banner: false
 </div>
 
           <h2>
-            Bombillón de alpaca curvo
+            Bombillón curvo
           </h2>
 
           <div class="catalog-tags">
@@ -1493,7 +1493,7 @@ title-block-banner: false
 </div>
 
           <h2>
-            Bombillón de alpaca pico loro
+            Bombillón pico loro
           </h2>
 
           <div class="catalog-tags">
@@ -1660,7 +1660,7 @@ title-block-banner: false
 </div>
 
           <h2>
-            Bombillón de alpaca pico recto
+            Bombillón recto
           </h2>
 
           <div class="catalog-tags">

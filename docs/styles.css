@@ -3658,3 +3658,102 @@ blockquote,
   aspect-ratio: auto;
   overflow: visible;
 }
+
+/* =========================================================
+   PROPUESTA: TARJETAS QUE DESTACAN EL PRODUCTO
+   Foto primero, nombre corto, precio grande, sello sobre la foto
+   y catálogo en modo claro (crema), como pide el manual para captar atención.
+   ========================================================= */
+
+.catalog-section {
+  background: var(--cream) !important;
+}
+
+.catalog-card {
+  position: relative;
+  background: #fffdfa;
+  border: 0;
+  box-shadow: 0 6px 22px rgba(34, 48, 42, 0.1);
+}
+
+.catalog-card .product-category {
+  display: none;
+}
+
+.catalog-card .featured-labels,
+.catalog-card .catalog-product-labels {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 3;
+  margin: 0;
+}
+
+.catalog-card .product-badge {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.catalog-price {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 620px) {
+  .catalog-filters {
+    background: rgba(242, 232, 217, 0.96);
+  }
+
+  .catalog-filter {
+    color: var(--forest-dark);
+    border-color: rgba(34, 48, 42, 0.25);
+    background: #fffdfa;
+  }
+
+  .catalog-filter.is-active {
+    color: var(--forest-dark);
+  }
+
+  .catalog-body p:not(.stock-status),
+  .catalog-body hr,
+  .catalog-body .variant-detail {
+    display: none !important;
+  }
+
+  .catalog-body h2 {
+    min-height: 2.45em;
+    margin-top: 0.2rem;
+    font-size: 1.05rem;
+    border: 0;
+  }
+
+  .catalog-price {
+    font-size: 1.3rem;
+  }
+}
+
+/* Favoritos del inicio: mismo criterio */
+
+.featured-card {
+  position: relative;
+}
+
+.featured-card .product-category {
+  display: none;
+}
+
+.featured-card .featured-labels {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+}
+
+@media (max-width: 760px) {
+  .featured-card p:not(.stock-status) {
+    display: none;
+  }
+
+  .featured-card h3 {
+    margin-top: 0.2rem;
+    font-size: 1.35rem;
+  }
+}

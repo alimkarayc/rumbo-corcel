@@ -398,7 +398,7 @@ title-block-banner: false
             </div>
 
             <h3>
-              Bombillón de alpaca curvo
+              Bombillón curvo
             </h3>
 
             <p>
@@ -474,7 +474,7 @@ title-block-banner: false
 
 
             <h3>
-              Mate Imperial de calabaza y virola de acero
+              Imperial · virola de acero
             </h3>
 
 
@@ -656,7 +656,7 @@ title-block-banner: false
 
 
             <h3>
-              Mate Torpedo Cincelado
+              Torpedo cincelado
             </h3>
 
 
@@ -818,7 +818,7 @@ title-block-banner: false
 
 
             <h3>
-              Mate Imperial de calabaza, cuero café y virola de alpaca cincelada
+              Imperial café cincelado
             </h3>
 
 
