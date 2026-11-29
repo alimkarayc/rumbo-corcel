@@ -3658,3 +3658,95 @@ blockquote,
   aspect-ratio: auto;
   overflow: visible;
 }
+
+/* =========================================================
+   REGALOS DE NAVIDAD (se quita solo después del 22-dic-2026)
+   ========================================================= */
+
+.regalos-navidad {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(4rem, 8vw, 6rem) 1.5rem;
+  text-align: center;
+  background-color: var(--forest-dark);
+  border-top: 1px solid rgba(196, 154, 74, 0.25);
+}
+
+.regalos-navidad h2 {
+  margin: 0 0 1rem;
+  color: var(--cream);
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+}
+
+.regalos-navidad .section-introduction {
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  color: rgba(242, 232, 217, 0.8);
+}
+
+.regalos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1080px;
+  margin: 0 auto 2.25rem;
+  text-align: left;
+}
+
+.regalo-card h3 {
+  margin: 0.2rem 0 0.5rem;
+  color: var(--forest-dark);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.regalo-card .catalog-media {
+  aspect-ratio: 1 / 1;
+}
+
+.regalos-mas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .regalos-navidad {
+    padding-inline: 0;
+  }
+
+  .regalos-navidad h2,
+  .regalos-navidad .section-eyebrow,
+  .regalos-navidad .section-introduction {
+    padding-inline: 1.5rem;
+  }
+
+  /* En el celular, los kits se deslizan de lado */
+  .regalos-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    overflow-x: auto;
+    padding: 0.5rem 1.5rem 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .regalos-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .regalo-card {
+    scroll-snap-align: center;
+  }
+
+  .regalo-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .regalo-card .catalog-body p:not(.stock-status) {
+    display: block;
+    -webkit-line-clamp: unset;
+  }
+}
