@@ -3757,3 +3757,17 @@ blockquote,
     font-size: 1.35rem;
   }
 }
+
+/* Propuesta: filtros visibles sobre el fondo crema en todas las pantallas */
+.catalog-filter {
+  color: var(--forest-dark);
+  background: #fffdfa;
+  border-color: rgba(34, 48, 42, 0.25);
+}
+
+.catalog-filter:hover,
+.catalog-filter.is-active {
+  color: var(--forest-dark);
+  background: var(--bronze);
+  border-color: var(--bronze);
+}
