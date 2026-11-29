@@ -3551,7 +3551,7 @@ blockquote,
     display: none !important;
   }
 
-  .catalog-body p {
+  .catalog-body p:not(.stock-status) {
     display: -webkit-box;
     overflow: hidden;
     -webkit-line-clamp: 3;
@@ -3604,8 +3604,8 @@ blockquote,
 
 @media (max-width: 620px) {
   .stock-status {
-    white-space: nowrap;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
   }
 
   .stock-status::before {
@@ -3616,4 +3616,45 @@ blockquote,
 
 .nosotros-etiqueta {
   color: rgba(242, 232, 217, 0.82) !important;
+}
+
+
+/* Fotos completas: sin recortes (antes se cortaba arriba y abajo) */
+
+.catalog-media,
+.featured-media {
+  background-color: #efe6d9;
+}
+
+.catalog-media img,
+.catalog-gallery-main,
+.featured-media img {
+  object-fit: contain !important;
+  background-color: #efe6d9;
+}
+
+/* Botón de las tarjetas: texto centrado y sin desbordarse */
+
+.product-cta,
+.add-to-cart {
+  text-align: center;
+  justify-content: center;
+  padding-inline: 0.75rem;
+}
+
+@media (max-width: 620px) {
+  .catalog-card .product-cta,
+  .catalog-card .add-to-cart {
+    min-height: 44px;
+    padding: 0.5rem 0.4rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+}
+
+/* La galería del catálogo es cuadrada: el contenedor no la corta */
+.catalog-media.catalog-gallery {
+  aspect-ratio: auto;
+  overflow: visible;
 }
