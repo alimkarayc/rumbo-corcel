@@ -520,7 +520,7 @@ title-block-banner: false
             <img
               class="catalog-gallery-main"
               src="images/productos/agosto/mates/MATE-007_CAFE (0).jpg"
-              alt="Mate MATE-007 color café"
+              alt="Mate Imperial de cuero rojizo y virola de acero"
               loading="lazy"
             >
 
@@ -567,7 +567,7 @@ title-block-banner: false
             >
               <img
                 src="images/productos/agosto/mates/MATE-007_CAFE (0).jpg"
-                alt="Mate color café, vista 1"
+                alt="Mate cuero rojizo y virola de acero, vista 1"
                 loading="lazy"
               >
             </button>
@@ -580,7 +580,7 @@ title-block-banner: false
             >
               <img
                 src="images/productos/agosto/mates/MATE-007_CAFE (2).jpg"
-                alt="Mate color café, vista 2"
+                alt="Mate cuero rojizo y virola de acero, vista 2"
                 loading="lazy"
               >
             </button>
@@ -596,7 +596,7 @@ title-block-banner: false
             >
               <img
                 src="images/productos/agosto/mates/MATE-007_PURP (0).jpg"
-                alt="Mate color morado, vista 1"
+                alt="Mate cuero borravino y virola de acero, vista 1"
                 loading="lazy"
               >
             </button>
@@ -609,7 +609,7 @@ title-block-banner: false
             >
               <img
                 src="images/productos/agosto/mates/MATE-007_PURP (2).jpg"
-                alt="Mate color morado, vista 2"
+                alt="Mate cuero borravino y virola de acero, vista 2"
                 loading="lazy"
               >
             </button>
@@ -622,7 +622,7 @@ title-block-banner: false
             >
               <img
                 src="images/productos/agosto/mates/MATE-007_PURP (3).jpg"
-                alt="Mate color morado, vista 3"
+                alt="Mate cuero borravino y virola de acero, vista 3"
                 loading="lazy"
               >
             </button>
@@ -666,7 +666,7 @@ title-block-banner: false
             <div class="variant-label">
               Color:
               <strong data-selected-variant>
-                Café
+                Rojizo
               </strong>
             </div>
 
@@ -677,11 +677,11 @@ title-block-banner: false
                 class="variant-option is-active"
                 data-variant-option
                 data-variant-sku="MATE-007_CAFE"
-                data-variant-label="Café"
+                data-variant-label="Rojizo"
                 data-variant-detail="Tamaño grande"
                 aria-pressed="true"
               >
-                Café
+                Rojizo
               </button>
 
               <button
@@ -689,11 +689,11 @@ title-block-banner: false
                 class="variant-option"
                 data-variant-option
                 data-variant-sku="MATE-007_PURP"
-                data-variant-label="Morado"
+                data-variant-label="Borravino"
                 data-variant-detail="Tamaño más compacto"
                 aria-pressed="false"
               >
-                Morado
+                Borravino
               </button>
 
             </div>
