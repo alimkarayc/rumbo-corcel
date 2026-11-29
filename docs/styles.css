@@ -3750,3 +3750,21 @@ blockquote,
     -webkit-line-clamp: unset;
   }
 }
+
+/* Selector de bombillón en tarjetas angostas del celular */
+@media (max-width: 620px) {
+  .catalog-card .variant-options {
+    gap: 0.35rem;
+  }
+
+  .catalog-card .variant-option {
+    min-height: 36px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.74rem;
+  }
+
+  .catalog-card .variant-label,
+  .catalog-card .variant-detail {
+    font-size: 0.74rem;
+  }
+}

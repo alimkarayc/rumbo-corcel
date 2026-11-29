@@ -1818,88 +1818,148 @@ title-block-banner: false
         </div>
       </article>
 
-      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-005">
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-005">
         <div class="catalog-media"><img src="images/productos/nuevas/KIT-005.jpg" alt="Kit El Maestro: matera de cuero negra, mate imperial cincelado café y bombillón curvo" loading="lazy"></div>
         <div class="catalog-body">
           <span class="product-category">Kit</span>
           <h2>El Maestro</h2>
           <p>Mate imperial cincelado café, bombillón de alpaca curvo, matera de cuero negra y 1 kg de yerba Baldo.</p>
-          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$114.990</strong>
-          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
 
-      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-003">
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-003-REC">
         <div class="catalog-media"><img src="images/productos/nuevas/KIT-003.jpg" alt="Kit El Compañero" loading="lazy"></div>
         <div class="catalog-body">
           <span class="product-category">Kit</span>
           <h2>El Compañero</h2>
-          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <div class="product-variants">
+            <div class="variant-label">Bombillón: <strong data-selected-variant>Pico recto</strong></div>
+            <div class="variant-options">
+              <button type="button" class="variant-option is-active" data-variant-option data-variant-sku="KIT-003-REC" data-variant-label="Pico recto" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="true">Pico recto</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-003-LOR" data-variant-label="Pico loro" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="false">Pico loro</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-003-CUR" data-variant-label="Curvo" data-variant-detail="El bombillón curvo suma $2.000" aria-pressed="false">Curvo (+$2.000)</button>
+            </div>
+            <div class="variant-detail" data-variant-description>Pico recto o pico loro: mismo precio</div>
+          </div>
+          <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$74.990</strong>
-          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
 
-      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-015">
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-015-REC">
         <div class="catalog-media"><img src="images/productos/nuevas/KIT-015.jpg" alt="Kit Imperial Croco Negro con bombillón de alpaca" loading="lazy"></div>
         <div class="catalog-body">
           <span class="product-category">Kit</span>
           <h2>Kit Imperial Croco Negro</h2>
           <p>Mate imperial de calabaza, cuero grabado croco y virola de alpaca, más bombillón de alpaca.</p>
-          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <div class="product-variants">
+            <div class="variant-label">Bombillón: <strong data-selected-variant>Pico recto</strong></div>
+            <div class="variant-options">
+              <button type="button" class="variant-option is-active" data-variant-option data-variant-sku="KIT-015-REC" data-variant-label="Pico recto" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="true">Pico recto</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-015-LOR" data-variant-label="Pico loro" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="false">Pico loro</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-015-CUR" data-variant-label="Curvo" data-variant-detail="El bombillón curvo suma $2.000" aria-pressed="false">Curvo (+$2.000)</button>
+            </div>
+            <div class="variant-detail" data-variant-description>Pico recto o pico loro: mismo precio</div>
+          </div>
+          <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$68.990</strong>
-          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
 
-      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-016">
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-016-REC">
         <div class="catalog-media"><img src="images/productos/nuevas/KIT-016.jpg" alt="Kit Torpedo Cincelado Negro con bombillón de alpaca" loading="lazy"></div>
         <div class="catalog-body">
           <span class="product-category">Kit</span>
           <h2>Kit Torpedo Cincelado Negro</h2>
           <p>Mate Torpedo Cincelado Negro, más bombillón de alpaca.</p>
-          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <div class="product-variants">
+            <div class="variant-label">Bombillón: <strong data-selected-variant>Pico recto</strong></div>
+            <div class="variant-options">
+              <button type="button" class="variant-option is-active" data-variant-option data-variant-sku="KIT-016-REC" data-variant-label="Pico recto" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="true">Pico recto</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-016-LOR" data-variant-label="Pico loro" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="false">Pico loro</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-016-CUR" data-variant-label="Curvo" data-variant-detail="El bombillón curvo suma $2.000" aria-pressed="false">Curvo (+$2.000)</button>
+            </div>
+            <div class="variant-detail" data-variant-description>Pico recto o pico loro: mismo precio</div>
+          </div>
+          <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$67.990</strong>
-          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
 
-      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-014">
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-014-REC">
         <div class="catalog-media"><img src="images/productos/nuevas/KIT-014.jpg" alt="Kit Imperial Alpaca Rojizo con bombillón de alpaca" loading="lazy"></div>
         <div class="catalog-body">
           <span class="product-category">Kit</span>
           <h2>Kit Imperial Alpaca Rojizo</h2>
           <p>Mate imperial de calabaza, cuero rojizo y virola de alpaca, más bombillón de alpaca.</p>
-          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <div class="product-variants">
+            <div class="variant-label">Bombillón: <strong data-selected-variant>Pico recto</strong></div>
+            <div class="variant-options">
+              <button type="button" class="variant-option is-active" data-variant-option data-variant-sku="KIT-014-REC" data-variant-label="Pico recto" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="true">Pico recto</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-014-LOR" data-variant-label="Pico loro" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="false">Pico loro</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-014-CUR" data-variant-label="Curvo" data-variant-detail="El bombillón curvo suma $2.000" aria-pressed="false">Curvo (+$2.000)</button>
+            </div>
+            <div class="variant-detail" data-variant-description>Pico recto o pico loro: mismo precio</div>
+          </div>
+          <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$65.990</strong>
-          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
 
-      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-012">
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-012-REC">
         <div class="catalog-media"><img src="images/productos/nuevas/KIT-012.jpg" alt="Dúo Premium: mate imperial negro y bombillón" loading="lazy"></div>
         <div class="catalog-body">
           <span class="product-category">Kit</span>
           <h2>Dúo Premium</h2>
-          <p>Mate imperial de acero inoxidable, cuero negro y virola de alpaca, más bombillón.</p>
-          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <p>Mate imperial de acero inoxidable, cuero negro y virola de alpaca, más bombillón de alpaca.</p>
+          <div class="product-variants">
+            <div class="variant-label">Bombillón: <strong data-selected-variant>Pico recto</strong></div>
+            <div class="variant-options">
+              <button type="button" class="variant-option is-active" data-variant-option data-variant-sku="KIT-012-REC" data-variant-label="Pico recto" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="true">Pico recto</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-012-LOR" data-variant-label="Pico loro" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="false">Pico loro</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-012-CUR" data-variant-label="Curvo" data-variant-detail="El bombillón curvo suma $2.000" aria-pressed="false">Curvo (+$2.000)</button>
+            </div>
+            <div class="variant-detail" data-variant-description>Pico recto o pico loro: mismo precio</div>
+          </div>
+          <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$63.990</strong>
-          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
 
-      <article class="catalog-card" data-category="kits" data-kit-consulta="KIT-013">
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-013-REC">
         <div class="catalog-media"><img src="images/productos/nuevas/KIT-013.jpg" alt="Kit Imperial Borravino con bombillón de alpaca" loading="lazy"></div>
         <div class="catalog-body">
           <span class="product-category">Kit</span>
           <h2>Kit Imperial Borravino</h2>
           <p>Mate imperial de calabaza, cuero borravino y virola de acero, más bombillón de alpaca.</p>
-          <p class="stock-status is-low">Consulta disponibilidad</p>
+          <div class="product-variants">
+            <div class="variant-label">Bombillón: <strong data-selected-variant>Pico recto</strong></div>
+            <div class="variant-options">
+              <button type="button" class="variant-option is-active" data-variant-option data-variant-sku="KIT-013-REC" data-variant-label="Pico recto" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="true">Pico recto</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-013-LOR" data-variant-label="Pico loro" data-variant-detail="Pico recto o pico loro: mismo precio" aria-pressed="false">Pico loro</button>
+              <button type="button" class="variant-option" data-variant-option data-variant-sku="KIT-013-CUR" data-variant-label="Curvo" data-variant-detail="El bombillón curvo suma $2.000" aria-pressed="false">Curvo (+$2.000)</button>
+            </div>
+            <div class="variant-detail" data-variant-description>Pico recto o pico loro: mismo precio</div>
+          </div>
+          <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$61.990</strong>
-          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
+
+
+
+
+
+
 
       <!-- YERBA -->
 
