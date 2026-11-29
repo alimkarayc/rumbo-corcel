@@ -1,5 +1,6 @@
 ---
 title: "¿Sigues tomando mate por costumbre?"
+description: "El mate es más que costumbre: es pausa, ronda y compañía."
 page-layout: full
 ---
 

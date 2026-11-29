@@ -6,9 +6,9 @@
   --forest-dark: #22302a;
   --forest-medium: #3e5247;
 
-  --leather-dark: #271b17;
-  --leather: #38261f;
-  --leather-light: #4b3329;
+  --leather-dark: #1b2621;
+  --leather: #22302a;
+  --leather-light: #2c3d35;
 
   --bronze: #c49a4a;
   --bronze-dark: #8b6a3e;
@@ -180,7 +180,7 @@ main.content {
     ),
     linear-gradient(
       0deg,
-      rgba(39, 27, 23, 0.38) 0%,
+      rgba(27, 38, 33, 0.38) 0%,
       transparent 38%
     );
 }
@@ -277,13 +277,13 @@ main.content {
 }
 
 .button-primary {
-  color: #241a16;
+  color: #1b2621;
   background-color: var(--bronze);
   border-color: var(--bronze);
 }
 
 .button-primary:hover {
-  color: #241a16;
+  color: #1b2621;
   background-color: #d1ab61;
 }
 
@@ -414,9 +414,9 @@ main.content {
     ),
     linear-gradient(
       145deg,
-      #251915 0%,
-      #3a271f 47%,
-      #281b17 100%
+      #18231e 0%,
+      #22302a 47%,
+      #1a2520 100%
     );
 }
 
@@ -779,7 +779,7 @@ main.content {
 }
 
 .product-badge {
-  color: #281d18;
+  color: #1b2621;
   background-color: var(--bronze);
 }
 
@@ -841,7 +841,7 @@ main.content {
 }
 
 .product-cta:hover {
-  color: #241a16;
+  color: #1b2621;
   background-color: var(--bronze);
 
   border-color: var(--bronze);
@@ -881,7 +881,7 @@ main.content {
 }
 
 .carousel-arrow:hover {
-  color: #241a16;
+  color: #1b2621;
   background-color: var(--bronze);
 
   transform: translateY(-50%) scale(1.06);
@@ -1005,9 +1005,9 @@ main.content {
     ),
     linear-gradient(
       145deg,
-      #251915,
-      #38261f 52%,
-      #281b17
+      #18231e,
+      #22302a 52%,
+      #1a2520
     );
 }
 
@@ -1042,7 +1042,7 @@ main.content {
 
 .catalog-filter:hover,
 .catalog-filter.is-active {
-  color: #251a16;
+  color: #1b2621;
   background-color: var(--bronze);
 
   transform: translateY(-2px);
@@ -1215,9 +1215,9 @@ body {
     ),
     linear-gradient(
       145deg,
-      #251915 0%,
-      #3a271f 47%,
-      #281b17 100%
+      #18231e 0%,
+      #22302a 47%,
+      #1a2520 100%
     );
 
   background-attachment: fixed;
@@ -1326,11 +1326,11 @@ main.content,
   background:
     linear-gradient(
       to bottom,
-      rgba(37, 25, 21, 0) 0%,
-      rgba(37, 25, 21, 0.08) 24%,
-      rgba(37, 25, 21, 0.38) 54%,
-      rgba(37, 25, 21, 0.78) 78%,
-      #251915 100%
+      rgba(27, 38, 33, 0) 0%,
+      rgba(27, 38, 33, 0.08) 24%,
+      rgba(27, 38, 33, 0.38) 54%,
+      rgba(27, 38, 33, 0.78) 78%,
+      #18231e 100%
     );
 }
 
@@ -1518,7 +1518,7 @@ a.anchor-section,
   height: 19px;
   padding-inline: 4px;
 
-  color: #241a16;
+  color: #1b2621;
   background-color: var(--bronze);
 
   border: 2px solid var(--forest-dark);
@@ -1561,7 +1561,7 @@ a.anchor-section,
   visibility: hidden;
 
   background-color:
-    rgba(15, 11, 9, 0.62);
+    rgba(10, 16, 13, 0.62);
 
   opacity: 0;
 
@@ -1990,7 +1990,7 @@ a.anchor-section,
 }
 
 .cart-checkout:hover:not(:disabled) {
-  color: #241a16;
+  color: #1b2621;
   background-color: var(--bronze);
 
   border-color: var(--bronze);
@@ -2111,7 +2111,7 @@ a.anchor-section,
 body > .cart-overlay {
   z-index: 5000 !important;
 
-  background-color: rgba(15, 11, 9, 0.66) !important;
+  background-color: rgba(10, 16, 13, 0.66) !important;
 
   backdrop-filter: blur(5px) !important;
   -webkit-backdrop-filter: blur(5px) !important;
@@ -2633,7 +2633,7 @@ body.cart-is-open > .cart-overlay {
   right: 0.9rem;
   bottom: 0.9rem;
   padding: 0.58rem 0.82rem;
-  color: #241a16;
+  color: #1b2621;
   background: rgba(242, 232, 217, 0.93);
   border-radius: 999px;
   font-size: 0.68rem;
@@ -2666,7 +2666,7 @@ body.cart-is-open > .cart-overlay {
 
 .home-carousel-arrow:hover,
 .home-carousel-arrow:focus-visible {
-  color: #241a16;
+  color: #1b2621;
   background: var(--bronze);
   transform: translateY(-50%) scale(1.06);
 }
@@ -3139,4 +3139,481 @@ body.cart-is-open > .cart-overlay {
 
 .promo-navidad[hidden] {
   display: none;
+}
+
+
+/* =========================================================
+   CAPA DE MARCA "CUERO Y BOSQUE" (29-nov-2026)
+   Tipografías del manual, paleta oficial y ajustes de celular.
+   ========================================================= */
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("fonts/playfair-display-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("fonts/playfair-display-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/lato-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/lato-latin-700-normal.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-title: "Playfair Display", Georgia, serif;
+  --font-body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-quote: "Source Serif 4", Georgia, serif;
+  --pampa: #4a6741;
+}
+
+/* Tipografía */
+
+body,
+button,
+input,
+select,
+textarea,
+.button,
+.product-cta,
+.nav-link,
+.menu-text,
+.nav-footer {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+.navbar-brand,
+.navbar-title,
+.featured-card h3,
+.catalog-body h2,
+.featured-price,
+.catalog-price,
+.hero-content h1,
+.nosotros-contenedor h1,
+.nosotros-contenedor h2 {
+  font-family: var(--font-title) !important;
+  letter-spacing: -0.005em;
+}
+
+blockquote,
+.nosotros-cierre {
+  font-family: var(--font-quote);
+  font-style: italic;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+/* Etiquetas sobre los títulos: crema con una línea de bronce
+   (el bronce es acento, nunca texto) */
+
+.hero-eyebrow,
+.section-eyebrow {
+  color: rgba(242, 232, 217, 0.82);
+}
+
+.hero-eyebrow::before,
+.section-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.6rem;
+  height: 2px;
+  margin-right: 0.65rem;
+  vertical-align: middle;
+  background: var(--bronze);
+}
+
+/* Precios y etiquetas de producto en verde, no en cuero */
+
+.featured-price,
+.catalog-price {
+  color: var(--forest-dark);
+  font-weight: 700;
+}
+
+.catalog-tags span {
+  color: var(--pampa);
+  background-color: rgba(74, 103, 65, 0.08);
+  border-color: rgba(74, 103, 65, 0.35);
+}
+
+/* Favoritos en modo claro (crema): da aire entre secciones oscuras */
+
+.featured-section {
+  background-color: var(--cream) !important;
+  background-image: none !important;
+}
+
+.featured-section::before {
+  display: none;
+}
+
+.featured-section h2 {
+  color: var(--forest-dark);
+}
+
+.featured-section .section-eyebrow {
+  color: var(--pampa);
+}
+
+.featured-section .section-introduction {
+  color: rgba(34, 48, 42, 0.75);
+}
+
+.featured-section .featured-card {
+  background-color: #fffdfa;
+  box-shadow: 0 14px 34px rgba(34, 48, 42, 0.12);
+}
+
+.featured-section .featured-card:hover {
+  box-shadow: 0 20px 44px rgba(34, 48, 42, 0.18);
+}
+
+/* Cómo comprar */
+
+.como-comprar {
+  padding: clamp(4rem, 8vw, 6.5rem) 1.5rem;
+  text-align: center;
+  background-color: var(--forest-dark);
+  border-top: 1px solid rgba(196, 154, 74, 0.2);
+}
+
+.como-comprar h2 {
+  margin: 0 0 2.5rem;
+  color: var(--cream);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.pasos-compra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 1080px;
+  margin: 0 auto 2.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pasos-compra li {
+  padding: 1.75rem 1.5rem;
+  background: rgba(242, 232, 217, 0.05);
+  border: 1px solid rgba(242, 232, 217, 0.12);
+  border-radius: 1rem;
+}
+
+.paso-numero {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--cream);
+  border: 1.5px solid var(--bronze);
+  border-radius: 50%;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.pasos-compra h3 {
+  margin: 0.9rem 0 0.5rem;
+  color: var(--cream);
+  font-size: 1.35rem;
+}
+
+.pasos-compra p {
+  margin: 0;
+  color: rgba(242, 232, 217, 0.78);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.garantias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.75rem;
+  max-width: 1080px;
+  margin: 0 auto 2.25rem;
+  padding: 0;
+  list-style: none;
+  color: rgba(242, 232, 217, 0.82);
+  font-size: 0.92rem;
+}
+
+.garantias li::before {
+  content: "✓";
+  margin-right: 0.45rem;
+  color: var(--bronze);
+  font-weight: 700;
+}
+
+.garantias strong {
+  color: var(--cream);
+}
+
+/* Botones y zonas táctiles de 44 px como mínimo */
+
+.button,
+.product-cta,
+.catalog-filter {
+  min-height: 44px;
+}
+
+.navbar .nav-link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-footer a {
+  display: inline-block;
+  padding: 0.6rem 0.45rem;
+}
+
+.home-carousel-dots button {
+  position: relative;
+}
+
+.home-carousel-dots button::after {
+  content: "";
+  position: absolute;
+  inset: -14px -6px;
+}
+
+/* "Descubrir" no se monta sobre los puntos del carrusel */
+
+.hero-scroll {
+  display: none;
+}
+
+/* Carrito visible en el celular, junto a la lupa */
+
+.navbar-container > .cart-nav-item.cart-nav-mobile {
+  order: 3;
+  list-style: none;
+}
+
+.navbar-container > .cart-nav-item.cart-nav-mobile .cart-nav-button {
+  width: 44px;
+  height: 44px;
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 760px) {
+
+  /* Sin flechas: se desliza con el dedo y se usan los puntos */
+  .home-carousel-arrow,
+  .carousel-arrow {
+    display: none !important;
+  }
+
+  /* Portada más clara: se ve la foto */
+  .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(19, 34, 28, 0.45) 0%,
+        rgba(19, 34, 28, 0.7) 45%,
+        rgba(19, 34, 28, 0.92) 100%
+      );
+  }
+
+  .product-track {
+    align-items: start;
+    grid-auto-columns: 82%;
+  }
+
+  .pasos-compra {
+    grid-template-columns: 1fr;
+  }
+
+  .pasos-compra li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 0 1rem;
+    align-items: start;
+    text-align: left;
+    padding: 1.25rem;
+  }
+
+  .pasos-compra .paso-numero {
+    grid-row: span 2;
+  }
+
+  .pasos-compra h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.15rem;
+  }
+
+  .garantias {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 22rem;
+  }
+}
+
+/* Catálogo: 2 columnas y tarjetas compactas en el celular */
+
+@media (max-width: 620px) {
+
+  .catalog-section {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 72px;
+    z-index: 30;
+
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+
+    margin: 0 -0.75rem 1.25rem;
+    padding: 0.6rem 0.75rem;
+
+    background: rgba(27, 38, 33, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    scrollbar-width: none;
+  }
+
+  .catalog-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .catalog-filter {
+    flex: 0 0 auto;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem;
+  }
+
+  .catalog-card {
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .catalog-body {
+    padding: 0.8rem;
+  }
+
+  .catalog-body h2 {
+    margin: 0.55rem 0 0.35rem;
+    font-size: 1rem;
+    line-height: 1.22;
+  }
+
+  .catalog-tags,
+  .catalog-gallery-thumbs,
+  .catalog-gallery-button,
+  .catalog-gallery-count {
+    display: none !important;
+  }
+
+  .catalog-body p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .catalog-price {
+    padding-top: 0.6rem;
+    font-size: 1.15rem;
+  }
+
+  .catalog-card .product-cta {
+    margin-top: 0.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  .catalog-card .product-category {
+    min-height: 20px;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.55rem;
+  }
+}
+
+/* El botón "Ver catálogo completo" queda dentro del bloque crema de Favoritos */
+
+.featured-footer {
+  margin-top: 0;
+  padding: 0 1.5rem clamp(3.5rem, 7vw, 5rem);
+  background-color: var(--cream);
+}
+
+.featured-footer .button {
+  width: auto;
+  padding-inline: 2rem;
+}
+
+/* Quarto agrega una fila vacía de 60 px al final de la página,
+   que se veía como una franja oscura entre secciones */
+#quarto-content.page-rows-contents {
+  grid-template-rows: [content-top] auto [content-bottom] 0 [page-bottom] !important;
+}
+
+/* Punto de stock: no se deforma en tarjetas angostas */
+.stock-status::before {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 620px) {
+  .stock-status {
+    white-space: nowrap;
+    font-size: 0.68rem;
+  }
+
+  .stock-status::before {
+    min-width: 8px;
+    min-height: 8px;
+  }
+}
+
+.nosotros-etiqueta {
+  color: rgba(242, 232, 217, 0.82) !important;
 }

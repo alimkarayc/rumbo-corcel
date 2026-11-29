@@ -1,5 +1,6 @@
 ---
 title: "Catálogo"
+description: "Mates, bombillas, materas, kits y yerba con precio y stock al día. Retiro y delivery en Rancagua, envíos a todo Chile."
 page-layout: full
 title-block-banner: false
 ---
@@ -192,11 +193,9 @@ title-block-banner: false
 
     <div class="catalog-hero-actions">
       <a
-        href="documentos/catalogo-rumbo-corcel-2026.pdf"
-        class="button button-primary"
-        target="_blank"
-        rel="noopener noreferrer">
-        Ver catálogo PDF
+        href="#productos-catalogo"
+        class="button button-primary">
+        Ver productos
       </a>
 
       <a
@@ -209,12 +208,12 @@ title-block-banner: false
     </div>
 
     <p class="catalog-stock-note">
-      Los precios y la disponibilidad se actualizan en vivo desde nuestro inventario.
+      Precio y stock siempre al día.
     </p>
   </div>
 </section>
 
-<section class="catalog-section">
+<section class="catalog-section" id="productos-catalogo">
   <div class="section-container">
     <div class="catalog-filters" aria-label="Filtrar catálogo">
       <button class="catalog-filter is-active" data-filter="all">Todos</button>
@@ -246,7 +245,7 @@ title-block-banner: false
         </div>
         <div class="catalog-body">
           <span class="product-category">Mate</span>
-          <h2>Camionero Algarrobo</h2>
+          <h2>Mate Camionero de algarrobo y virola de acero</h2>
           <div class="catalog-tags"><span>Necesita curado</span><span>Algarrobo</span><span>Virola de acero</span><span>Boca ancha</span></div>
           <p>Algarrobo macizo, resistente y cómodo para el uso diario. Necesita curado.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
@@ -271,8 +270,8 @@ title-block-banner: false
         </div>
         <div class="catalog-body">
           <span class="product-category">Mate</span>
-          <h2>Imperial Algarrobo Virola Alpaca</h2>
-          <div class="catalog-tags"><span>Necesita curado</span><span>Algarrobo</span><span>Virola de alpaca</span><span>Hecho a mano</span></div>
+          <h2>Mate Imperial de algarrobo y virola de alpaca</h2>
+          <div class="catalog-tags"><span>Necesita curado</span><span>Algarrobo</span><span>Virola de alpaca</span></div>
           <p>Algarrobo firme, con virola de alpaca cincelada y buen peso en mano. Necesita curado.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$32.990</strong>
@@ -298,8 +297,8 @@ title-block-banner: false
         </div>
         <div class="catalog-body">
           <span class="product-category">Mate</span>
-          <h2>Imperial Virola Deluxe Alpaca</h2>
-          <div class="catalog-tags"><span>Virola de alpaca</span><span>Interior a elección</span><span>Hecho a mano</span></div>
+          <h2>Mate Imperial de acero inoxidable, cuero negro y virola de alpaca</h2>
+          <div class="catalog-tags"><span>Virola de alpaca</span><span>Interior a elección</span></div>
           <p>Interior de calabaza o acero inoxidable, según disponibilidad.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$34.990</strong>
@@ -328,7 +327,7 @@ title-block-banner: false
         </div>
         <div class="catalog-body">
           <span class="product-category">Mate</span>
-          <h2>Imperial Uruguayo Alpaca Cincelada</h2>
+          <h2>Mate Imperial de calabaza, cuero café y virola de alpaca cincelada</h2>
           <div class="catalog-tags"><span>Necesita curado</span><span>Cuero café</span><span>Interior de calabaza</span><span>Pieza única</span></div>
           <p>Calabaza forrada en cuero café con virola de alpaca cincelada a mano.</p>
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
@@ -461,14 +460,13 @@ title-block-banner: false
 </div>
 
           <h2>
-            Mate Imperial Fleje y Virola de Alpaca Premium
+            Mate Imperial de calabaza, cuero rojizo y virola de alpaca
           </h2>
 
           <div class="catalog-tags">
             <span>Necesita curado</span>
             <span>Interior de calabaza</span>
             <span>Virola cincelada</span>
-            <span>Hecho a mano</span>
           </div>
 
           <p>
@@ -648,14 +646,13 @@ title-block-banner: false
 </div>
 
           <h2>
-            Mate Imperial Fleje y Virola de Acero Inoxidable Premium
+            Mate Imperial de calabaza y virola de acero
           </h2>
 
           <div class="catalog-tags">
             <span>Necesita curado</span>
             <span>Interior de calabaza</span>
             <span>Virola cincelada</span>
-            <span>Hecho a mano</span>
           </div>
 
           <p>
@@ -932,7 +929,6 @@ title-block-banner: false
             <span>Necesita curado</span>
             <span>Interior de calabaza</span>
             <span>Virola cincelada</span>
-            <span>Hecho a mano</span>
           </div>
 
           <p>
@@ -1138,13 +1134,12 @@ title-block-banner: false
 </div>
 
           <h2>
-  Imperial Fleje y Virola de Alpaca — Cuero Croco
+  Mate Imperial de calabaza, cuero grabado croco y virola de alpaca
           </h2>
 
           <div class="catalog-tags">
             <span>Necesita curado</span>
             <span>Interior de calabaza</span>
-            <span>Hecho a mano</span>
           </div>
 
           <p>
@@ -1334,7 +1329,7 @@ title-block-banner: false
 </div>
 
           <h2>
-            Bombillón Curvo
+            Bombillón de alpaca curvo
           </h2>
 
           <div class="catalog-tags">
@@ -1498,7 +1493,7 @@ title-block-banner: false
 </div>
 
           <h2>
-            Bombillón Pico Loro
+            Bombillón de alpaca pico loro
           </h2>
 
           <div class="catalog-tags">
@@ -1665,7 +1660,7 @@ title-block-banner: false
 </div>
 
           <h2>
-            Bombillón Recto
+            Bombillón de alpaca pico recto
           </h2>
 
           <div class="catalog-tags">

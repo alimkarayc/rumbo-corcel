@@ -1,5 +1,6 @@
 ---
 title: "Calabaza o acero inoxidable"
+description: "¿Calabaza o acero inoxidable? Te contamos en qué se diferencian para que elijas tu próximo mate."
 page-layout: full
 ---
 

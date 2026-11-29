@@ -1,5 +1,7 @@
 ---
 title: "Rumbo Corcel"
+pagetitle: "Rumbo Corcel · Mates, bombillas y kits de regalo"
+description: "Mates de calabaza y algarrobo, bombillones de alpaca, materas de cuero, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos a todo Chile."
 page-layout: full
 title-block-banner: false
 ---
@@ -297,8 +299,7 @@ title-block-banner: false
     <h2>Favoritos de Rumbo Corcel</h2>
 
     <p class="section-introduction">
-      Selección basada en las ventas con producto identificado en nuestro registro histórico.
-      El precio y el stock se actualizan en vivo desde nuestro inventario.
+      Los que más se llevan. Precio y stock siempre al día.
     </p>
 
     <div class="product-carousel" data-carousel>
@@ -397,7 +398,7 @@ title-block-banner: false
             </div>
 
             <h3>
-              Bombillón Curvo
+              Bombillón de alpaca curvo
             </h3>
 
             <p>
@@ -473,7 +474,7 @@ title-block-banner: false
 
 
             <h3>
-              Imperial Fleje y Virola de Acero
+              Mate Imperial de calabaza y virola de acero
             </h3>
 
 
@@ -817,7 +818,7 @@ title-block-banner: false
 
 
             <h3>
-              Imperial Uruguayo Cincelada
+              Mate Imperial de calabaza, cuero café y virola de alpaca cincelada
             </h3>
 
 
@@ -892,17 +893,45 @@ title-block-banner: false
         Ver catálogo completo
       </a>
 
-      <a
-        href="documentos/catalogo-rumbo-corcel-2026.pdf"
-        class="button button-secondary"
-        target="_blank"
-        rel="noopener noreferrer">
-        Ver catálogo en PDF
-      </a>
 
     </div>
 
   </div>
 
+</section>
+
+<section class="como-comprar" aria-labelledby="como-comprar-titulo">
+  <div class="section-container">
+    <p class="section-eyebrow">ASÍ DE SIMPLE</p>
+    <h2 id="como-comprar-titulo">Cómo comprar</h2>
+
+    <ol class="pasos-compra">
+      <li>
+        <span class="paso-numero">1</span>
+        <h3>Elige tu mate</h3>
+        <p>Agrégalo al carrito o escríbenos por WhatsApp si tienes dudas. Te ayudamos a elegir.</p>
+      </li>
+      <li>
+        <span class="paso-numero">2</span>
+        <h3>Transfiere</h3>
+        <p>Reservamos tu pedido y te mandamos los datos para pagar. Transferencia o efectivo.</p>
+      </li>
+      <li>
+        <span class="paso-numero">3</span>
+        <h3>Recíbelo</h3>
+        <p>Retiro en Rancagua, delivery en Rancagua y alrededores, o envío a todo Chile por pagar.</p>
+      </li>
+    </ol>
+
+    <ul class="garantias">
+      <li><strong>Te enseñamos a curarlo</strong> para que te dure por años.</li>
+      <li><strong>Garantía legal de 6 meses</strong> por fallas de fabricación.</li>
+      <li><strong>Despacho en 24 horas</strong> desde que confirmamos tu pago.</li>
+    </ul>
+
+    <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="button button-primary" target="_blank" rel="noopener noreferrer">
+      Escríbenos por WhatsApp
+    </a>
+  </div>
 </section>
 ```
