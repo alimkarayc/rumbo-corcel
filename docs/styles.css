@@ -3116,3 +3116,27 @@ body.cart-is-open > .cart-overlay {
   .story-gallery-slide img { max-height: 72svh; }
 }
 
+
+
+/* Banner Navidad con Rumbo (vigente hasta el 22-dic-2026) */
+.promo-navidad {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  border-bottom: 1px solid rgba(196, 154, 74, 0.35);
+  background: #22302A;
+  color: #F2E8D9;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.promo-navidad p {
+  margin: 0;
+  color: inherit;
+}
+
+.promo-navidad[hidden] {
+  display: none;
+}
