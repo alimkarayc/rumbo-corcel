@@ -18,24 +18,6 @@ page-layout: full
   <section class="novedades-grid" aria-label="Publicaciones disponibles">
 
     <article class="novedad-card">
-      <a class="novedad-card-media" href="novedad-mate-cancer.html">
-        <img src="images/novedades/mate-cancer/portada.png"
-             alt="Portada El mate da cáncer">
-      </a>
-      <div class="novedad-card-body">
-        <span class="novedad-card-label">Mitos del mate</span>
-        <h2>¿El mate da cáncer?</h2>
-        <p>
-          Una guía visual para entender la importancia de la temperatura y
-          el contexto detrás de una de las dudas más repetidas sobre el mate.
-        </p>
-        <a class="novedad-card-link" href="novedad-mate-cancer.html">
-          Abrir publicación →
-        </a>
-      </div>
-    </article>
-
-    <article class="novedad-card">
       <a class="novedad-card-media" href="novedad-calabaza-acero.html">
         <img src="images/novedades/calabaza-acero/portada.png"
              alt="Portada Calabaza o Acero Inoxidable">
