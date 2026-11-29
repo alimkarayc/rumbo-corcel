@@ -220,6 +220,20 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="promo-navidad" data-promo-navidad="" data-hasta="2026-12-22T23:59:59-03:00" role="note">
+  <p>
+    <strong>Navidad con Rumbo:</strong>
+    en compras desde $30.000 va envuelto para regalo, con etiqueta para tu dedicatoria y delivery gratis en Rancagua hasta el 22 de diciembre.
+  </p>
+</div>
+<script>
+  (function () {
+    var el = document.querySelector("[data-promo-navidad]");
+    if (el && Date.now() > new Date(el.dataset.hasta).getTime()) {
+      el.hidden = true;
+    }
+  })();
+</script>
 <section class="hero-section home-carousel" id="inicio" data-home-carousel="" aria-roledescription="carrusel" aria-label="Portada y novedades de Rumbo Corcel">
 
   <div class="home-carousel-viewport">

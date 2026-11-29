@@ -17,6 +17,35 @@ document.addEventListener("DOMContentLoaded", () => {
     pickupCommune:
       "Rancagua",
 
+    // Delivery propio en Rancagua y alrededores (km por ruta, solo ida).
+    // Fuente: "Rumbo Corcel — Datos oficiales", sección 4.
+    deliveryTramos: Object.freeze([
+      { id: "1", label: "Hasta 4 km", precio: 2000 },
+      { id: "2", label: "4 a 8 km", precio: 3000 },
+      { id: "3", label: "8 a 14 km", precio: 4500 },
+      { id: "4", label: "14 a 22 km", precio: 7000 }
+    ]),
+
+    deliveryComunas: Object.freeze([
+      "Rancagua",
+      "Machalí",
+      "Gultro",
+      "Olivar",
+      "Graneros",
+      "Requínoa",
+      "Codegua",
+      "Doñihue"
+    ]),
+
+    // Navidad con Rumbo: compras desde $30.000, delivery gratis en tramos 1 y 2.
+    // Fuera de esos tramos se cobra la tarifa normal menos $3.000.
+    promoNavidad: Object.freeze({
+      vigenteHasta: "2026-12-22T23:59:59-03:00",
+      montoMinimo: 30000,
+      tramosGratis: ["1", "2"],
+      descuentoOtrosTramos: 3000
+    }),
+
     blueExpressTransitDays: Object.freeze({
       "Región Metropolitana": 1,
       "Región de Arica y Parinacota": 4,
@@ -536,20 +565,39 @@ if (
     const esRetiro =
       tipoEntrega === "Retiro";
 
-    const region = esRetiro
+    const esDelivery =
+      tipoEntrega === "Delivery en Rancagua";
+
+    const region = (esRetiro || esDelivery)
       ? CHECKOUT_CONFIG.pickupRegion
       : String(formData.get("region") || "").trim();
 
     const comuna = esRetiro
       ? CHECKOUT_CONFIG.pickupCommune
-      : String(formData.get("comuna") || "").trim();
+      : esDelivery
+        ? String(formData.get("deliveryComuna") || "").trim()
+        : String(formData.get("comuna") || "").trim();
 
     const direccion = esRetiro
       ? CHECKOUT_CONFIG.pickupAddress
-      : String(formData.get("direccion") || "").trim();
+      : esDelivery
+        ? String(formData.get("deliveryDireccion") || "").trim()
+        : String(formData.get("direccion") || "").trim();
+
+    const tramoId = esDelivery
+      ? String(formData.get("deliveryTramo") || "").trim()
+      : "";
+
+    if (esDelivery && (!comuna || !tramoId || !direccion)) {
+      showError(
+        "Completa la comuna, el tramo y la dirección para pedir delivery."
+      );
+      return;
+    }
 
     if (
       !esRetiro &&
+      !esDelivery &&
       (!region || !comuna || !direccion)
     ) {
       showError(
@@ -558,9 +606,13 @@ if (
       return;
     }
 
-    const estimacionBlue = esRetiro
+    const estimacionBlue = (esRetiro || esDelivery)
       ? null
       : getBlueExpressTransitEstimate(region);
+
+    const deliveryInfo = esDelivery
+      ? getDeliveryQuote(tramoId)
+      : null;
 
     pendingDeliveryData = {
       tipoEntrega,
@@ -569,20 +621,28 @@ if (
       direccion,
       transportista: esRetiro
         ? ""
-        : "Blue Express",
+        : esDelivery
+          ? "Rumbo Corcel"
+          : "Blue Express",
       modalidadEnvio: esRetiro
         ? "Retiro"
-        : "Por pagar",
-      tallaEnvio: esRetiro
+        : esDelivery
+          ? "Delivery propio"
+          : "Por pagar",
+      tallaEnvio: (esRetiro || esDelivery)
         ? ""
         : "S",
       cotizacionEnvio: esRetiro
         ? "$0"
-        : "Por pagar; valor final determinado por Blue Express",
+        : esDelivery
+          ? `${deliveryInfo.texto} (tramo ${tramoId}: ${deliveryInfo.label}); se confirma por WhatsApp`
+          : "Por pagar; valor final determinado por Blue Express",
       plazoEnvio: esRetiro
         ? "Retiro coordinado"
-        : estimacionBlue.label,
-      plazoDiasHabiles: esRetiro
+        : esDelivery
+          ? "Entrega coordinada por WhatsApp"
+          : estimacionBlue.label,
+      plazoDiasHabiles: (esRetiro || esDelivery)
         ? 0
         : estimacionBlue.days
     };
@@ -861,6 +921,18 @@ function handleAppsScriptMessage(event) {
               <input
                 type="radio"
                 name="tipoEntrega"
+                value="Delivery en Rancagua">
+
+              <span>
+                <strong>Delivery en Rancagua</strong>
+                <small>Rancagua y alrededores</small>
+              </span>
+            </label>
+
+            <label class="delivery-option">
+              <input
+                type="radio"
+                name="tipoEntrega"
                 value="Envío por pagar">
 
               <span>
@@ -885,6 +957,70 @@ function handleAppsScriptMessage(event) {
             Después de confirmar el pago nos pondremos en contacto
             para coordinar el día y horario.
           </small>
+        </div>
+
+        <div
+          class="delivery-panel"
+          data-delivery-panel
+          hidden>
+
+          <div class="checkout-grid">
+            <label class="checkout-field">
+              <span>Comuna</span>
+
+              <select
+                name="deliveryComuna"
+                autocomplete="address-level2"
+                data-delivery-field
+                disabled>
+                <option value="">Selecciona tu comuna</option>
+                ${CHECKOUT_CONFIG.deliveryComunas
+                  .map((c) => `<option>${escapeHtml(c)}</option>`)
+                  .join("")}
+              </select>
+            </label>
+
+            <label class="checkout-field">
+              <span>Distancia desde Rancagua centro</span>
+
+              <select
+                name="deliveryTramo"
+                data-delivery-field
+                disabled>
+                <option value="">Elige el tramo</option>
+                ${CHECKOUT_CONFIG.deliveryTramos
+                  .map((t) => `<option value="${t.id}">${escapeHtml(t.label)}</option>`)
+                  .join("")}
+              </select>
+            </label>
+          </div>
+
+          <label class="checkout-field">
+            <span>Dirección de entrega</span>
+
+            <textarea
+              name="deliveryDireccion"
+              maxlength="220"
+              rows="3"
+              autocomplete="street-address"
+              placeholder="Calle, número, departamento o indicaciones"
+              data-delivery-field
+              disabled></textarea>
+          </label>
+
+          <div class="shipping-note">
+            <strong>Delivery de Rumbo Corcel</strong>
+
+            <p data-delivery-price>
+              Elige tu tramo para ver el valor.
+            </p>
+
+            <p class="shipping-disclaimer">
+              Confirmamos el tramo exacto con tu dirección por WhatsApp,
+              y coordinamos el día y la hora contigo. El delivery se
+              paga aparte del total de la transferencia.
+            </p>
+          </div>
         </div>
 
         <div
@@ -1154,6 +1290,41 @@ function handleAppsScriptMessage(event) {
     const shippingPanel =
       form.querySelector("[data-shipping-panel]");
 
+    const deliveryPanel =
+      form.querySelector("[data-delivery-panel]");
+
+    const deliveryFields = Array.from(
+      form.querySelectorAll("[data-delivery-field]")
+    );
+
+    const deliveryTramoField =
+      form.querySelector('select[name="deliveryTramo"]');
+
+    const deliveryPriceBox =
+      form.querySelector("[data-delivery-price]");
+
+    const updateDeliveryPrice = () => {
+      if (!deliveryPriceBox) {
+        return;
+      }
+
+      const tramoId = String(
+        deliveryTramoField?.value || ""
+      ).trim();
+
+      if (!tramoId) {
+        deliveryPriceBox.textContent =
+          "Elige tu tramo para ver el valor.";
+        return;
+      }
+
+      const quote = getDeliveryQuote(tramoId);
+
+      deliveryPriceBox.textContent = quote.promo
+        ? `${quote.texto} · Navidad con Rumbo`
+        : `Delivery: ${quote.texto}`;
+    };
+
     const shippingFields = Array.from(
       form.querySelectorAll(
         "[data-shipping-field]"
@@ -1207,8 +1378,24 @@ function handleAppsScriptMessage(event) {
       const esEnvio =
         selected === "Envío por pagar";
 
+      const esDelivery =
+        selected === "Delivery en Rancagua";
+
       if (pickupPanel) {
-        pickupPanel.hidden = esEnvio;
+        pickupPanel.hidden = esEnvio || esDelivery;
+      }
+
+      if (deliveryPanel) {
+        deliveryPanel.hidden = !esDelivery;
+      }
+
+      deliveryFields.forEach((field) => {
+        field.disabled = !esDelivery;
+        field.required = esDelivery;
+      });
+
+      if (esDelivery) {
+        updateDeliveryPrice();
       }
 
       if (shippingPanel) {
@@ -1241,9 +1428,51 @@ function handleAppsScriptMessage(event) {
       updateShippingEstimate
     );
 
+    deliveryTramoField?.addEventListener(
+      "change",
+      updateDeliveryPrice
+    );
+
     updateDeliveryView();
   }
 
+
+  function getCartSubtotal() {
+    return loadCart().reduce(
+      (sum, item) =>
+        sum +
+        (Number(item.price) || 0) *
+          (Number(item.quantity) || 1),
+      0
+    );
+  }
+
+  function getDeliveryQuote(tramoId) {
+    const tramo = CHECKOUT_CONFIG.deliveryTramos.find(
+      (t) => t.id === String(tramoId)
+    ) || CHECKOUT_CONFIG.deliveryTramos[0];
+
+    const promo = CHECKOUT_CONFIG.promoNavidad;
+
+    const promoVigente =
+      Date.now() <= new Date(promo.vigenteHasta).getTime() &&
+      getCartSubtotal() >= promo.montoMinimo;
+
+    let precio = tramo.precio;
+
+    if (promoVigente) {
+      precio = promo.tramosGratis.includes(tramo.id)
+        ? 0
+        : Math.max(0, tramo.precio - promo.descuentoOtrosTramos);
+    }
+
+    return {
+      label: tramo.label,
+      precio,
+      promo: promoVigente,
+      texto: precio === 0 ? "gratis" : formatMoney(precio)
+    };
+  }
 
   function getBlueExpressTransitEstimate(region) {
     const normalizedRegion = String(
