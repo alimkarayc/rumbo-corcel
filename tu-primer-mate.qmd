@@ -86,3 +86,29 @@ title-block-banner: false
   </div>
 </div>
 ```
+
+```{=html}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Tu primer mate: cómo elegirlo, curarlo y cuidarlo",
+ "inLanguage": "es-CL",
+ "author": {
+  "@type": "Organization",
+  "name": "Rumbo Corcel",
+  "url": "https://rumbocorcel.cl/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Rumbo Corcel",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://rumbocorcel.cl/images/logo.png"
+  }
+ },
+ "datePublished": "2026-12-04",
+ "mainEntityOfPage": "https://rumbocorcel.cl/tu-primer-mate.html"
+}
+</script>
+```

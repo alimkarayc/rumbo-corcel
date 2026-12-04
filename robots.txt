@@ -1,0 +1,6 @@
+# Rumbo Corcel: buscadores y asistentes de IA pueden leer todo el sitio público.
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://rumbocorcel.cl/sitemap.xml
