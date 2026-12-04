@@ -71,7 +71,7 @@ website:
     background: "#22302A"
     foreground: "#F2E8D9"
 
-    left: "© 2026 Rumbo Corcel · Luis Cuevas "
+    left: "© 2026 Rumbo Corcel · Rancagua, Chile"
 
     center:
       - text: "Privacidad"
