@@ -177,11 +177,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
       button.classList.add("is-active");
 
+      if (button.dataset.filter === "precio") {
+        const grid = document.querySelector(".catalog-grid");
+        if (grid) {
+          const top = grid.getBoundingClientRect().top + window.scrollY - 140;
+          window.scrollTo({ top: top, behavior: "smooth" });
+        }
+      }
+
+      /* Filtro por presupuesto (regalos): usa el precio visible,
+         que ya viene actualizado desde la Sheet */
+      const isBudget = selectedCategory === "precio";
+      const minPrice = Number(button.dataset.precioMin || 0);
+      const maxPrice = button.dataset.precioMax
+        ? Number(button.dataset.precioMax)
+        : Infinity;
+
       catalogCards.forEach((card) => {
 
-        const shouldShow =
+        let shouldShow =
           selectedCategory === "all" ||
           card.dataset.category === selectedCategory;
+
+        if (isBudget) {
+          const priceEl = card.querySelector(".catalog-price");
+          const price = Number(
+            (priceEl ? priceEl.textContent : "").replace(/\D/g, "")
+          );
+          shouldShow =
+            price > 0 &&
+            price >= minPrice &&
+            price < maxPrice;
+        }
 
         card.classList.toggle(
           "is-hidden",
@@ -226,7 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
      CONSULTA JSONP
      ------------------------------------------------------- */
 
-async function loadInventory() {
+async function loadInventory(timeoutMs = 12000) {
   if (
     !INVENTORY_API_URL ||
     INVENTORY_API_URL.includes(
@@ -246,7 +273,7 @@ async function loadInventory() {
       () => {
         controller.abort();
       },
-      10000
+      timeoutMs
     );
 
   try {
@@ -587,6 +614,77 @@ function updateStockStatus(
 
 
   /* -------------------------------------------------------
+     CACHÉ LOCAL DEL INVENTARIO (dic-2026)
+     Muestra al tiro el último stock conocido mientras llega
+     el dato fresco. El checkout igual valida el stock real
+     antes de reservar.
+     ------------------------------------------------------- */
+
+  const INVENTORY_CACHE_KEY = "rumboInventarioV1";
+  const INVENTORY_CACHE_MAX_MS = 12 * 60 * 60 * 1000;
+
+  function readInventoryCache() {
+    try {
+      const raw = window.localStorage.getItem(INVENTORY_CACHE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (
+        !data ||
+        !Array.isArray(data.productos) ||
+        Date.now() - Number(data.guardado || 0) > INVENTORY_CACHE_MAX_MS
+      ) {
+        return null;
+      }
+      return data.productos;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveInventoryCache(productos) {
+    try {
+      window.localStorage.setItem(
+        INVENTORY_CACHE_KEY,
+        JSON.stringify({ guardado: Date.now(), productos })
+      );
+    } catch (error) {
+      /* Sin espacio o modo privado: no pasa nada */
+    }
+  }
+
+  function applyInventory(productos, productCards) {
+
+    window.RUMBO_INVENTORY = productos;
+
+    const productsBySku = new Map(
+      productos.map((product) => [
+        String(product.sku).trim().toUpperCase(),
+        product
+      ])
+    );
+
+    window.RUMBO_PRODUCT_INDEX = productsBySku;
+
+    window.RUMBO_SELECT_PRODUCT_SKU = function (card, sku) {
+      const normalizedSku = String(sku || "").trim().toUpperCase();
+      card.dataset.productSku = normalizedSku;
+      updateProductCard(card, productsBySku.get(normalizedSku));
+    };
+
+    productCards.forEach((card) => {
+      const sku = String(card.dataset.productSku || "")
+        .trim()
+        .toUpperCase();
+      updateProductCard(card, productsBySku.get(sku));
+    });
+
+    window.dispatchEvent(
+      new CustomEvent("rumbo:inventory-ready", { detail: productos })
+    );
+  }
+
+
+  /* -------------------------------------------------------
      INICIAR CONSULTA
      ------------------------------------------------------- */
 
@@ -605,97 +703,47 @@ function updateStockStatus(
       getOrCreateStockStatus(card);
     });
 
-    try {
-      const response =
-        await loadInventory();
+    /* 1. Último stock conocido, al instante */
+    const cached = readInventoryCache();
+    if (cached) {
+      applyInventory(cached, productCards);
+    }
 
-    if (
-        !response ||
-        response.ok !== true ||
-        !Array.isArray(response.productos)
-      ) {
-        throw new Error(
-          "La API respondió con un formato inválido."
+    /* 2. Stock fresco: un intento de 12 s y un reintento de 20 s */
+    const attempts = [12000, 20000];
+    let lastError = null;
+
+    for (const timeoutMs of attempts) {
+      try {
+        const response = await loadInventory(timeoutMs);
+
+        if (
+          !response ||
+          response.ok !== true ||
+          !Array.isArray(response.productos)
+        ) {
+          throw new Error("La API respondió con un formato inválido.");
+        }
+
+        saveInventoryCache(response.productos);
+        applyInventory(response.productos, productCards);
+
+        console.info(
+          `Inventario Rumbo Corcel cargado: ` +
+          `${response.productos.length} productos.`
         );
+        return;
+
+      } catch (error) {
+        lastError = error;
+        console.warn("Reintentando inventario:", error);
       }
-      
-      window.RUMBO_INVENTORY =
-        response.productos;
-      
-      window.dispatchEvent(
-        new CustomEvent(
-          "rumbo:inventory-ready",
-          {
-            detail: response.productos
-          }
-        )
-      );
-      
-      const productsBySku = new Map(
-        response.productos.map(
-          (product) => [
-            String(product.sku)
-              .trim()
-              .toUpperCase(),
-            product
-          ]
-        )
-      );
-      
-      window.RUMBO_PRODUCT_INDEX =
-  productsBySku;
+    }
 
-window.RUMBO_SELECT_PRODUCT_SKU =
-  function (card, sku) {
+    console.error("Error consultando inventario:", lastError);
 
-    const normalizedSku =
-      String(sku || "")
-        .trim()
-        .toUpperCase();
-
-    card.dataset.productSku =
-      normalizedSku;
-
-    const product =
-      productsBySku.get(
-        normalizedSku
-      );
-
-    updateProductCard(
-      card,
-      product
-    );
-  };
-
-      productCards.forEach((card) => {
-
-        const sku = String(
-          card.dataset.productSku || ""
-        )
-          .trim()
-          .toUpperCase();
-
-        const product =
-          productsBySku.get(sku);
-
-        updateProductCard(
-          card,
-          product
-        );
-
-      });
-
-      console.info(
-        `Inventario Rumbo Corcel cargado: ` +
-        `${response.productos.length} productos.`
-      );
-
-    } catch (error) {
-      console.error(
-        "Error consultando inventario:",
-        error
-      );
-
+    /* Si ya mostramos el último stock conocido, se mantiene */
+    if (!cached) {
       showInventoryError();
     }
   }
@@ -948,3 +996,72 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+
+
+/* =========================================================
+   PREGUNTA POR WHATSAPP EN CADA PRODUCTO (dic-2026)
+   El número está en un solo lugar: WHATSAPP_NUMERO.
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const WHATSAPP_NUMERO = "56920861795";
+
+  const cards = document.querySelectorAll(
+    ".catalog-card[data-product-sku]"
+  );
+
+  cards.forEach((card) => {
+
+    const body =
+      card.querySelector(".catalog-body") || card;
+
+    if (body.querySelector(".product-ask")) {
+      return;
+    }
+
+    const link = document.createElement("a");
+    link.className = "product-ask";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.innerHTML =
+      '¿Dudas? Escríbenos<span class="product-ask-largo"> por WhatsApp</span>';
+
+    const buildHref = () => {
+      const title = card.querySelector("h2, h3");
+      let nombre =
+        card.dataset.productName ||
+        (title ? title.textContent.trim() : "un producto");
+
+      const select = card.querySelector("[data-variant-select]");
+      const activeVariant = card.querySelector(
+        "[data-variant-option].is-active"
+      );
+
+      if (select && select.selectedOptions[0]) {
+        nombre += " (bombillón " +
+          select.selectedOptions[0].textContent
+            .replace(/ \+\$[\d.]+/, "")
+            .toLowerCase() + ")";
+      } else if (activeVariant && !card.dataset.productName) {
+        nombre += " (" + activeVariant.dataset.variantLabel + ")";
+      }
+
+      const texto =
+        "Hola, me interesa " + nombre +
+        " que vi en rumbocorcel.cl. ¿Me cuentas?";
+
+      link.href =
+        "https://wa.me/" + WHATSAPP_NUMERO +
+        "?text=" + encodeURIComponent(texto);
+    };
+
+    buildHref();
+    link.addEventListener("mousedown", buildHref);
+    link.addEventListener("touchstart", buildHref, { passive: true });
+    link.addEventListener("focus", buildHref);
+
+    body.appendChild(link);
+  });
+
+});

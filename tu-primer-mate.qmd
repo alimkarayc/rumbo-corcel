@@ -1,0 +1,88 @@
+---
+title: "Tu primer mate"
+pagetitle: "Tu primer mate: cómo elegirlo, curarlo y cuidarlo · Rumbo Corcel"
+description: "Guía para tu primer mate: qué material elegir, cómo curar un mate de calabaza o algarrobo y cómo cuidarlo todos los días."
+page-layout: full
+title-block-banner: false
+---
+
+```{=html}
+<div class="guia-page">
+
+  <header class="guia-hero">
+    <p class="hero-eyebrow">TU PRIMER MATE</p>
+    <h1>Antes del primer mate, un ritual</h1>
+    <p>Si es tu primer mate de verdad, aquí está lo que necesitas saber para elegirlo, curarlo y que te acompañe por años.</p>
+  </header>
+
+  <div class="guia-container">
+
+    <h2>¿Qué mate elegir?</h2>
+    <p class="guia-lead">Lo primero es el material de adentro: de eso depende si necesita curado y cuánto.</p>
+
+    <div class="guia-materiales">
+      <article class="guia-material">
+        <span class="guia-curado">Curado: 3 días</span>
+        <h3>Calabaza</h3>
+        <p>Los imperiales de calabaza y los torpedos. El mate de siempre, el de la ronda.</p>
+      </article>
+      <article class="guia-material">
+        <span class="guia-curado">Curado: 1 a 2 días</span>
+        <h3>Algarrobo</h3>
+        <p>El camionero y el imperial de algarrobo. Madera firme para el uso de todos los días.</p>
+      </article>
+      <article class="guia-material">
+        <span class="guia-curado">Sin curado</span>
+        <h3>Acero inoxidable</h3>
+        <p>El imperial de acero con cuero negro. Lo enjuagas con agua tibia y lo estrenas al tiro.</p>
+      </article>
+    </div>
+
+    <h2>Cómo curar tu mate</h2>
+    <p class="guia-lead">Son unos días que lo dejan sabroso y firme por años. Es simple: solo pide un poco de paciencia.</p>
+
+    <div class="guia-pasos">
+      <div>
+        <h3>Calabaza (3 días)</h3>
+        <ol>
+          <li>Llena el mate con yerba usada y húmeda (la de un mate que ya tomaste).</li>
+          <li>Agrega agua caliente, sin que hierva, hasta el borde.</li>
+          <li>Déjalo reposar 24 horas en un lugar fresco.</li>
+          <li>Vacíalo y raspa suave por dentro con una cuchara, para sacar la pielcita suelta.</li>
+          <li>Repite los pasos 1 a 4 dos veces más: 3 días en total.</li>
+          <li>Enjuaga solo con agua y déjalo secar boca arriba, a la sombra.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Algarrobo (1 a 2 días)</h3>
+        <ol>
+          <li>Llena el mate con yerba usada y húmeda, o solo con agua caliente sin que hierva.</li>
+          <li>Déjalo reposar 24 horas.</li>
+          <li>Vacíalo y enjuágalo con agua. Si todavía sientes sabor a madera, repite una vez más.</li>
+          <li>Déjalo secar boca arriba, a la sombra.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2>Cuidado de todos los días</h2>
+    <ul class="guia-cuidado">
+      <li>Después de cada ronda, vacía la yerba. No la dejes adentro de un día para otro.</li>
+      <li>Enjuaga solo con agua: nada de detergente ni lavalozas.</li>
+      <li>Déjalo secar boca arriba, a la sombra. Ni sol directo ni calefactor.</li>
+      <li>El agua, caliente pero sin hervir (unos 70 a 80 °C).</li>
+      <li>El cuero se limpia con un paño seco.</li>
+      <li>Si notas algo raro por dentro (manchas u olor), escríbenos antes de usarlo y te ayudamos.</li>
+    </ul>
+
+    <section class="guia-cta">
+      <h2>¿Partes de cero?</h2>
+      <p><span class="guia-cita">El Primer Rumbo</span> trae mate camionero de algarrobo, bombilla de acero y 1 kg de yerba Baldo: todo para tu primera ronda.</p>
+      <div class="guia-cta-acciones">
+        <a class="button button-primary" href="catalogo.html#productos-catalogo">Ver el catálogo</a>
+        <a class="button button-secondary" href="https://wa.me/message/5PEO6Z2GUZLNP1" target="_blank" rel="noopener noreferrer">Pregúntanos por WhatsApp</a>
+      </div>
+    </section>
+
+  </div>
+</div>
+```
