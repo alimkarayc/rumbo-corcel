@@ -614,11 +614,17 @@ if (
       ? getDeliveryQuote(tramoId)
       : null;
 
+    // El Apps Script guarda la dirección tal cual: el tramo y el valor del
+    // delivery van al final para que queden a la vista en la planilla.
+    const direccionPedido = esDelivery
+      ? `${direccion} · DELIVERY tramo ${tramoId} (${deliveryInfo.label}): ${deliveryInfo.texto}`
+      : direccion;
+
     pendingDeliveryData = {
       tipoEntrega,
       region,
       comuna,
-      direccion,
+      direccion: direccionPedido,
       transportista: esRetiro
         ? ""
         : esDelivery
@@ -660,7 +666,7 @@ if (
         whatsapp: String(formData.get("whatsapp") || "").trim(),
         region,
         comuna,
-        direccion,
+        direccion: direccionPedido,
         tipoEntrega
       },
 

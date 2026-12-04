@@ -358,6 +358,46 @@ ul.task-list li input[type="checkbox"] {
     font-size: 0.75rem;
   }
 
+  .variant-select {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.35rem 2rem 0.35rem 0.75rem;
+    color: #22302a;
+    background: #fffdf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%2322302a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+    border: 1px solid #cfc4b2;
+    border-radius: 10px;
+    font-family: Lato, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .variant-select:focus-visible {
+    outline: 2px solid #c49a4a;
+    outline-offset: 2px;
+  }
+
+  label.variant-label {
+    display: block;
+  }
+
+  @media (max-width: 991.98px) {
+    /* 16 px evita el zoom de iOS; se escala para que quepa en la tarjeta */
+    .variant-select {
+      width: calc(100% / 0.8);
+      min-height: 44px;
+      margin-bottom: -9px;
+      font-size: 16px;
+      padding-left: 0.6rem;
+      padding-right: 1.6rem;
+      background-position: right 0.55rem center;
+      transform: scale(0.8);
+      transform-origin: left top;
+    }
+  }
+
   .catalog-gallery-thumb[hidden] {
     display: none;
   }
@@ -717,7 +757,7 @@ ul.task-list li input[type="checkbox"] {
 
           <p>
             Mate imperial artesanal con terminaciones cinceladas.
-            Disponible en café y morado.
+            Disponible en rojizo y borravino.
           </p>
 
 
@@ -1415,7 +1455,7 @@ ul.task-list li input[type="checkbox"] {
           <span class="product-category">Kit</span>
           <h2>El Primer Rumbo — con yerba</h2>
           <div class="catalog-tags"><span>Camionero</span><span>Bombilla</span><span>Yerba Baldo</span></div>
-          <p>Camionero Algarrobo, bombilla de acero y yerba Baldo de 1 kg.</p>
+          <p>Mate camionero de algarrobo, bombilla de acero y 1 kg de yerba Baldo.</p>
           <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$37.990</strong>
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
@@ -1427,9 +1467,7 @@ ul.task-list li input[type="checkbox"] {
         <div class="catalog-body">
           <span class="product-category">Kit</span>
           <h2>El Virola — con yerba</h2>
-          <div class="catalog-tags"><span>Imperial Virola</span><span>Bombilla</span><span>Yerba Baldo</span></div>
-          <p>Imperial Virola Deluxe, bombilla de acero y yerba Baldo de 1 kg.</p>
-          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
+                    <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$51.990</strong>
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
@@ -1441,25 +1479,149 @@ ul.task-list li input[type="checkbox"] {
           <span class="product-category">Kit</span>
           <h2>Matera Lista — con yerba</h2>
           <div class="catalog-tags"><span>Camionero</span><span>Matera</span><span>Bombilla y yerba</span></div>
-          <p>Camionero, matera símil cuero, bombilla de acero y yerba Baldo.</p>
+          <p>Matera, mate, bombilla y yerba.</p>
           <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$55.990</strong>
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
 
-      <article class="catalog-card" data-category="kits" data-product-sku="KIT-008">
-        <div class="catalog-media"><img src="images/productos/nuevas/KIT-008.jpg" alt="Kit El Virola sin yerba" loading="lazy"></div>
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-005">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-005.jpg" alt="Kit El Maestro: matera de cuero negra, mate imperial cincelado café y bombillón curvo" loading="lazy"></div>
         <div class="catalog-body">
-          <div class="featured-labels"><span class="product-category">Kit</span><span class="product-badge">Sin yerba</span></div>
-          <h2>El Virola — sin yerba</h2>
-          <div class="catalog-tags"><span>Imperial Virola</span><span>Bombilla de acero</span></div>
-          <p>Imperial Virola Deluxe y bombilla de acero, sin incluir yerba.</p>
+          <span class="product-category">Kit</span>
+          <h2>El Maestro</h2>
+          <p>Mate imperial cincelado café, bombillón de alpaca curvo, matera de cuero negra y 1 kg de yerba Baldo.</p>
           <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
-          <strong class="catalog-price">$40.990</strong>
+          <strong class="catalog-price">$114.990</strong>
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
         </div>
       </article>
+
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-003-REC">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-003.jpg" alt="Kit El Compañero" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>El Compañero</h2>
+          <div class="product-variants">
+            <label class="variant-label" for="bombillon-kit-003">Bombillón</label>
+            <select class="variant-select" id="bombillon-kit-003" data-variant-select="">
+              <option value="KIT-003-REC" selected="">Pico recto</option>
+              <option value="KIT-003-LOR">Pico loro</option>
+              <option value="KIT-003-CUR">Curvo +$2.000</option>
+            </select>
+          </div>
+          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
+          <strong class="catalog-price">$74.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-015-REC">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-015.jpg" alt="Kit Imperial Croco Negro con bombillón de alpaca" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Kit Imperial Croco Negro</h2>
+          <p>Mate imperial de calabaza, cuero grabado croco y virola de alpaca, más bombillón de alpaca.</p>
+          <div class="product-variants">
+            <label class="variant-label" for="bombillon-kit-015">Bombillón</label>
+            <select class="variant-select" id="bombillon-kit-015" data-variant-select="">
+              <option value="KIT-015-REC" selected="">Pico recto</option>
+              <option value="KIT-015-LOR">Pico loro</option>
+              <option value="KIT-015-CUR">Curvo +$2.000</option>
+            </select>
+          </div>
+          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
+          <strong class="catalog-price">$68.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-016-REC">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-016.jpg" alt="Kit Torpedo Cincelado Negro con bombillón de alpaca" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Kit Torpedo Cincelado Negro</h2>
+          <p>Mate Torpedo Cincelado Negro, más bombillón de alpaca.</p>
+          <div class="product-variants">
+            <label class="variant-label" for="bombillon-kit-016">Bombillón</label>
+            <select class="variant-select" id="bombillon-kit-016" data-variant-select="">
+              <option value="KIT-016-REC" selected="">Pico recto</option>
+              <option value="KIT-016-LOR">Pico loro</option>
+              <option value="KIT-016-CUR">Curvo +$2.000</option>
+            </select>
+          </div>
+          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
+          <strong class="catalog-price">$67.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-014-REC">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-014.jpg" alt="Kit Imperial Alpaca Rojizo con bombillón de alpaca" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Kit Imperial Alpaca Rojizo</h2>
+          <p>Mate imperial de calabaza, cuero rojizo y virola de alpaca, más bombillón de alpaca.</p>
+          <div class="product-variants">
+            <label class="variant-label" for="bombillon-kit-014">Bombillón</label>
+            <select class="variant-select" id="bombillon-kit-014" data-variant-select="">
+              <option value="KIT-014-REC" selected="">Pico recto</option>
+              <option value="KIT-014-LOR">Pico loro</option>
+              <option value="KIT-014-CUR">Curvo +$2.000</option>
+            </select>
+          </div>
+          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
+          <strong class="catalog-price">$65.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-012-REC">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-012.jpg" alt="Dúo Premium: mate imperial negro y bombillón" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Dúo Premium</h2>
+          <p>Mate imperial de acero inoxidable, cuero negro y virola de alpaca, más bombillón de alpaca.</p>
+          <div class="product-variants">
+            <label class="variant-label" for="bombillon-kit-012">Bombillón</label>
+            <select class="variant-select" id="bombillon-kit-012" data-variant-select="">
+              <option value="KIT-012-REC" selected="">Pico recto</option>
+              <option value="KIT-012-LOR">Pico loro</option>
+              <option value="KIT-012-CUR">Curvo +$2.000</option>
+            </select>
+          </div>
+          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
+          <strong class="catalog-price">$63.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
+        </div>
+      </article>
+
+      <article class="catalog-card" data-category="kits" data-product-sku="KIT-013-REC">
+        <div class="catalog-media"><img src="images/productos/nuevas/KIT-013.jpg" alt="Kit Imperial Borravino con bombillón de alpaca" loading="lazy"></div>
+        <div class="catalog-body">
+          <span class="product-category">Kit</span>
+          <h2>Kit Imperial Borravino</h2>
+          <p>Mate imperial de calabaza, cuero borravino y virola de acero, más bombillón de alpaca.</p>
+          <div class="product-variants">
+            <label class="variant-label" for="bombillon-kit-013">Bombillón</label>
+            <select class="variant-select" id="bombillon-kit-013" data-variant-select="">
+              <option value="KIT-013-REC" selected="">Pico recto</option>
+              <option value="KIT-013-LOR">Pico loro</option>
+              <option value="KIT-013-CUR">Curvo +$2.000</option>
+            </select>
+          </div>
+          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
+          <strong class="catalog-price">$61.990</strong>
+          <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
+        </div>
+      </article>
+
+
+
+
+
+
 
       <!-- YERBA -->
 
@@ -1842,6 +2004,24 @@ ul.task-list li input[type="checkbox"] {
             }
           }
         );
+      });
+
+
+    /* Menú de bombillón (kits): cambia SKU, precio y stock */
+    document
+      .querySelectorAll("[data-variant-select]")
+      .forEach((select) => {
+        select.addEventListener("change", () => {
+          const card = select.closest("[data-product-sku]");
+          const sku = normalizeSku(select.value);
+          if (!card || !sku) {
+            return;
+          }
+          card.dataset.productSku = sku;
+          if (typeof window.RUMBO_SELECT_PRODUCT_SKU === "function") {
+            window.RUMBO_SELECT_PRODUCT_SKU(card, sku);
+          }
+        });
       });
 
   });
