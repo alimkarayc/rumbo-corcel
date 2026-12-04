@@ -4698,3 +4698,12 @@ body.cart-is-open > .cart-drawer {
 .regalos-mas {
   margin: 0 0 1.75rem;
 }
+
+/* --- Fotos de producto cuadradas (dic-2026) ---
+   Todas las fotos de producto son cuadradas y traen su propio fondo extendido,
+   así que el marco también es cuadrado: la foto lo llena entera, sin franjas. */
+
+.featured-media,
+.catalog-media {
+  aspect-ratio: 1 / 1;
+}
