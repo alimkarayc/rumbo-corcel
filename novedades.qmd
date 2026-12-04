@@ -17,6 +17,42 @@ page-layout: full
   </header>
 
   <section class="novedades-grid" aria-label="Publicaciones disponibles">
+    <article class="novedad-card">
+      <a class="novedad-card-media" href="regalo-para-matero.html">
+        <img src="images/productos/nuevas/KIT-004.jpg" alt="Kit Matera Lista" loading="lazy">
+      </a>
+      <div class="novedad-card-body">
+        <span class="novedad-card-label">Guía de regalos</span>
+        <h2>¿Qué regalarle a alguien que toma mate?</h2>
+        <p>Ideas ordenadas por presupuesto para acertar, aunque no sepas nada de mate.</p>
+        <a class="novedad-card-link" href="regalo-para-matero.html">Ver ideas de regalo →</a>
+      </div>
+    </article>
+
+    <article class="novedad-card">
+      <a class="novedad-card-media" href="primer-mate-que-material-elegir.html">
+        <img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo" loading="lazy">
+      </a>
+      <div class="novedad-card-body">
+        <span class="novedad-card-label">Tu primer mate</span>
+        <h2>¿Qué mate comprar si nunca has tenido uno?</h2>
+        <p>Calabaza, algarrobo o acero inoxidable: en qué se diferencian y cuál te conviene para partir.</p>
+        <a class="novedad-card-link" href="primer-mate-que-material-elegir.html">Leer la guía →</a>
+      </div>
+    </article>
+
+    <article class="novedad-card">
+      <a class="novedad-card-media" href="curar-y-cuidar-mate.html">
+        <img src="images/productos/nuevas/MATE-005 (1).jpg" alt="Mate imperial de calabaza" loading="lazy">
+      </a>
+      <div class="novedad-card-body">
+        <span class="novedad-card-label">Curado y cuidado</span>
+        <h2>¿Cómo curar un mate nuevo y cuidarlo?</h2>
+        <p>El paso a paso del curado, los errores más comunes y las dudas de quien estrena su primer mate.</p>
+        <a class="novedad-card-link" href="curar-y-cuidar-mate.html">Leer la guía →</a>
+      </div>
+    </article>
+
 
     <article class="novedad-card">
       <a class="novedad-card-media" href="novedad-calabaza-acero.html">

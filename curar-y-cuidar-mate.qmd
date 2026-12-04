@@ -1,0 +1,107 @@
+---
+title: "¿Cómo curar un mate nuevo y cuidarlo para que dure años?"
+pagetitle: "¿Cómo curar un mate nuevo y cuidarlo para que dure años? · Rumbo Corcel"
+description: "Paso a paso para curar un mate de calabaza o de algarrobo, los errores más comunes al lavarlo y guardarlo, y respuestas a las dudas de quien estrena su primer mate."
+page-layout: full
+title-block-banner: false
+---
+
+```{=html}
+<div class="guia-page">
+
+  <header class="guia-hero">
+    <p class="hero-eyebrow">GUÍA MATERA · CURADO Y CUIDADO</p>
+    <h1>¿Cómo curar un mate nuevo y cuidarlo para que dure años?</h1>
+    <p>El primer mate se gana. Unos días de paciencia y lo tienes para mucho tiempo.</p>
+  </header>
+
+  <article class="guia-container">
+
+    <p class="art-respuesta"><strong>La respuesta corta:</strong> los mates de <strong>calabaza</strong> se curan durante <strong>3 días</strong> con yerba usada y agua caliente sin hervir. Los de <strong>algarrobo</strong>, durante <strong>1 a 2 días</strong>. Los de <strong>acero inoxidable</strong> no necesitan curado: basta con enjuagarlos con agua tibia.</p>
+
+    <h2>Curado de un mate de calabaza (3 días)</h2>
+    <ol class="art-pasos">
+      <li>Llena el mate con yerba usada y húmeda (la de un mate que ya tomaste).</li>
+      <li>Agrega agua caliente, sin que hierva, hasta el borde.</li>
+      <li>Déjalo reposar 24 horas en un lugar fresco.</li>
+      <li>Vacíalo y raspa suave por dentro con una cuchara, para sacar la pielcita suelta.</li>
+      <li>Repite los pasos 1 a 4 dos veces más: 3 días en total.</li>
+      <li>Enjuaga solo con agua y déjalo secar boca arriba, a la sombra.</li>
+    </ol>
+
+    <h2>Curado de un mate de algarrobo (1 a 2 días)</h2>
+    <ol class="art-pasos">
+      <li>Llena el mate con yerba usada y húmeda, o solo con agua caliente sin que hierva.</li>
+      <li>Déjalo reposar 24 horas.</li>
+      <li>Vacíalo y enjuágalo con agua. Si todavía sientes sabor a madera, repite una vez más.</li>
+      <li>Déjalo secar boca arriba, a la sombra.</li>
+    </ol>
+
+    <h2>Los errores más comunes</h2>
+    <ul class="guia-cuidado">
+      <li><strong>Dejar la yerba adentro de un día para otro.</strong> Después de cada ronda, vacíalo.</li>
+      <li><strong>Lavarlo con detergente o lavalozas.</strong> Se enjuaga solo con agua.</li>
+      <li><strong>Secarlo al sol o cerca del calefactor.</strong> Va boca arriba, a la sombra.</li>
+      <li><strong>Usar agua hirviendo.</strong> Mejor caliente pero sin hervir, unos 70 a 80 °C.</li>
+      <li><strong>Mojar el cuero.</strong> El cuero se limpia con un paño seco.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="art-faq">
+      <details>
+        <summary>¿Puedo curar el mate con yerba nueva?</summary>
+        <p>Para el curado se usa yerba usada y húmeda, la de un mate que ya tomaste. En los mates de algarrobo también puedes curar solo con agua caliente sin que hierva.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tiempo tengo que esperar antes del primer mate?</summary>
+        <p>Calabaza: 3 días. Algarrobo: 1 a 2 días. Acero inoxidable: nada, lo enjuagas con agua tibia y lo estrenas.</p>
+      </details>
+      <details>
+        <summary>¿Qué hago si veo algo raro por dentro?</summary>
+        <p>Si notas manchas u olor raro por dentro, no lo uses y escríbenos antes. Te ayudamos a revisarlo.</p>
+      </details>
+      <details>
+        <summary>¿Cómo lo guardo entre una ronda y otra?</summary>
+        <p>Vacío, enjuagado solo con agua y seco boca arriba, a la sombra.</p>
+      </details>
+    </div>
+
+    <section class="guia-cta">
+      <h2>¿Todavía no tienes tu mate?</h2>
+      <p>Si no sabes cuál elegir, revisa nuestra guía de materiales o escríbenos y te ayudamos.</p>
+      <div class="guia-cta-acciones">
+        <a class="button button-primary" href="primer-mate-que-material-elegir.html">Qué mate elegir</a>
+        <a class="button button-secondary" href="catalogo.html#productos-catalogo">Ver el catálogo</a>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "¿Cómo curar un mate nuevo y cuidarlo para que dure años?",
+   "inLanguage": "es-CL",
+   "datePublished": "2026-12-04",
+   "author": {"@type": "Organization", "name": "Rumbo Corcel", "url": "https://rumbocorcel.cl/"},
+   "publisher": {"@type": "Organization", "name": "Rumbo Corcel", "logo": {"@type": "ImageObject", "url": "https://rumbocorcel.cl/images/logo.png"}},
+   "image": "https://rumbocorcel.cl/images/productos/nuevas/MATE-005%20(1).jpg",
+   "mainEntityOfPage": "https://rumbocorcel.cl/curar-y-cuidar-mate.html"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {"@type": "Question", "name": "¿Puedo curar el mate con yerba nueva?", "acceptedAnswer": {"@type": "Answer", "text": "Para el curado se usa yerba usada y húmeda, la de un mate que ya tomaste. En los mates de algarrobo también puedes curar solo con agua caliente sin que hierva."}},
+    {"@type": "Question", "name": "¿Cuánto tiempo tengo que esperar antes del primer mate?", "acceptedAnswer": {"@type": "Answer", "text": "Calabaza: 3 días. Algarrobo: 1 a 2 días. Acero inoxidable: nada, se enjuaga con agua tibia y se estrena."}},
+    {"@type": "Question", "name": "¿Qué hago si veo algo raro por dentro del mate?", "acceptedAnswer": {"@type": "Answer", "text": "Si notas manchas u olor raro por dentro, no lo uses y escríbele a Rumbo Corcel antes para revisarlo."}},
+    {"@type": "Question", "name": "¿Cómo se guarda el mate entre una ronda y otra?", "acceptedAnswer": {"@type": "Answer", "text": "Vacío, enjuagado solo con agua y seco boca arriba, a la sombra."}}
+   ]
+  }
+ ]
+}
+</script>
+```

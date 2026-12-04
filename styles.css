@@ -4034,3 +4034,141 @@ blockquote,
     padding: 2rem 1rem 3rem;
   }
 }
+
+/* Artículos de Novedades en texto (dic-2026) */
+.art-respuesta {
+  margin: 0 0 1.6rem;
+  padding: 1.1rem 1.2rem;
+  border-left: 4px solid #C49A4A;
+  border-radius: 0 12px 12px 0;
+  background: #fffdf9;
+  color: #22302A;
+  font-size: 1.02rem;
+}
+
+.art-aviso {
+  margin: 0 0 1.8rem;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: #22302A;
+  color: #F2E8D9;
+}
+
+.art-aviso[hidden] {
+  display: none;
+}
+
+.art-tabla {
+  border: 1px solid rgba(139, 106, 62, 0.25);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffdf9;
+}
+
+.art-fila {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 2fr;
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid rgba(139, 106, 62, 0.18);
+  color: rgba(34, 48, 42, 0.88);
+}
+
+.art-fila-titulo {
+  border-top: 0;
+  background: #22302A;
+  color: #F2E8D9;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.art-productos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.art-producto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.7rem;
+  border: 1px solid rgba(139, 106, 62, 0.22);
+  border-radius: 14px;
+  background: #fffdf9;
+  color: #22302A;
+  text-decoration: none;
+}
+
+.art-producto img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #efe6d9;
+}
+
+.art-producto strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.art-producto span {
+  color: rgba(34, 48, 42, 0.75);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.art-producto:hover {
+  border-color: #C49A4A;
+}
+
+.art-pasos {
+  padding-left: 1.3rem;
+}
+
+.art-pasos li {
+  margin-bottom: 0.5rem;
+  color: rgba(34, 48, 42, 0.9);
+}
+
+.art-faq details {
+  margin-bottom: 0.6rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(139, 106, 62, 0.22);
+  border-radius: 12px;
+  background: #fffdf9;
+}
+
+.art-faq summary {
+  cursor: pointer;
+  color: #22302A;
+  font-weight: 700;
+}
+
+.art-faq details p {
+  margin: 0.6rem 0 0;
+  color: rgba(34, 48, 42, 0.85);
+}
+
+@media (max-width: 767.98px) {
+  .art-productos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .art-fila {
+    grid-template-columns: 1fr 0.8fr;
+  }
+
+  .art-fila > span:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .art-fila-titulo > span:nth-child(3) {
+    display: none;
+  }
+}

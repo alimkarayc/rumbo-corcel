@@ -1,0 +1,105 @@
+---
+title: "¿Qué mate comprar si nunca has tenido uno?"
+pagetitle: "¿Qué mate comprar si nunca has tenido uno? Calabaza, algarrobo o acero · Rumbo Corcel"
+description: "Calabaza, algarrobo o acero inoxidable: en qué se diferencian, cuál necesita curado y qué mate elegir para empezar, con precios en pesos chilenos."
+page-layout: full
+title-block-banner: false
+---
+
+```{=html}
+<div class="guia-page">
+
+  <header class="guia-hero">
+    <p class="hero-eyebrow">GUÍA MATERA · TU PRIMER MATE</p>
+    <h1>¿Qué mate comprar si nunca has tenido uno?</h1>
+    <p>Calabaza, algarrobo o acero inoxidable. Te contamos en qué se diferencian y cuál te conviene para partir.</p>
+  </header>
+
+  <article class="guia-container">
+
+    <p class="art-respuesta"><strong>La respuesta corta:</strong> si quieres estrenarlo al tiro, elige uno de <strong>acero inoxidable</strong>, que no necesita curado. Si quieres el mate de siempre, el de la ronda, elige uno de <strong>calabaza</strong> y dale 3 días de curado. Si buscas algo firme para todos los días y a buen precio, el de <strong>algarrobo</strong> es una gran puerta de entrada.</p>
+
+    <h2>Lo que cambia según el material</h2>
+    <p class="guia-lead">El material de adentro decide si el mate necesita curado y cuánto tiempo.</p>
+
+    <div class="art-tabla" role="table" aria-label="Comparación de materiales de mate">
+      <div class="art-fila art-fila-titulo" role="row">
+        <span role="columnheader">Material</span>
+        <span role="columnheader">Curado</span>
+        <span role="columnheader">Para quién</span>
+      </div>
+      <div class="art-fila" role="row">
+        <span role="cell"><strong>Calabaza</strong><br><small>Imperiales y torpedos</small></span>
+        <span role="cell">3 días</span>
+        <span role="cell">El que quiere el mate tradicional, el de la ronda.</span>
+      </div>
+      <div class="art-fila" role="row">
+        <span role="cell"><strong>Algarrobo</strong><br><small>Camionero e imperial</small></span>
+        <span role="cell">1 a 2 días</span>
+        <span role="cell">El que busca madera firme para el uso diario.</span>
+      </div>
+      <div class="art-fila" role="row">
+        <span role="cell"><strong>Acero inoxidable</strong><br><small>Imperial con cuero negro</small></span>
+        <span role="cell">No necesita</span>
+        <span role="cell">El que lo quiere estrenar apenas llega.</span>
+      </div>
+    </div>
+
+    <h2>¿Y la bombilla?</h2>
+    <p>Para empezar, una <strong>bombilla de acero</strong> cumple de sobra ($9.990). Si quieres un mate más especial o lo vas a regalar, el <strong>bombillón de alpaca</strong> le da otro carácter: pico recto o pico loro a $35.990, y curvo a $37.990.</p>
+
+    <h2>Cuatro opciones para partir</h2>
+    <p class="guia-lead">Precios en pesos chilenos. El precio y el stock al día están siempre en el catálogo, y hay una sola pieza de cada mate.</p>
+
+    <div class="art-productos">
+      <a class="art-producto" href="catalogo.html#productos-catalogo">
+        <img src="images/productos/nuevas/MATE-001 (1).jpg" alt="Mate Camionero de algarrobo y virola de acero" loading="lazy">
+        <strong>Mate Camionero de algarrobo</strong>
+        <span>$19.990 · curado de 1 a 2 días</span>
+      </a>
+      <a class="art-producto" href="catalogo.html#productos-catalogo">
+        <img src="images/productos/nuevas/MATE-002 (1).jpg" alt="Mate Imperial de algarrobo y virola de alpaca" loading="lazy">
+        <strong>Mate Imperial de algarrobo</strong>
+        <span>$32.990 · curado de 1 a 2 días</span>
+      </a>
+      <a class="art-producto" href="catalogo.html#productos-catalogo">
+        <img src="images/productos/nuevas/MATE-003 (1).jpg" alt="Mate Imperial de acero inoxidable con cuero negro" loading="lazy">
+        <strong>Mate Imperial de acero inoxidable</strong>
+        <span>$34.990 · sin curado</span>
+      </a>
+      <a class="art-producto" href="catalogo.html#productos-catalogo">
+        <img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo" loading="lazy">
+        <strong>Kit El Primer Rumbo</strong>
+        <span>$37.990 · mate camionero de algarrobo, bombilla de acero y 1 kg de yerba Baldo</span>
+      </a>
+    </div>
+
+    <h2>Nuestra recomendación</h2>
+    <p>Si es tu primer mate y no quieres pensar mucho, parte con <strong>El Primer Rumbo</strong>: trae el mate, la bombilla y la yerba, así que solo te falta el agua caliente. Si ya sabes que lo vas a usar todos los días y quieres algo para muchos años, sube a un imperial.</p>
+
+    <section class="guia-cta">
+      <h2>¿Ya elegiste?</h2>
+      <p>Antes del primer mate, revisa cómo curarlo según el material. Si te quedan dudas, escríbenos y te ayudamos a elegir.</p>
+      <div class="guia-cta-acciones">
+        <a class="button button-primary" href="catalogo.html#productos-catalogo">Ver el catálogo</a>
+        <a class="button button-secondary" href="tu-primer-mate.html">Cómo curar tu mate</a>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "¿Qué mate comprar si nunca has tenido uno? Calabaza, algarrobo o acero inoxidable",
+ "inLanguage": "es-CL",
+ "datePublished": "2026-12-04",
+ "author": {"@type": "Organization", "name": "Rumbo Corcel", "url": "https://rumbocorcel.cl/"},
+ "publisher": {"@type": "Organization", "name": "Rumbo Corcel", "logo": {"@type": "ImageObject", "url": "https://rumbocorcel.cl/images/logo.png"}},
+ "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-001.jpg",
+ "mainEntityOfPage": "https://rumbocorcel.cl/primer-mate-que-material-elegir.html"
+}
+</script>
+```
