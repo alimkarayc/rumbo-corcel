@@ -1,6 +1,6 @@
 ---
 title: "¿Cómo curar un mate nuevo y cuidarlo para que dure años?"
-pagetitle: "¿Cómo curar un mate nuevo y cuidarlo para que dure años? · Rumbo Corcel"
+pagetitle: "¿Cómo curar un mate nuevo y cuidarlo para que dure años?"
 description: "Paso a paso para curar un mate de calabaza o de algarrobo, los errores más comunes al lavarlo y guardarlo, y respuestas a las dudas de quien estrena su primer mate."
 page-layout: full
 title-block-banner: false
@@ -10,7 +10,6 @@ title-block-banner: false
 <div class="guia-page">
 
   <header class="guia-hero">
-    <p class="hero-eyebrow">GUÍA MATERA · CURADO Y CUIDADO</p>
     <h1>¿Cómo curar un mate nuevo y cuidarlo para que dure años?</h1>
     <p>El primer mate se gana. Unos días de paciencia y lo tienes para mucho tiempo.</p>
   </header>

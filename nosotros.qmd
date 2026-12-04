@@ -6,8 +6,6 @@ page-layout: full
 
 ::::::::::: nosotros-contenedor
 ::: nosotros-introduccion
-[NUESTRA HISTORIA]{.nosotros-etiqueta}
-
 # Detrás de Rumbo Corcel
 
 Un proyecto nacido de una pasión compartida, construido con dedicación y acompañado siempre por un buen mate.
@@ -19,7 +17,6 @@ Un proyecto nacido de una pasión compartida, construido con dedicación y acomp
 :::
 
 ::: nosotros-texto
-[UNA PASIÓN QUE NOS ACOMPAÑA]{.nosotros-etiqueta}
 
 ## El mate siempre ha formado parte de nuestra historia
 
@@ -33,7 +30,6 @@ De esa pasión nació **Rumbo Corcel**: un proyecto creado con dedicación y muc
 
 ::::: {.nosotros-bloque .nosotros-bloque-invertido}
 ::: nosotros-texto
-[UN PROYECTO HECHO PARA CRECER]{.nosotros-etiqueta}
 
 ## Una idea sencilla que se convirtió en algo nuestro
 

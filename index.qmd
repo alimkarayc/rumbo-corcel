@@ -1,6 +1,6 @@
 ---
 title: "Rumbo Corcel"
-pagetitle: "Rumbo Corcel · Mates, bombillas y kits de regalo"
+pagetitle: "Mates, bombillas y kits de regalo"
 description: "Mates de calabaza y algarrobo, bombillones de alpaca, materas de cuero, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos a todo Chile."
 page-layout: full
 title-block-banner: false
@@ -68,7 +68,7 @@ title-block-banner: false
             </div>
 
             <div class="hero-shipping">
-              <span class="shipping-icon">✦</span>
+              <span class="shipping-icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
 
               <div>
                 <strong>Envíos a todo Chile</strong>
@@ -101,17 +101,13 @@ title-block-banner: false
 
           <div class="home-novedad-copy">
 
-            <p class="home-novedad-kicker">
-              NUEVOS EN RUMBO CORCEL
-            </p>
 
             <h2>
-              ¡Descubre nuestros nuevos productos!
+              Nuevos mates imperiales y bombillones
             </h2>
 
             <p>
-              Llegaron nuevos mates imperiales y bombillones
-              artesanales para darle otro estilo a tu ritual.
+              Llegaron para darle otro estilo a tu ritual.
               Nuevos colores, diseños y piezas para elegir.
             </p>
 
@@ -152,7 +148,7 @@ title-block-banner: false
             >
 
             <span>
-              Descubrir nuevos productos →
+              Descubrir nuevos productos
             </span>
 
           </a>
@@ -167,7 +163,6 @@ title-block-banner: false
         <div class="home-novedad-inner">
 
           <div class="home-novedad-copy">
-            <p class="home-novedad-kicker">GUÍA MATERA</p>
             <h2>¿Calabaza o acero inoxidable?</h2>
             <p>
               Tradición, sabor, practicidad y limpieza. Compara ambos materiales y
@@ -194,7 +189,7 @@ title-block-banner: false
             <img
               src="images/novedades/calabaza-acero/portada.png"
               alt="Portada Calabaza o Acero Inoxidable">
-            <span>Leer publicación completa →</span>
+            <span>Leer publicación completa</span>
           </a>
 
         </div>
@@ -204,7 +199,6 @@ title-block-banner: false
         <div class="home-novedad-inner">
 
           <div class="home-novedad-copy">
-            <p class="home-novedad-kicker">RITUAL MATERO</p>
             <h2>¿Sigues tomando mate por costumbre?</h2>
             <p>
               Hay rituales que permanecen porque se sienten bien. Descubre algunas
@@ -231,7 +225,7 @@ title-block-banner: false
             <img
               src="images/novedades/mate-costumbre/portada.png"
               alt="Portada Sigues tomando mate por costumbre">
-            <span>Leer publicación completa →</span>
+            <span>Leer publicación completa</span>
           </a>
 
         </div>
@@ -298,10 +292,9 @@ title-block-banner: false
 
 <section class="regalos-navidad" id="regalos" data-hasta="2026-12-22T23:59:59-03:00" aria-labelledby="regalos-titulo">
   <div class="section-container">
-    <p class="section-eyebrow">NAVIDAD CON RUMBO</p>
     <h2 id="regalos-titulo">Regala la ronda</h2>
     <p class="section-introduction">Kits listos para regalar. Van envueltos para regalo, con etiqueta para tu dedicatoria y delivery gratis en Rancagua hasta el 22-dic.</p>
-    <p class="regalos-mas"><a href="catalogo.html#regalos-presupuesto">Ver más regalos por presupuesto →</a></p>
+    <p class="regalos-mas"><a href="catalogo.html#regalos-presupuesto">Ver más regalos por presupuesto</a></p>
 
     <div class="regalos-grid">
       <article class="catalog-card regalo-card" data-product-sku="KIT-001">
@@ -349,26 +342,25 @@ title-block-banner: false
 
 <section class="compra-confianza" aria-labelledby="confianza-titulo">
   <div class="section-container">
-    <p class="section-eyebrow">COMPRA CON CONFIANZA</p>
     <h2 id="confianza-titulo" class="confianza-titulo">Así cuidamos tu compra</h2>
     <ul class="confianza-lista">
       <li>
-        <span class="confianza-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <span class="confianza-icono"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
         <strong>Pagas con tu reserva lista</strong>
         <p>Reservas en la web y confirmamos tu compra al verificar el pago. Te llega un correo con tu código de venta.</p>
       </li>
       <li>
-        <span class="confianza-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
+        <span class="confianza-icono"><i class="bi bi-camera" aria-hidden="true"></i></span>
         <strong>Fotos reales, piezas únicas</strong>
         <p>Cada producto se muestra con fotos propias. Hay una sola pieza de cada mate.</p>
       </li>
       <li>
-        <span class="confianza-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span>
+        <span class="confianza-icono"><i class="bi bi-truck" aria-hidden="true"></i></span>
         <strong>Envíos a todo Chile</strong>
         <p>Retiro en Rancagua, delivery en la zona o envío por pagar con número de seguimiento.</p>
       </li>
       <li>
-        <span class="confianza-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+        <span class="confianza-icono"><i class="bi bi-chat-dots" aria-hidden="true"></i></span>
         <strong>Te ayudamos a elegir</strong>
         <p>¿Dudas con el material o el curado? Escríbenos por WhatsApp antes de comprar.</p>
       </li>
@@ -380,7 +372,6 @@ title-block-banner: false
 
   <div class="section-container">
 
-    <p class="section-eyebrow">LO MÁS ELEGIDO</p>
 
     <h2>Favoritos de Rumbo Corcel</h2>
 
@@ -479,7 +470,7 @@ title-block-banner: false
               </span>
 
               <span class="product-badge">
-                ✦ Nuevo
+                Nuevo
               </span>
             </div>
 
@@ -553,7 +544,7 @@ title-block-banner: false
               </span>
 
               <span class="product-badge">
-                ✦ Nuevo
+                Nuevo
               </span>
 
             </div>
@@ -735,7 +726,7 @@ title-block-banner: false
               </span>
 
               <span class="product-badge">
-                ✦ Nuevo
+                Nuevo
               </span>
 
             </div>
@@ -988,7 +979,6 @@ title-block-banner: false
 
 <section class="como-comprar" aria-labelledby="como-comprar-titulo">
   <div class="section-container">
-    <p class="section-eyebrow">ASÍ DE SIMPLE</p>
     <h2 id="como-comprar-titulo">Cómo comprar</h2>
 
     <ol class="pasos-compra">

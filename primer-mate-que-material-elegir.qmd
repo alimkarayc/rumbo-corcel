@@ -1,6 +1,6 @@
 ---
 title: "¿Qué mate comprar si nunca has tenido uno?"
-pagetitle: "¿Qué mate comprar si nunca has tenido uno? Calabaza, algarrobo o acero · Rumbo Corcel"
+pagetitle: "¿Qué mate comprar si nunca has tenido uno? Calabaza, algarrobo o acero"
 description: "Calabaza, algarrobo o acero inoxidable: en qué se diferencian, cuál necesita curado y qué mate elegir para empezar, con precios en pesos chilenos."
 page-layout: full
 title-block-banner: false
@@ -10,7 +10,6 @@ title-block-banner: false
 <div class="guia-page">
 
   <header class="guia-hero">
-    <p class="hero-eyebrow">GUÍA MATERA · TU PRIMER MATE</p>
     <h1>¿Qué mate comprar si nunca has tenido uno?</h1>
     <p>Calabaza, algarrobo o acero inoxidable. Te contamos en qué se diferencian y cuál te conviene para partir.</p>
   </header>
@@ -55,22 +54,22 @@ title-block-banner: false
       <a class="art-producto" href="catalogo.html#productos-catalogo">
         <img src="images/productos/nuevas/MATE-001 (1).jpg" alt="Mate Camionero de algarrobo y virola de acero" loading="lazy">
         <strong>Mate Camionero de algarrobo</strong>
-        <span>$19.990 · curado de 1 a 2 días</span>
+        <span>$19.990<br>curado de 1 a 2 días</span>
       </a>
       <a class="art-producto" href="catalogo.html#productos-catalogo">
         <img src="images/productos/nuevas/MATE-002 (1).jpg" alt="Mate Imperial de algarrobo y virola de alpaca" loading="lazy">
         <strong>Mate Imperial de algarrobo</strong>
-        <span>$32.990 · curado de 1 a 2 días</span>
+        <span>$32.990<br>curado de 1 a 2 días</span>
       </a>
       <a class="art-producto" href="catalogo.html#productos-catalogo">
         <img src="images/productos/nuevas/MATE-003 (1).jpg" alt="Mate Imperial de acero inoxidable con cuero negro" loading="lazy">
         <strong>Mate Imperial de acero inoxidable</strong>
-        <span>$34.990 · sin curado</span>
+        <span>$34.990<br>sin curado</span>
       </a>
       <a class="art-producto" href="catalogo.html#productos-catalogo">
         <img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo" loading="lazy">
         <strong>Kit El Primer Rumbo</strong>
-        <span>$37.990 · mate camionero de algarrobo, bombilla de acero y 1 kg de yerba Baldo</span>
+        <span>$37.990<br>mate camionero de algarrobo, bombilla de acero y 1 kg de yerba Baldo</span>
       </a>
     </div>
 

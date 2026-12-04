@@ -1,6 +1,6 @@
 ---
 title: "Tu primer mate"
-pagetitle: "Tu primer mate: cómo elegirlo, curarlo y cuidarlo · Rumbo Corcel"
+pagetitle: "Tu primer mate: cómo elegirlo, curarlo y cuidarlo"
 description: "Guía para tu primer mate: qué material elegir, cómo curar un mate de calabaza o algarrobo y cómo cuidarlo todos los días."
 page-layout: full
 title-block-banner: false
@@ -10,7 +10,6 @@ title-block-banner: false
 <div class="guia-page">
 
   <header class="guia-hero">
-    <p class="hero-eyebrow">TU PRIMER MATE</p>
     <h1>Antes del primer mate, un ritual</h1>
     <p>Si es tu primer mate de verdad, aquí está lo que necesitas saber para elegirlo, curarlo y que te acompañe por años.</p>
   </header>
