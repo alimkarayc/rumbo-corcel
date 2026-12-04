@@ -347,6 +347,35 @@ title-block-banner: false
   })();
 </script>
 
+<section class="compra-confianza" aria-labelledby="confianza-titulo">
+  <div class="section-container">
+    <p class="section-eyebrow">COMPRA CON CONFIANZA</p>
+    <h2 id="confianza-titulo" class="confianza-titulo">Así cuidamos tu compra</h2>
+    <ul class="confianza-lista">
+      <li>
+        <span class="confianza-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <strong>Pagas con tu reserva lista</strong>
+        <p>Reservas en la web y confirmamos tu compra al verificar el pago. Te llega un correo con tu código de venta.</p>
+      </li>
+      <li>
+        <span class="confianza-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
+        <strong>Fotos reales, piezas únicas</strong>
+        <p>Cada producto se muestra con fotos propias. Hay una sola pieza de cada mate.</p>
+      </li>
+      <li>
+        <span class="confianza-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span>
+        <strong>Envíos a todo Chile</strong>
+        <p>Retiro en Rancagua, delivery en la zona o envío por pagar con número de seguimiento.</p>
+      </li>
+      <li>
+        <span class="confianza-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+        <strong>Te ayudamos a elegir</strong>
+        <p>¿Dudas con el material o el curado? Escríbenos por WhatsApp antes de comprar.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <section id="productos" class="leather-section featured-section">
 
   <div class="section-container">
