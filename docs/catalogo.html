@@ -164,6 +164,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Catálogo</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./tu-primer-mate.html"> 
+<span class="menu-text">Tu primer mate</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./novedades.html"> 
 <span class="menu-text">Novedades</span></a>
   </li>  
@@ -430,6 +434,27 @@ ul.task-list li input[type="checkbox"] {
   
 </style>
 
+<div class="promo-navidad" data-promo-navidad="" data-hasta="2026-12-22T23:59:59-03:00" role="note">
+  <p>
+    <strong>Navidad con Rumbo:</strong>
+    desde $30.000 va envuelto para regalo, con etiqueta para tu dedicatoria y delivery gratis en Rancagua.
+    <span class="promo-plazos">Para que llegue antes de Navidad: <span data-plazo-hasta="2026-12-17T23:59:59-03:00">regiones hasta el 17-dic, </span>Rancagua hasta el 22-dic.</span>
+  </p>
+</div>
+<script>
+  (function () {
+    var el = document.querySelector("[data-promo-navidad]");
+    if (el && Date.now() > new Date(el.dataset.hasta).getTime()) {
+      el.hidden = true;
+    }
+    document.querySelectorAll("[data-plazo-hasta]").forEach(function (span) {
+      if (Date.now() > new Date(span.dataset.plazoHasta).getTime()) {
+        span.hidden = true;
+      }
+    });
+  })();
+</script>
+
 <section class="catalog-hero">
   <div class="catalog-hero-inner">
     <p class="hero-eyebrow">CATÁLOGO 2026</p>
@@ -464,6 +489,15 @@ ul.task-list li input[type="checkbox"] {
       <button class="catalog-filter" data-filter="materas">Materas</button>
       <button class="catalog-filter" data-filter="kits">Kits</button>
       <button class="catalog-filter" data-filter="yerba">Yerba</button>
+    </div>
+
+    <div class="catalog-budget" id="regalos-presupuesto" aria-label="Regalos por presupuesto">
+      <p class="catalog-budget-label">¿Buscas un regalo? Elige tu presupuesto:</p>
+      <div class="catalog-budget-options">
+        <button class="catalog-filter catalog-budget-filter" data-filter="precio" data-precio-min="0" data-precio-max="40000">Hasta $40.000</button>
+        <button class="catalog-filter catalog-budget-filter" data-filter="precio" data-precio-min="40000" data-precio-max="70000">$40.000 a $70.000</button>
+        <button class="catalog-filter catalog-budget-filter" data-filter="precio" data-precio-min="70000" data-precio-max="">Más de $70.000</button>
+      </div>
     </div>
 
     <div class="catalog-grid">

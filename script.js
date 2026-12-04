@@ -177,11 +177,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
       button.classList.add("is-active");
 
+      if (button.dataset.filter === "precio") {
+        const grid = document.querySelector(".catalog-grid");
+        if (grid) {
+          const top = grid.getBoundingClientRect().top + window.scrollY - 140;
+          window.scrollTo({ top: top, behavior: "smooth" });
+        }
+      }
+
+      /* Filtro por presupuesto (regalos): usa el precio visible,
+         que ya viene actualizado desde la Sheet */
+      const isBudget = selectedCategory === "precio";
+      const minPrice = Number(button.dataset.precioMin || 0);
+      const maxPrice = button.dataset.precioMax
+        ? Number(button.dataset.precioMax)
+        : Infinity;
+
       catalogCards.forEach((card) => {
 
-        const shouldShow =
+        let shouldShow =
           selectedCategory === "all" ||
           card.dataset.category === selectedCategory;
+
+        if (isBudget) {
+          const priceEl = card.querySelector(".catalog-price");
+          const price = Number(
+            (priceEl ? priceEl.textContent : "").replace(/\D/g, "")
+          );
+          shouldShow =
+            price > 0 &&
+            price >= minPrice &&
+            price < maxPrice;
+        }
 
         card.classList.toggle(
           "is-hidden",
@@ -948,3 +975,72 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+
+
+/* =========================================================
+   PREGUNTA POR WHATSAPP EN CADA PRODUCTO (dic-2026)
+   El número está en un solo lugar: WHATSAPP_NUMERO.
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const WHATSAPP_NUMERO = "56920861795";
+
+  const cards = document.querySelectorAll(
+    ".catalog-card[data-product-sku]"
+  );
+
+  cards.forEach((card) => {
+
+    const body =
+      card.querySelector(".catalog-body") || card;
+
+    if (body.querySelector(".product-ask")) {
+      return;
+    }
+
+    const link = document.createElement("a");
+    link.className = "product-ask";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.innerHTML =
+      '¿Dudas? Escríbenos<span class="product-ask-largo"> por WhatsApp</span>';
+
+    const buildHref = () => {
+      const title = card.querySelector("h2, h3");
+      let nombre =
+        card.dataset.productName ||
+        (title ? title.textContent.trim() : "un producto");
+
+      const select = card.querySelector("[data-variant-select]");
+      const activeVariant = card.querySelector(
+        "[data-variant-option].is-active"
+      );
+
+      if (select && select.selectedOptions[0]) {
+        nombre += " (bombillón " +
+          select.selectedOptions[0].textContent
+            .replace(/ \+\$[\d.]+/, "")
+            .toLowerCase() + ")";
+      } else if (activeVariant && !card.dataset.productName) {
+        nombre += " (" + activeVariant.dataset.variantLabel + ")";
+      }
+
+      const texto =
+        "Hola, me interesa " + nombre +
+        " que vi en rumbocorcel.cl. ¿Me cuentas?";
+
+      link.href =
+        "https://wa.me/" + WHATSAPP_NUMERO +
+        "?text=" + encodeURIComponent(texto);
+    };
+
+    buildHref();
+    link.addEventListener("mousedown", buildHref);
+    link.addEventListener("touchstart", buildHref, { passive: true });
+    link.addEventListener("focus", buildHref);
+
+    body.appendChild(link);
+  });
+
+});
