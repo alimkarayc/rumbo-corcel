@@ -8,8 +8,7 @@ page-layout: full
 <main class="story-page">
 
   <header class="story-header">
-    <a class="story-back" href="index.html?slide=3#inicio">← Volver al carrusel</a>
-    <p class="section-eyebrow">RITUAL MATERO · BIENESTAR</p>
+    <a class="story-back" href="index.html?slide=3#inicio">Volver al carrusel</a>
     <h1>¿Sigues tomando mate por costumbre?</h1>
     <p>Desliza la publicación y recorre algunas razones que explican por qué el mate sigue acompañando tantos momentos.</p>
   </header>

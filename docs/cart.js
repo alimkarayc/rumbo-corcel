@@ -276,18 +276,7 @@ document.addEventListener(
           data-cart-open
           aria-label="Abrir carrito">
 
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path
-              d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20 7H6.2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round">
-            </path>
-          </svg>
+          <i class="bi bi-cart3" aria-hidden="true"></i>
 
           <span
             class="cart-count"

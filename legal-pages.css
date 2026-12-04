@@ -8,8 +8,8 @@
   padding: clamp(3.5rem, 7vw, 6rem) 1rem;
   color: var(--forest-dark);
   background:
-    radial-gradient(circle at 12% 10%, rgba(196, 154, 74, 0.12), transparent 25rem),
-    linear-gradient(145deg, #251915, #38261f 52%, #281b17);
+    radial-gradient(circle at 12% 10%, rgb(var(--rc-bronce-rgb) / 0.12), transparent 25rem),
+    linear-gradient(145deg, var(--rc-noche), var(--rc-bosque) 52%, var(--rc-bosque-900));
 }
 
 .legal-card {
@@ -18,16 +18,16 @@
   padding: clamp(1.4rem, 4vw, 3.3rem);
   color: var(--forest-dark);
   background: var(--cream-soft);
-  border: 1px solid rgba(196, 154, 74, 0.38);
+  border: 1px solid rgb(var(--rc-bronce-rgb) / 0.38);
   border-radius: 1rem;
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 28px 65px rgb(var(--rc-tinta-rgb) / 0.28);
 }
 
 .legal-card h1,
 .legal-card h2,
 .legal-card h3 {
   color: var(--forest-dark);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-title);
 }
 
 .legal-card h1 {
@@ -39,13 +39,13 @@
 .legal-card h2 {
   margin-top: 2.2rem;
   padding-top: 0.4rem;
-  border-top: 1px solid rgba(139, 106, 62, 0.2);
+  border-top: 1px solid rgb(var(--rc-cuero-rgb) / 0.2);
   font-size: 1.55rem;
 }
 
 .legal-card p,
 .legal-card li {
-  color: rgba(34, 48, 42, 0.82);
+  color: rgb(var(--rc-bosque-rgb) / 0.82);
   line-height: 1.72;
 }
 
@@ -57,8 +57,8 @@
 .legal-card blockquote {
   margin: 1.2rem 0;
   padding: 1rem 1.1rem;
-  color: #6e4a1d;
-  background: #f7edd6;
+  color: var(--rc-cuero-oscuro);
+  background: var(--rc-crema);
   border-left: 4px solid var(--bronze);
   border-radius: 0.45rem;
 }
