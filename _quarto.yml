@@ -11,6 +11,8 @@ resources:
   - checkout.js
   - checkout.css
   - fonts/**
+  - llms.txt
+  - robots.txt
 
 website:
   title: "Rumbo Corcel"
@@ -90,6 +92,7 @@ website:
 format:
   html:
     lang: es
+    canonical-url: true
     theme:
       - cosmo
       - brand.scss

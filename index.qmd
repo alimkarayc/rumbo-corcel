@@ -881,7 +881,7 @@ title-block-banner: false
 
             <p>
               Calabaza forrada en cuero,
-              con virola de alpaca cincelada a mano.
+              con virola de alpaca cincelada.
             </p>
 
 
@@ -991,4 +991,52 @@ title-block-banner: false
     </a>
   </div>
 </section>
+```
+
+<!-- JSONLD-TIENDA -->
+```{=html}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "OnlineStore",
+   "@id": "https://rumbocorcel.cl/#tienda",
+   "name": "Rumbo Corcel",
+   "url": "https://rumbocorcel.cl/",
+   "logo": "https://rumbocorcel.cl/images/logo.png",
+   "image": "https://rumbocorcel.cl/images/portada/hero-rumbo-corcel.jpeg",
+   "description": "Tienda chilena de mates, bombillas, bombillones de alpaca, materas de cuero, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos por pagar a todo Chile.",
+   "slogan": "Está todo escrito.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Rancagua",
+    "addressRegion": "Región del Libertador General Bernardo O'Higgins",
+    "addressCountry": "CL"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Chile"
+   },
+   "currenciesAccepted": "CLP",
+   "paymentAccepted": "Transferencia bancaria, efectivo",
+   "sameAs": [
+    "https://www.instagram.com/rumbocorcel.mate",
+    "https://www.facebook.com/profile.php?id=61586241693849",
+    "https://www.tiktok.com/@rumbo.corcel"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://rumbocorcel.cl/#web",
+   "url": "https://rumbocorcel.cl/",
+   "name": "Rumbo Corcel",
+   "inLanguage": "es-CL",
+   "publisher": {
+    "@id": "https://rumbocorcel.cl/#tienda"
+   }
+  }
+ ]
+}
+</script>
 ```
