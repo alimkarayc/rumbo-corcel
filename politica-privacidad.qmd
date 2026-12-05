@@ -7,7 +7,7 @@ lang: es
 ::: {.legal-page}
 ::: {.legal-card}
 
-<p class="legal-updated">Última actualización: 1 de agosto de 2026</p>
+<p class="legal-updated">Última actualización: 5 de diciembre de 2026</p>
 
 # Política de Privacidad
 
@@ -81,6 +81,7 @@ Podemos utilizar:
 - **GitHub Pages:** alojamiento del sitio.
 - **Cloudflare:** DNS, HTTPS y seguridad.
 - **Blue Express:** despacho y seguimiento cuando la persona elige envío.
+- **Google Analytics 4 (Google), Microsoft Clarity (Microsoft) y el píxel de Meta (Meta Platforms):** medición de visitas y, en el caso de Meta, anuncios. Solo se activan si aceptas en el aviso de la web (ver sección 10).
 - **Otros prestadores logísticos o tecnológicos:** solo cuando sean necesarios para cumplir el pedido.
 
 Solo compartimos la información necesaria para la función correspondiente. También podremos entregar información cuando exista una obligación legal o un requerimiento válido de una autoridad competente.
@@ -134,7 +135,7 @@ Rumbo Corcel aplica medidas razonables, entre ellas:
 
 Ningún sistema es completamente infalible. Si detectamos un incidente relevante, adoptaremos medidas para contenerlo, investigarlo y comunicarlo cuando corresponda.
 
-## 10. Almacenamiento local, cookies y analítica
+## 10. Almacenamiento local, cookies y medición {#medicion}
 
 El sitio utiliza almacenamiento local del navegador para recordar:
 
@@ -142,10 +143,17 @@ El sitio utiliza almacenamiento local del navegador para recordar:
 - Cantidades seleccionadas.
 - Una reserva activa.
 - El estado temporal del proceso de compra.
+- Tu respuesta al aviso de medición.
 
 Esta información permanece en el dispositivo y puede eliminarse desde la configuración del navegador.
 
-Actualmente Rumbo Corcel no utiliza estos datos para publicidad personalizada. Si se incorpora Google Analytics u otra herramienta no esencial, esta política será actualizada y se implementará el consentimiento correspondiente antes de activarla.
+**Herramientas de medición (solo si aceptas).** La primera vez que entras, un aviso te pregunta si aceptas que midamos tu visita. Si eliges "Solo lo necesario", no cargamos estas herramientas ni guardamos cookies de medición. Si aceptas, usamos:
+
+- **Google Analytics 4:** cuántas personas entran, de dónde llegan y qué páginas ven. Registra también, sin datos personales, cuándo se agrega un producto al carrito, cuándo se empieza una compra, cuándo se reserva y cuándo se informa una transferencia, con el monto.
+- **Microsoft Clarity:** mapas de calor y grabaciones anónimas de la navegación (clics, desplazamiento y páginas), para ver dónde se complica la compra. El carrito y el formulario de compra quedan ocultos en las grabaciones: Clarity no ve lo que escribes ni los datos de transferencia.
+- **Píxel de Meta:** cuenta las visitas y los pasos de compra desde Instagram y Facebook, y permite mostrar anuncios de Rumbo Corcel a quienes ya visitaron la web. No le enviamos tu nombre, correo, teléfono ni dirección.
+
+Estos proveedores pueden procesar la información fuera de Chile, según sus propias políticas. Puedes cambiar tu respuesta cuando quieras desde el enlace **"Preferencias de privacidad"** al pie de cada página.
 
 ## 11. Menores de edad
 

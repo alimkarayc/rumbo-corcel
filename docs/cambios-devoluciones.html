@@ -71,60 +71,196 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
-<!-- Google Analytics 4 - Rumbo Corcel -->
-  <script>
-  (function () {
-    const productionHosts = new Set([
-      "rumbocorcel.cl",
-      "www.rumbocorcel.cl"
-    ]);
-    
-    /*
-      * No registrar las visitas del preview local.
-    */
-      if (
-        !productionHosts.has(
-          window.location.hostname
-        )
-      ) {
+<!-- Medición de Rumbo Corcel: Google Analytics 4, Microsoft Clarity y píxel de Meta.
+     Nada se activa sin el permiso del visitante (aviso al pie de la página).
+     Para activar Clarity o el píxel, pegar su ID en MEDICION.claridadId / MEDICION.pixelId.
+     Estos IDs no son claves secretas: aparecen en el código de cualquier web que los usa. -->
+<script>
+(function () {
+  var MEDICION = {
+    ga4Id: "G-YDFK9DP16V",
+    claridadId: "",   /* Microsoft Clarity: ID del proyecto (10 caracteres aprox.) */
+    pixelId: "",      /* Meta: ID del conjunto de datos / píxel (solo números) */
+    clave: "rumboPermisoMedicionV1"
+  };
+
+  var hostsReales = ["rumbocorcel.cl", "www.rumbocorcel.cl"];
+  var enProduccion = hostsReales.indexOf(window.location.hostname) !== -1;
+  var forzarPrueba = /[?&]medicion=prueba/.test(window.location.search);
+  var activo = enProduccion || forzarPrueba;
+
+  function leerPermiso() {
+    try { return window.localStorage.getItem(MEDICION.clave); } catch (e) { return null; }
+  }
+
+  function guardarPermiso(valor) {
+    try { window.localStorage.setItem(MEDICION.clave, valor); } catch (e) { /* modo privado */ }
+  }
+
+  /* ---------- Google Analytics 4 con modo de consentimiento ---------- */
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+
+  if (activo) {
+    window.gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      wait_for_update: 500
+    });
+    window.gtag("js", new Date());
+    window.gtag("config", MEDICION.ga4Id);
+
+    var ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(MEDICION.ga4Id);
+    document.head.appendChild(ga);
+  }
+
+  /* ---------- Microsoft Clarity (solo con permiso) ---------- */
+  function cargarClarity() {
+    if (!MEDICION.claridadId || window.clarity) { return; }
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", MEDICION.claridadId);
+    window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+  }
+
+  /* ---------- Píxel de Meta (solo con permiso) ---------- */
+  function cargarPixel() {
+    if (!MEDICION.pixelId || window.fbq) { return; }
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) { return; }
+      n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) { f._fbq = n; }
+      n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = true; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", MEDICION.pixelId);
+    window.fbq("track", "PageView");
+  }
+
+  function activarTodo() {
+    if (!activo) { return; }
+    window.gtag("consent", "update", {
+      analytics_storage: "granted",
+      ad_storage: MEDICION.pixelId ? "granted" : "denied",
+      ad_user_data: "denied",
+      ad_personalization: MEDICION.pixelId ? "granted" : "denied"
+    });
+    cargarClarity();
+    cargarPixel();
+  }
+
+  if (leerPermiso() === "si") { activarTodo(); }
+
+  /* ---------- Eventos de compra: window.rcMedir(nombre, datos) ----------
+     agregar_carrito · iniciar_compra · reserva_creada · pago_informado · contacto_whatsapp
+     Nunca se envían nombre, correo, teléfono ni dirección del cliente. */
+  window.rcMedir = function (nombre, datos) {
+    if (!activo) { return; }
+    datos = datos || {};
+    var items = (datos.items || []).map(function (it) {
+      return { item_id: it.sku, item_name: it.name, price: Number(it.price) || 0, quantity: Number(it.quantity) || 1 };
+    });
+    var valor = Number(datos.valor) || items.reduce(function (t, it) { return t + it.price * it.quantity; }, 0);
+    var base = { currency: "CLP", value: valor };
+    var permiso = leerPermiso() === "si";
+    var conPixel = permiso && typeof window.fbq === "function";
+    var idsMeta = items.map(function (it) { return it.item_id; });
+
+    try {
+      if (nombre === "agregar_carrito") {
+        window.gtag("event", "add_to_cart", Object.assign({ items: items }, base));
+        if (conPixel) { window.fbq("track", "AddToCart", { content_ids: idsMeta, content_type: "product", value: valor, currency: "CLP" }); }
+      } else if (nombre === "iniciar_compra") {
+        window.gtag("event", "begin_checkout", Object.assign({ items: items }, base));
+        if (conPixel) { window.fbq("track", "InitiateCheckout", { content_ids: idsMeta, num_items: items.length, value: valor, currency: "CLP" }); }
+      } else if (nombre === "reserva_creada") {
+        window.gtag("event", "reserva_web", Object.assign({ tipo_entrega: datos.entrega || "" }, base));
+        if (conPixel) { window.fbq("trackCustom", "ReservaWeb", { value: valor, currency: "CLP" }); }
+      } else if (nombre === "pago_informado") {
+        window.gtag("event", "purchase", Object.assign({ transaction_id: datos.id || "", items: items }, base));
+        if (conPixel) { window.fbq("track", "Purchase", { value: valor, currency: "CLP" }, { eventID: datos.id || undefined }); }
+      } else if (nombre === "contacto_whatsapp") {
+        window.gtag("event", "contacto_whatsapp", { lugar: datos.lugar || "" });
+        if (conPixel) { window.fbq("track", "Contact"); }
+      }
+    } catch (e) { /* la medición nunca debe romper la compra */ }
+  };
+
+  /* Clics a WhatsApp en cualquier parte de la web */
+  document.addEventListener("click", function (ev) {
+    var link = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me"]') : null;
+    if (link) { window.rcMedir("contacto_whatsapp", { lugar: window.location.pathname }); }
+  }, true);
+
+  /* ---------- Aviso de permiso ---------- */
+  function herramientas() {
+    var lista = ["Google Analytics"];
+    if (MEDICION.claridadId) { lista.push("Microsoft Clarity"); }
+    if (MEDICION.pixelId) { lista.push("el píxel de Meta"); }
+    if (lista.length === 1) { return lista[0]; }
+    return lista.slice(0, -1).join(", ") + " y " + lista[lista.length - 1];
+  }
+
+  function cerrarAviso(aviso) {
+    if (aviso && aviso.parentNode) { aviso.parentNode.removeChild(aviso); }
+  }
+
+  function mostrarAviso() {
+    if (!activo || document.querySelector(".rc-permiso")) { return; }
+    var aviso = document.createElement("section");
+    aviso.className = "rc-permiso";
+    aviso.setAttribute("role", "region");
+    aviso.setAttribute("aria-label", "Permiso para medir visitas");
+    aviso.innerHTML =
+      '<p class="rc-permiso-texto">Usamos ' + herramientas() +
+      ' para ver qué partes de la web sirven y dónde se complica la compra. ' +
+      'Lo que escribes al comprar queda oculto. ' +
+      '<a href="politica-privacidad.html#medicion">Más detalles</a></p>' +
+      '<div class="rc-permiso-botones">' +
+      '<button type="button" class="rc-permiso-si" data-permiso="si">Aceptar</button>' +
+      '<button type="button" class="rc-permiso-no" data-permiso="no">Solo lo necesario</button>' +
+      '</div>';
+    aviso.addEventListener("click", function (ev) {
+      var boton = ev.target.closest ? ev.target.closest("[data-permiso]") : null;
+      if (!boton) { return; }
+      var valor = boton.getAttribute("data-permiso");
+      guardarPermiso(valor);
+      if (valor === "si") {
+        activarTodo();
+      } else if (window.clarity || window.fbq) {
+        /* Cambió de opinión: recargar para apagar lo que ya estaba cargado */
+        window.location.reload();
         return;
       }
-    
-    const measurementId =
-      "G-YDFK9DP16V";
-    
-    window.dataLayer =
-      window.dataLayer || [];
-    
-    window.gtag = function () {
-      window.dataLayer.push(arguments);
-    };
-    
-    window.gtag(
-      "js",
-      new Date()
-    );
-    
-    window.gtag(
-      "config",
-      measurementId
-    );
-    
-    const analyticsScript =
-      document.createElement("script");
-    
-    analyticsScript.async = true;
-    
-    analyticsScript.src =
-      "https://www.googletagmanager.com/gtag/js?id=" +
-      encodeURIComponent(
-        measurementId
-      );
-    
-    document.head.appendChild(
-      analyticsScript
-    );
-  })();
+      cerrarAviso(aviso);
+    });
+    document.body.appendChild(aviso);
+  }
+
+  function iniciarAviso() {
+    if (leerPermiso() === null) { mostrarAviso(); }
+    /* Link "Preferencias de privacidad" del pie de página */
+    document.addEventListener("click", function (ev) {
+      var link = ev.target.closest ? ev.target.closest('a[href$="#preferencias-privacidad"]') : null;
+      if (!link) { return; }
+      ev.preventDefault();
+      mostrarAviso();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarAviso);
+  } else {
+    iniciarAviso();
+  }
+})();
 </script>
 
 
@@ -424,10 +560,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="script.js?v=20261204-042" defer="">
 </script>
 
-<script src="cart.js?v=20261205-060" defer="">
+<script src="cart.js?v=20261205-070" defer="">
 </script>
 
-<script src="checkout.js?v=20261205-060" defer="">
+<script src="checkout.js?v=20261205-070" defer="">
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -843,6 +979,11 @@ ul.task-list li input[type="checkbox"] {
     <li class="nav-item">
     <a class="nav-link active" href="./cambios-devoluciones.html" aria-current="page">
 <p>Cambios y devoluciones</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./#preferencias-privacidad">
+<p>Preferencias de privacidad</p>
 </a>
   </li>  
 </ul>
