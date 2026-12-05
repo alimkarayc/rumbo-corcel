@@ -357,6 +357,9 @@ ul.task-list li input[type="checkbox"] {
 <div class="guia-page">
 
   <header class="guia-hero">
+    <nav class="rc-migas" aria-label="Estás en">
+      <ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Tu primer mate</li></ol>
+    </nav>
     <h1>Antes del primer mate, un ritual</h1>
     <p>Si es tu primer mate de verdad, aquí está lo que necesitas saber para elegirlo, curarlo y que te acompañe por años.</p>
   </header>
@@ -455,6 +458,27 @@ ul.task-list li input[type="checkbox"] {
 }
 </script>
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://rumbocorcel.cl/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Tu primer mate",
+   "item": "https://rumbocorcel.cl/tu-primer-mate.html"
+  }
+ ]
+}
+</script>
+
 
 
 </main> <!-- /main -->
@@ -471,6 +495,11 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="checkout.js?v=20261205-070" defer="">
 </script>
+<!-- Botón de WhatsApp fijo (solo en celular) -->
+<a class="rc-wsp-flotante" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+  <span>Escríbenos</span>
+</a>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {

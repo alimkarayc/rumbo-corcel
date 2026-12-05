@@ -1,0 +1,39 @@
+---
+title: "Página no encontrada"
+pagetitle: "Página no encontrada"
+description: "Esta página no existe o cambió de lugar. Sigue por el catálogo, la guía para tu primer mate o escríbenos por WhatsApp."
+page-layout: full
+title-block-banner: false
+search: false
+include-in-header:
+  text: '<meta name="robots" content="noindex">'
+---
+
+```{=html}
+<div class="guia-page">
+
+  <header class="guia-hero">
+    <h1>Este camino no lleva a ningún lado</h1>
+    <p>La página que buscas no existe o cambió de lugar. Pasa, que la ronda sigue por aquí:</p>
+  </header>
+
+  <div class="guia-container">
+    <section class="guia-cta rc-404">
+      <h2>¿Para dónde vas?</h2>
+      <p>Mira los mates y kits con precio y stock al día, o escríbenos y te ayudamos a encontrar lo que buscabas.</p>
+      <div class="guia-cta-acciones">
+        <a class="button button-primary" href="/catalogo.html">Ver el catálogo</a>
+        <a class="button button-secondary" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20estaba%20buscando%20algo%20en%20la%20web%20y%20no%20lo%20encontr%C3%A9">Escríbenos por WhatsApp</a>
+      </div>
+    </section>
+
+    <ul class="rc-404-links">
+      <li><a href="/index.html">Inicio</a></li>
+      <li><a href="/tu-primer-mate.html">Tu primer mate</a></li>
+      <li><a href="/regalo-para-matero.html">Ideas de regalo por presupuesto</a></li>
+      <li><a href="/curar-y-cuidar-mate.html">Cómo curar un mate</a></li>
+    </ul>
+  </div>
+
+</div>
+```
