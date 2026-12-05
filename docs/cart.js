@@ -114,6 +114,7 @@ document.addEventListener(
 
         <aside
           class="cart-drawer"
+          data-clarity-mask="true"
           data-cart-drawer
           aria-hidden="true"
           aria-label="Carrito de compras">
@@ -472,6 +473,13 @@ cart.push(newItem);
 
       saveCart();
       renderCart();
+
+      if (typeof window.rcMedir === "function") {
+        window.rcMedir("agregar_carrito", {
+          items: [{ sku, name, price, quantity: 1 }]
+        });
+      }
+
       showToast(
         `${name} agregado al carrito.`
       );

@@ -86,6 +86,9 @@ website:
       - text: "Cambios y devoluciones"
         href: cambios-devoluciones.qmd
 
+      - text: "Preferencias de privacidad"
+        href: "#preferencias-privacidad"
+
     right:
       - text: "WhatsApp"
         href: "https://wa.me/message/5PEO6Z2GUZLNP1"
