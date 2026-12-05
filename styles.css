@@ -4730,6 +4730,8 @@ body.cart-is-open > .cart-drawer {
 
 .catalog-grid > .catalog-categoria.is-hidden {
   display: none;
+}
+
 /* --- Aviso de permiso para medir visitas (dic-2026) ---
    Sale una sola vez, abajo, sin tapar la página. Los dos botones pesan casi lo mismo:
    decir que no tiene que ser igual de fácil que decir que sí. */
