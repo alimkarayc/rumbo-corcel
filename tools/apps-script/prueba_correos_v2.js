@@ -1,0 +1,17 @@
+const fs=require('fs');
+const RC_AUTO={CORREO_RESPUESTA:'r@x.cl',WHATSAPP_URL:'https://wa.me/56900000000'};
+const rcTxt_=v=>v==null?'':String(v).trim(); const rcNum_=v=>Number(v)||0; const rcNorm_=v=>rcTxt_(v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'');
+const rcHtml_=v=>rcTxt_(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); const rcAttr_=rcHtml_;
+const rcCLP_=n=>'$'+Math.round(n).toLocaleString('es-CL'); const rcCfgVal_=(c,k,d)=>d; const rcFechaHora_=()=>'07-12-2026 11:30';
+const rcItems_=(id,j)=>JSON.parse(j); const enviados=[]; const rcSendMail_=o=>enviados.push(o);
+eval(fs.readFileSync('correos_v2.gs.js','utf8'));
+const items=JSON.stringify([{sku:'MATE-008_CAF',producto:'Mate Torpedo Cincelado',cantidad:1,total:36990}]);
+const yerba=JSON.stringify([{sku:'YERBA-001',producto:'Yerba Baldo 1 kg',cantidad:2,total:23980}]);
+const base={nombre:'Camila Pérez',correo:'c@x.cl',codigovventa:'',codigoventa:'RC-0001',idpedido:'P1',totalestimado:36990};
+rcCorreoConfirmacion_({...base,items,tipoentrega:'Retiro'},null,{});
+rcCorreoConfirmacion_({...base,items,tipoentrega:'Delivery en Rancagua',direccion:'Av. Ejemplo 123 · Tramo 4 a 8 km',comuna:'Rancagua'},null,{});
+rcCorreoConfirmacion_({...base,items:yerba,totalestimado:23980,tipoentrega:'Envío por pagar',direccion:'Calle Ejemplo 456',comuna:'Concepción',region:'Región del Biobío'},null,{});
+const d=rcCorreoDespacho_({...base,numeroos:'1234567890',urlseguimiento:'https://x',direccion:'Calle Ejemplo 456',comuna:'Concepción',region:'Región del Biobío'},{});
+enviados.push({...d});
+enviados.forEach((e,i)=>{fs.writeFileSync(`v2_${i}.html`,`<meta charset=utf-8><div style="font:13px Arial;padding:10px;background:#fff"><b>${e.subject}</b></div>`+e.htmlBody); console.log(i, e.subject, '| curado:', /curarlo/.test(e.htmlBody), '| texto lineas:', e.body.split('\n').length);});
+console.log(enviados[2].body);
