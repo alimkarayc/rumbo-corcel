@@ -869,9 +869,13 @@ function handleAppsScriptMessage(event) {
     title.textContent = "Datos de compra";
 
     body.innerHTML = `
+      ${checkoutStepsMarkup(1)}
+
+      ${orderSummaryMarkup()}
+
       <p class="checkout-intro">
-        Completa tus datos y elige cómo quieres recibir tu compra.
-        Las unidades se reservarán durante 30 minutos.
+        Solo 3 datos y cómo lo recibes. Sin crear cuenta.
+        Te guardamos las unidades por 30 minutos.
       </p>
 
       <form data-checkout-form>
@@ -1321,6 +1325,7 @@ function handleAppsScriptMessage(event) {
       if (!tramoId) {
         deliveryPriceBox.textContent =
           "Elige tu tramo para ver el valor.";
+        updateOrderSummary(form);
         return;
       }
 
@@ -1329,6 +1334,8 @@ function handleAppsScriptMessage(event) {
       deliveryPriceBox.textContent = quote.promo
         ? `${quote.texto} · Navidad con Rumbo`
         : `Delivery: ${quote.texto}`;
+
+      updateOrderSummary(form);
     };
 
     const shippingFields = Array.from(
@@ -1419,6 +1426,7 @@ function handleAppsScriptMessage(event) {
         estimateBox.hidden = true;
       }
 
+      updateOrderSummary(form);
       showError("");
     };
 
@@ -1442,6 +1450,116 @@ function handleAppsScriptMessage(event) {
     updateDeliveryView();
   }
 
+
+  /*
+   * Pasos de la compra y resumen con el total desde el inicio
+   * (sin sorpresas: el cliente ve qué paga antes de dejar sus datos).
+   */
+  function checkoutStepsMarkup(pasoActual) {
+    const pasos = ["Datos y entrega", "Transferencia", "Confirmación"];
+
+    return `
+      <ol class="checkout-pasos" aria-label="Paso ${pasoActual} de ${pasos.length}">
+        ${pasos.map((nombre, i) => {
+          const n = i + 1;
+          const estado = n < pasoActual ? "hecho" : n === pasoActual ? "actual" : "";
+          return `
+            <li class="checkout-paso ${estado}"${n === pasoActual ? ' aria-current="step"' : ""}>
+              <span class="checkout-paso-num" aria-hidden="true">${n < pasoActual ? "✓" : n}</span>
+              <span class="checkout-paso-nombre">${nombre}</span>
+            </li>`;
+        }).join("")}
+      </ol>`;
+  }
+
+  function orderSummaryMarkup() {
+    const cart = loadCart();
+    const unidades = cart.reduce((n, item) => n + (Number(item.quantity) || 1), 0);
+
+    const filas = cart.map((item) => `
+      <li>
+        <span>${escapeHtml(item.name || item.sku)}${Number(item.quantity) > 1 ? ` × ${Number(item.quantity)}` : ""}</span>
+        <span>${formatMoney((Number(item.price) || 0) * (Number(item.quantity) || 1))}</span>
+      </li>`).join("");
+
+    return `
+      <section class="checkout-resumen" aria-label="Resumen de tu compra" data-order-summary>
+        <details class="checkout-resumen-detalle">
+          <summary>
+            <span>${unidades === 1 ? "1 producto" : `${unidades} productos`}</span>
+            <span class="checkout-resumen-ver">Ver detalle</span>
+          </summary>
+          <ul>${filas}</ul>
+        </details>
+
+        <div class="checkout-resumen-linea">
+          <span>Entrega</span>
+          <span data-summary-entrega>Retiro en Rancagua · sin costo</span>
+        </div>
+
+        <div class="checkout-resumen-total">
+          <span data-summary-total-label>Total</span>
+          <strong data-summary-total>${formatMoney(getCartSubtotal())}</strong>
+        </div>
+
+        <p class="checkout-resumen-nota" data-summary-nota hidden></p>
+      </section>`;
+  }
+
+  function updateOrderSummary(form) {
+    const summary = document.querySelector("[data-order-summary]");
+
+    if (!summary || !form) {
+      return;
+    }
+
+    const entregaEl = summary.querySelector("[data-summary-entrega]");
+    const totalEl = summary.querySelector("[data-summary-total]");
+    const totalLabelEl = summary.querySelector("[data-summary-total-label]");
+    const notaEl = summary.querySelector("[data-summary-nota]");
+
+    const subtotal = getCartSubtotal();
+
+    const selected =
+      form.querySelector('input[name="tipoEntrega"]:checked')?.value || "Retiro";
+
+    let entrega = "Retiro en Rancagua · sin costo";
+    let totalLabel = "Total";
+    let nota = "";
+
+    if (selected === "Delivery en Rancagua") {
+      const tramoId = String(
+        form.querySelector('select[name="deliveryTramo"]')?.value || ""
+      ).trim();
+
+      if (!tramoId) {
+        entrega = "Delivery · elige tu tramo";
+      } else {
+        const quote = getDeliveryQuote(tramoId);
+
+        if (quote.precio === 0) {
+          entrega = quote.promo ? "Delivery gratis · Navidad con Rumbo" : "Delivery gratis";
+        } else {
+          entrega = `Delivery ${quote.texto}`;
+          totalLabel = "Total a transferir";
+          nota = `Más ${quote.texto} del delivery, que se paga aparte. Total con delivery: ${formatMoney(subtotal + quote.precio)}.`;
+        }
+      }
+    } else if (selected === "Envío por pagar") {
+      entrega = "Blue Express · por pagar";
+      totalLabel = "Total a transferir";
+      nota = "El envío lo pagas a Blue Express al recibir tu paquete.";
+    }
+
+    if (entregaEl) entregaEl.textContent = entrega;
+    if (totalLabelEl) totalLabelEl.textContent = totalLabel;
+    if (totalEl) totalEl.textContent = formatMoney(subtotal);
+
+    if (notaEl) {
+      notaEl.textContent = nota;
+      notaEl.hidden = !nota;
+    }
+  }
 
   function getCartSubtotal() {
     return loadCart().reduce(
@@ -1580,6 +1698,8 @@ function handleAppsScriptMessage(event) {
     const transfer = reservation.transferencia || {};
 
     body.innerHTML = `
+      ${checkoutStepsMarkup(2)}
+
       <div class="reservation-success">
         <span class="reservation-check">✓</span>
 
@@ -1771,6 +1891,8 @@ function handleAppsScriptMessage(event) {
     title.textContent = "Transferencia informada";
 
     body.innerHTML = `
+      ${checkoutStepsMarkup(3)}
+
       <div class="reservation-success">
         <span class="reservation-check">✓</span>
 
