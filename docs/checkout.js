@@ -91,6 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `
       <div
         class="checkout-overlay"
+        data-clarity-mask="true"
         data-checkout-overlay
         aria-hidden="true">
 
@@ -482,6 +483,10 @@ if (!validacionPersonalizacion.ok) {
 
 showCheckoutForm();
 openCheckout();
+
+if (typeof window.rcMedir === "function") {
+  window.rcMedir("iniciar_compra", { items: cart });
+}
       },
       true
     );
@@ -826,6 +831,15 @@ function handleAppsScriptMessage(event) {
     };
 
     saveActiveReservation(updatedReservation);
+
+    if (typeof window.rcMedir === "function") {
+      window.rcMedir("pago_informado", {
+        id: updatedReservation.rcIdMedicion || "",
+        valor: updatedReservation.totalEstimado,
+        items: updatedReservation.rcItems || []
+      });
+    }
+
     showPaymentReportedScreen(updatedReservation);
     return;
   }
@@ -851,7 +865,26 @@ function handleAppsScriptMessage(event) {
 
   pendingDeliveryData = null;
 
+  /* Para medir la compra sin datos del cliente: id al azar y productos */
+  reservation.rcIdMedicion =
+    "RW-" + Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2, 8);
+  reservation.rcItems = loadCart().map((item) => ({
+    sku: item.sku,
+    name: item.name,
+    price: item.price,
+    quantity: item.quantity
+  }));
+
   saveActiveReservation(reservation);
+
+  if (typeof window.rcMedir === "function") {
+    window.rcMedir("reserva_creada", {
+      valor: reservation.totalEstimado,
+      entrega: reservation.entrega?.tipoEntrega || ""
+    });
+  }
+
   clearVisibleCart();
   showTransferScreen(reservation);
 }
