@@ -327,6 +327,7 @@ title-block-banner: false
       <!-- MATES -->
 
       <h2 class="catalog-categoria" data-categoria-titulo="mates">Mates de calabaza, algarrobo y acero</h2>
+      <p class="catalog-categoria-guia" data-categoria-titulo="mates">¿Primer mate? Lee <a href="primer-mate-que-material-elegir.html">qué material elegir</a> y <a href="curar-y-cuidar-mate.html">cómo curarlo</a>.</p>
 
       <article class="catalog-card" data-category="mates" data-product-sku="MATE-001">
         <div class="catalog-media catalog-gallery" data-gallery>
@@ -1280,6 +1281,7 @@ title-block-banner: false
       <!-- BOMBILLAS -->
 
       <h2 class="catalog-categoria" data-categoria-titulo="bombillas">Bombillas y bombillones</h2>
+      <p class="catalog-categoria-guia" data-categoria-titulo="bombillas">¿Bombilla o bombillón? Te lo contamos en la <a href="primer-mate-que-material-elegir.html#la-bombilla">guía para tu primer mate</a>.</p>
 
       <article class="catalog-card" data-category="bombillas" data-product-sku="BOMB-001">
         <div class="catalog-media catalog-gallery" data-gallery>
@@ -1886,6 +1888,7 @@ title-block-banner: false
       <!-- KITS -->
 
       <h2 class="catalog-categoria" data-categoria-titulo="kits">Kits materos para regalo</h2>
+      <p class="catalog-categoria-guia" data-categoria-titulo="kits">¿Es para regalar? Mira las <a href="regalo-para-matero.html">ideas de regalo por presupuesto</a>.</p>
 
       <article class="catalog-card" data-category="kits" data-product-sku="KIT-001">
         <div class="catalog-media"><img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo con yerba" loading="lazy"></div>
@@ -2465,6 +2468,98 @@ title-block-banner: false
       });
 
   });
+</script>
+```
+
+
+```{=html}
+<section class="catalogo-faq" aria-labelledby="catalogo-faq-titulo">
+  <div class="catalogo-faq-inner">
+    <h2 id="catalogo-faq-titulo">Preguntas frecuentes</h2>
+    <div class="art-faq">
+        <details>
+          <summary>¿Cómo pago?</summary>
+          <p>Por transferencia. Cuando confirmas tu compra en la web, te guardamos las unidades por 30 minutos y ahí mismo ves los datos para transferir.</p>
+        </details>
+        <details>
+          <summary>¿Cómo me llega?</summary>
+          <p>Puedes retirar en Rancagua sin costo, pedir delivery en Rancagua y alrededores desde $2.000 según la distancia, o recibirlo en cualquier parte de Chile por Blue Express, con el envío pagado al recibir.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto se demora?</summary>
+          <p>Despachamos dentro de 24 horas desde que confirmamos tu pago. El día y la hora del retiro o del delivery los coordinamos contigo por WhatsApp.</p>
+        </details>
+        <details>
+          <summary>¿Hay que curar el mate?</summary>
+          <p>Los de calabaza se curan 3 días y los de algarrobo, 1 a 2 días. Los de acero inoxidable no lo necesitan. Te explicamos el paso a paso en <a href="curar-y-cuidar-mate.html">cómo curar un mate</a>.</p>
+        </details>
+        <details>
+          <summary>¿El mate de la foto es el que me llega?</summary>
+          <p>De cada mate hay una sola pieza y las fotos son nuestras, así que ves el mate tal como es.</p>
+        </details>
+        <details>
+          <summary>¿Y si llega con algún daño?</summary>
+          <p>Revísalo al recibirlo y escríbenos el mismo día con una foto. Todas las condiciones están en <a href="cambios-devoluciones.html">Cambios y devoluciones</a>.</p>
+        </details>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Cómo pago?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Por transferencia. Cuando confirmas tu compra en la web, te guardamos las unidades por 30 minutos y ahí mismo ves los datos para transferir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo me llega?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Puedes retirar en Rancagua sin costo, pedir delivery en Rancagua y alrededores desde $2.000 según la distancia, o recibirlo en cualquier parte de Chile por Blue Express, con el envío pagado al recibir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto se demora?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Despachamos dentro de 24 horas desde que confirmamos tu pago. El día y la hora del retiro o del delivery los coordinamos contigo por WhatsApp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Hay que curar el mate?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Los de calabaza se curan 3 días y los de algarrobo, 1 a 2 días. Los de acero inoxidable no lo necesitan. Te explicamos el paso a paso en cómo curar un mate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿El mate de la foto es el que me llega?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De cada mate hay una sola pieza y las fotos son nuestras, así que ves el mate tal como es."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Y si llega con algún daño?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Revísalo al recibirlo y escríbenos el mismo día con una foto. Todas las condiciones están en Cambios y devoluciones."
+   }
+  }
+ ]
+}
 </script>
 ```
 

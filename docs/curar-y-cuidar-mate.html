@@ -357,6 +357,9 @@ ul.task-list li input[type="checkbox"] {
 <div class="guia-page">
 
   <header class="guia-hero">
+    <nav class="rc-migas" aria-label="Estás en">
+      <ol><li><a href="index.html">Inicio</a></li><li><a href="novedades.html">Novedades</a></li><li aria-current="page">Curar y cuidar el mate</li></ol>
+    </nav>
     <h1>¿Cómo curar un mate nuevo y cuidarlo para que dure años?</h1>
     <p>El primer mate se gana. Unos días de paciencia y lo tienes para mucho tiempo.</p>
   </header>
@@ -451,6 +454,33 @@ ul.task-list li input[type="checkbox"] {
 }
 </script>
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://rumbocorcel.cl/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Novedades",
+   "item": "https://rumbocorcel.cl/novedades.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Curar y cuidar el mate",
+   "item": "https://rumbocorcel.cl/curar-y-cuidar-mate.html"
+  }
+ ]
+}
+</script>
+
 
 
 </main> <!-- /main -->
@@ -467,6 +497,11 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="checkout.js?v=20261205-070" defer="">
 </script>
+<!-- Botón de WhatsApp fijo (solo en celular) -->
+<a class="rc-wsp-flotante" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+  <span>Escríbenos</span>
+</a>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {

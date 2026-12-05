@@ -13,7 +13,7 @@ Un proyecto nacido de una pasión compartida, construido con dedicación y acomp
 
 ::::: nosotros-bloque
 ::: nosotros-imagen
-![Dos mates en alto frente a un lago al atardecer](images/nosotros-1.jpeg){.nosotros-foto}
+![Dos mates en alto frente a un lago al atardecer](images/nosotros-1.jpeg){.nosotros-foto fig-alt="Dos mates en alto frente a un lago al atardecer"}
 :::
 
 ::: nosotros-texto
@@ -41,7 +41,7 @@ Soñamos con que este proyecto crezca, perdure en el tiempo y algún día pueda 
 :::
 
 ::: nosotros-imagen
-![Mate y bombilla de Rumbo Corcel](images/nosotros-2.jpeg){.nosotros-foto loading="lazy"}
+![Mate y bombilla de Rumbo Corcel](images/nosotros-2.jpeg){.nosotros-foto loading="lazy" fig-alt="Mate y bombilla de Rumbo Corcel"}
 :::
 :::::
 
