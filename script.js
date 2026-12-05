@@ -217,6 +217,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       });
 
+      /* Títulos de categoría: solo con "Todos" o con su propia categoría */
+      document
+        .querySelectorAll("[data-categoria-titulo]")
+        .forEach((titulo) => {
+          const mostrar =
+            !isBudget &&
+            (selectedCategory === "all" ||
+              titulo.dataset.categoriaTitulo === selectedCategory);
+          titulo.classList.toggle("is-hidden", !mostrar);
+        });
+
     });
 
   });

@@ -1171,7 +1171,7 @@ main.content {
   padding: 1.5rem;
 }
 
-.catalog-body h2 {
+.catalog-body h3 {
   margin: 1rem 0 0.8rem;
 
   color: var(--forest-dark);
@@ -3255,7 +3255,7 @@ h4,
 .navbar-brand,
 .navbar-title,
 .featured-card h3,
-.catalog-body h2,
+.catalog-body h3,
 .featured-price,
 .catalog-price,
 .hero-content h1,
@@ -3577,7 +3577,7 @@ blockquote,
     padding: 0.8rem;
   }
 
-  .catalog-body h2 {
+  .catalog-body h3 {
     margin: 0.55rem 0 0.35rem;
     font-size: 1rem;
     line-height: 1.22;
@@ -4708,6 +4708,28 @@ body.cart-is-open > .cart-drawer {
   aspect-ratio: 1 / 1;
 }
 
+/* --- Títulos de categoría en el catálogo (dic-2026) ---
+   Ordenan la grilla para quien busca y para Google: un h2 por categoría
+   y el nombre de cada producto como h3. */
+
+.catalog-grid > .catalog-categoria {
+  grid-column: 1 / -1;
+  margin: 1.5rem 0 0.25rem;
+  padding: 0;
+  color: var(--rc-crema);
+  font-family: var(--font-title);
+  font-size: var(--rc-titulo-bloque, 1.6rem);
+  line-height: 1.2;
+  border: 0;
+  text-wrap: balance;
+}
+
+.catalog-grid > .catalog-categoria:first-child {
+  margin-top: 0;
+}
+
+.catalog-grid > .catalog-categoria.is-hidden {
+  display: none;
 /* --- Aviso de permiso para medir visitas (dic-2026) ---
    Sale una sola vez, abajo, sin tapar la página. Los dos botones pesan casi lo mismo:
    decir que no tiene que ser igual de fácil que decir que sí. */

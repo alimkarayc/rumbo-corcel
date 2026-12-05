@@ -1,6 +1,6 @@
 ---
 title: "Rumbo Corcel"
-pagetitle: "Mates, bombillas y kits de regalo"
+pagetitle: "Mates, bombillas y kits de regalo en Rancagua"
 description: "Mates de calabaza y algarrobo, bombillones de alpaca, materas de cuero, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos a todo Chile."
 page-layout: full
 title-block-banner: false

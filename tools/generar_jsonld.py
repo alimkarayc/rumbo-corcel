@@ -18,7 +18,7 @@ def txt(x):
 
 productos = []
 for sku, body in cards:
-    nombre = txt(re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S).group(1))
+    nombre = txt(re.search(r"<h[23][^>]*>(.*?)</h[23]>", body, re.S).group(1))
     precio = int(re.sub(r"\D", "", re.search(r'class="catalog-price"[^>]*>([^<]+)<', body).group(1)))
     img = re.search(r'<img[^>]+src="([^"]+)"', body).group(1)
     desc = ""
