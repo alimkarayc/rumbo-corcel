@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: docs
+  post-render: python3 tools/quitar_titulo_oculto.py
 
 resources:
   - images/**
