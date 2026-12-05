@@ -10,6 +10,9 @@ title-block-banner: false
 <div class="guia-page">
 
   <header class="guia-hero">
+    <nav class="rc-migas" aria-label="Estás en">
+      <ol><li><a href="index.html">Inicio</a></li><li><a href="novedades.html">Novedades</a></li><li aria-current="page">Regalos para materos</li></ol>
+    </nav>
     <h1>¿Qué regalarle a alguien que toma mate?</h1>
     <p>Ideas ordenadas por presupuesto, para acertar aunque tú no sepas nada de mate.</p>
   </header>
@@ -116,6 +119,33 @@ title-block-banner: false
  "publisher": {"@type": "Organization", "name": "Rumbo Corcel", "logo": {"@type": "ImageObject", "url": "https://rumbocorcel.cl/images/logo.png"}},
  "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-004.jpg",
  "mainEntityOfPage": "https://rumbocorcel.cl/regalo-para-matero.html"
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://rumbocorcel.cl/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Novedades",
+   "item": "https://rumbocorcel.cl/novedades.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Regalos para materos",
+   "item": "https://rumbocorcel.cl/regalo-para-matero.html"
+  }
+ ]
 }
 </script>
 ```

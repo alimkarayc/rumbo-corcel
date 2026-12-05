@@ -768,12 +768,37 @@ function isTrustedAppsScriptOrigin(origin) {
 }
 
 
-function handleAppsScriptMessage(event) {
-  console.log(
-    "Mensaje recibido desde Apps Script:",
-    event.origin,
-    event.data
+/* Solo vale una respuesta que viene desde dentro de nuestro propio iframe
+   de reserva. Otra página de Apps Script que abra la tienda no puede
+   hacerse pasar por la respuesta (por ejemplo, con otros datos bancarios). */
+function vieneDeNuestroIframe_(fuente) {
+  const iframe = document.querySelector(
+    'iframe[name="rumboReservaResponse"]'
   );
+  const ventanaIframe = iframe && iframe.contentWindow;
+
+  if (!ventanaIframe || !fuente) {
+    return false;
+  }
+
+  let ventana = fuente;
+
+  for (let nivel = 0; nivel < 6 && ventana; nivel += 1) {
+    if (ventana === ventanaIframe) {
+      return true;
+    }
+
+    if (ventana === window || ventana.parent === ventana) {
+      return false;
+    }
+
+    ventana = ventana.parent;
+  }
+
+  return false;
+}
+
+function handleAppsScriptMessage(event) {
 
   const response = event.data;
 
@@ -795,6 +820,11 @@ function handleAppsScriptMessage(event) {
       "Respuesta de reserva bloqueada:",
       event.origin
     );
+    return;
+  }
+
+  if (!vieneDeNuestroIframe_(event.source)) {
+    console.warn("Respuesta de reserva bloqueada: no viene del iframe de la tienda.");
     return;
   }
 

@@ -73,7 +73,7 @@ page-layout: full
 
     <article class="novedad-card">
       <a class="novedad-card-media" href="novedad-mate-costumbre.html">
-        <img src="images/novedades/mate-costumbre/portada.png"
+        <img src="images/novedades/mate-costumbre/portada.jpg"
              alt="Portada Sigues tomando mate por costumbre">
       </a>
       <div class="novedad-card-body">

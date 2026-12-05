@@ -358,6 +358,9 @@ ul.task-list li input[type="checkbox"] {
 <div class="guia-page">
 
   <header class="guia-hero">
+    <nav class="rc-migas" aria-label="Estás en">
+      <ol><li><a href="index.html">Inicio</a></li><li><a href="novedades.html">Novedades</a></li><li aria-current="page">Regalos para materos</li></ol>
+    </nav>
     <h1>¿Qué regalarle a alguien que toma mate?</h1>
     <p>Ideas ordenadas por presupuesto, para acertar aunque tú no sepas nada de mate.</p>
   </header>
@@ -467,6 +470,33 @@ ul.task-list li input[type="checkbox"] {
 }
 </script>
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://rumbocorcel.cl/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Novedades",
+   "item": "https://rumbocorcel.cl/novedades.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Regalos para materos",
+   "item": "https://rumbocorcel.cl/regalo-para-matero.html"
+  }
+ ]
+}
+</script>
+
 
 
 </main> <!-- /main -->
@@ -475,14 +505,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer="">
 </script>
 
-<script src="script.js?v=20261205-080" defer="">
+<script src="script.js?v=20261205-090" defer="">
 </script>
 
 <script src="cart.js?v=20261205-070" defer="">
 </script>
 
-<script src="checkout.js?v=20261205-070" defer="">
+<script src="checkout.js?v=20261205-090" defer="">
 </script>
+<!-- Botón de WhatsApp fijo (solo en celular) -->
+<a class="rc-wsp-flotante" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+  <span>Escríbenos</span>
+</a>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {

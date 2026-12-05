@@ -288,10 +288,6 @@ async function loadInventory(timeoutMs = 12000) {
     );
 
   try {
-    console.log(
-      "Consultando inventario mediante Worker:",
-      INVENTORY_API_URL
-    );
 
     const response =
       await fetch(
