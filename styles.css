@@ -4985,3 +4985,357 @@ body.cart-is-open > .cart-drawer {
     display: none;
   }
 }
+
+/* =========================================================
+   BUSCADOR CON LA MARCA (Cuero y Bosque)
+   Quarto usa Algolia Autocomplete en modo "detached":
+   barra verde bosque arriba y resultados en crema.
+   ========================================================= */
+
+body .aa-DetachedOverlay {
+  background: rgb(var(--rc-noche-rgb) / 0.72);
+  backdrop-filter: blur(3px);
+}
+
+body .aa-DetachedContainer {
+  overflow: hidden;
+  background: var(--rc-crema-claro);
+  border: 1px solid rgb(var(--rc-bronce-rgb) / 0.35);
+  box-shadow: 0 24px 60px rgb(var(--rc-tinta-rgb) / 0.4);
+  font-family: var(--font-body);
+}
+
+body .aa-DetachedContainer--modal {
+  top: 5.5rem;
+  max-width: 680px;
+  border-radius: 14px;
+}
+
+body .aa-DetachedFormContainer {
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  background: var(--rc-bosque);
+  border-bottom: 1px solid rgb(var(--rc-bronce-rgb) / 0.45);
+}
+
+body .aa-DetachedContainer .aa-Form {
+  height: 3rem;
+  background: var(--rc-crema-claro);
+  border: 1px solid rgb(var(--rc-bronce-rgb) / 0.6);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+body .aa-DetachedContainer .aa-Form:focus-within {
+  border-color: var(--rc-bronce);
+  box-shadow: 0 0 0 3px rgb(var(--rc-bronce-rgb) / 0.35);
+}
+
+body .aa-DetachedContainer .aa-Input,
+body .aa-DetachedContainer .aa-Input:focus,
+body .aa-DetachedContainer .aa-Input:focus-visible {
+  height: 100%;
+  padding: 0 0.25rem;
+  color: var(--rc-bosque);
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  font-family: var(--font-body);
+  font-size: 16px; /* 16 px: iOS no hace zoom */
+}
+
+body .aa-DetachedContainer .aa-Input::placeholder {
+  color: var(--rc-gris-calido);
+  opacity: 1;
+}
+
+body .aa-DetachedContainer .aa-SubmitButton,
+body .aa-DetachedContainer .aa-ClearButton {
+  color: var(--rc-pampa);
+}
+
+body .aa-DetachedContainer .aa-SubmitButton {
+  padding-left: 0.95rem;
+}
+
+body .aa-DetachedContainer .aa-ClearButton {
+  padding-right: 0.9rem;
+}
+
+body .aa-DetachedCancelButton {
+  padding: 0 0.35rem;
+  color: var(--rc-crema);
+  background: none;
+  border: 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body .aa-DetachedCancelButton:hover {
+  color: var(--rc-hueso);
+  text-decoration: underline;
+  text-decoration-color: var(--rc-bronce);
+  text-underline-offset: 4px;
+}
+
+body .aa-DetachedContainer .aa-Panel {
+  background: var(--rc-crema-claro);
+}
+
+body .aa-DetachedContainer .aa-SourceHeader {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+body .aa-DetachedContainer .search-result-header,
+body .aa-DetachedContainer .search-result-header-no-results {
+  padding: 0.9rem 1.25rem 0.5rem;
+  color: var(--rc-pampa);
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body .aa-DetachedContainer .search-result-header-no-results {
+  padding: 2rem 1.5rem;
+  color: var(--rc-gris-calido);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+}
+
+body .aa-DetachedContainer .aa-List {
+  padding: 0 0.6rem 0.8rem;
+}
+
+body .aa-DetachedContainer .aa-Item {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+}
+
+body .aa-DetachedContainer .search-result-doc,
+body .aa-DetachedContainer .search-item {
+  border: 0;
+  border-bottom: 1px solid rgb(var(--rc-bosque-rgb) / 0.08);
+}
+
+body .aa-DetachedContainer .aa-Item .search-result-link {
+  display: block;
+  padding: 0.85rem 0.75rem 0.85rem 1rem;
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  color: var(--rc-bosque);
+  text-decoration: none;
+}
+
+body .aa-DetachedContainer .aa-Item[aria-selected="true"],
+body .aa-DetachedContainer .aa-Item[aria-selected="true"] .search-result-doc,
+body .aa-DetachedContainer .aa-Item[aria-selected="true"] .search-item {
+  background: none;
+}
+
+body .aa-DetachedContainer .aa-Item[aria-selected="true"] .search-result-link {
+  background: var(--rc-crema);
+  border-left-color: var(--rc-bronce);
+}
+
+body .aa-DetachedContainer .search-result-title-container {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+body .aa-DetachedContainer .search-result-icon {
+  color: var(--rc-pampa);
+  font-size: 0.95rem;
+}
+
+body .aa-DetachedContainer .search-result-title,
+body .aa-DetachedContainer .aa-Item[aria-selected="true"] .search-result-title {
+  margin: 0;
+  color: var(--rc-bosque);
+  font-family: var(--font-title);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+body .aa-DetachedContainer .search-result-section {
+  margin: 0.45rem 0 0;
+  color: var(--rc-pampa);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+body .aa-DetachedContainer .search-result-text,
+body .aa-DetachedContainer .aa-Item[aria-selected="true"] .search-result-text {
+  margin: 0.3rem 0 0;
+  color: rgb(var(--rc-bosque-rgb) / 0.72);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+body .aa-DetachedContainer .search-result-text-container {
+  padding-left: 1.5rem;
+}
+
+body .aa-DetachedContainer mark.search-match,
+body .aa-DetachedContainer .aa-Item[aria-selected="true"] mark.search-match {
+  padding: 0 0.1em;
+  color: var(--rc-bosque);
+  background: rgb(var(--rc-bronce-rgb) / 0.22);
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+body .aa-DetachedContainer .search-result-more {
+  padding: 0.4rem 0 0.2rem 2.5rem;
+  color: var(--rc-pampa);
+  font-size: 0.8rem;
+}
+
+body .aa-DetachedContainer .search-result-crumbs {
+  color: var(--rc-gris-calido);
+}
+
+/* Celular: pantalla completa y sin el botón fijo de WhatsApp encima. */
+@media (max-width: 680px) {
+  body .aa-DetachedContainer,
+  body .aa-DetachedContainer--modal {
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  body .aa-DetachedContainer .aa-Panel {
+    flex: 1;
+  }
+
+  body .aa-DetachedContainer .search-result-text-container {
+    padding-left: 0;
+  }
+}
+
+body.aa-Detached .rc-wsp-flotante {
+  display: none;
+}
+
+/* Buscador: anula los colores por defecto de Quarto (azul y blanco). */
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item,
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item * {
+  background-color: transparent;
+}
+
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-title,
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-section,
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-more {
+  color: var(--rc-bosque);
+}
+
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-text {
+  color: rgb(var(--rc-bosque-rgb) / 0.72);
+}
+
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-icon,
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-more {
+  color: var(--rc-pampa);
+}
+
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item mark.search-match {
+  color: var(--rc-bosque);
+  background: rgb(var(--rc-bronce-rgb) / 0.22);
+}
+
+body .aa-DetachedOverlay li.aa-Item[aria-selected="true"] .search-item .search-result-link {
+  background-color: var(--rc-crema);
+}
+
+body .aa-DetachedOverlay .aa-Item .search-result-title-container {
+  flex-wrap: nowrap;
+  padding: 0;
+}
+
+body .aa-DetachedOverlay .aa-Item .search-result-text-container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* El anillo de foco lo lleva la cápsula, no el campo de adentro. */
+body .aa-DetachedContainer .aa-Input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+body .aa-DetachedCancelButton:hover,
+body .aa-DetachedCancelButton:focus {
+  box-shadow: none;
+}
+
+body .aa-DetachedCancelButton:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 3px;
+}
+
+body .aa-DetachedContainer .aa-ClearButton {
+  opacity: 1;
+}
+
+body .aa-DetachedContainer .aa-ClearIcon {
+  width: 20px;
+  height: 20px;
+}
+
+body .aa-DetachedContainer .search-result-header-no-results {
+  opacity: 1;
+}
+
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-title-container,
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-text-container,
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-text,
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-section,
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item.search-result-more,
+body .aa-DetachedOverlay .aa-Item .search-result-doc:not(.document-selectable) .search-result-title-container {
+  background-color: transparent;
+}
+
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-title-container,
+body .aa-DetachedOverlay .aa-Item .search-result-doc:not(.document-selectable) .search-result-title-container {
+  color: var(--rc-bosque);
+}
+
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-text-container,
+body .aa-DetachedOverlay li.aa-Item[aria-selected] .search-item .search-result-text {
+  color: rgb(var(--rc-bosque-rgb) / 0.72);
+}
+
+body .aa-DetachedOverlay .aa-SourceHeader .search-result-header {
+  padding: 0.9rem 1.25rem 0.5rem;
+  background-color: transparent;
+  font-size: 0.72rem;
+}
+
+body .aa-DetachedOverlay .quarto-search-no-results {
+  padding: 2.5rem 1.5rem;
+  color: var(--rc-gris-calido);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  text-align: center;
+}
