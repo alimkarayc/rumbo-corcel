@@ -5427,3 +5427,196 @@ body .aa-DetachedOverlay .quarto-search-no-results {
 .story-gallery-dots button[aria-current="true"]::before {
   background: var(--bronze);
 }
+
+
+/* =========================================================
+   PRODUCTOS EN EL BUSCADOR (busqueda-productos.js)
+   Tarjetas con foto, precio y stock arriba de las guías.
+   ========================================================= */
+
+body .aa-DetachedContainer .aa-Panel {
+  overflow-y: auto;
+}
+
+body .aa-DetachedContainer .aa-PanelLayout {
+  max-height: none;
+  overflow: visible;
+}
+
+.rc-busca-productos {
+  padding: 0.4rem 0.6rem 0.6rem;
+  border-bottom: 1px solid rgb(var(--rc-bosque-rgb) / 0.12);
+}
+
+.rc-bp-titulo {
+  margin: 0;
+  padding: 0.5rem 0.65rem 0.45rem;
+  color: var(--rc-pampa);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rc-bp-item {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  padding: 0.7rem;
+  color: var(--rc-bosque);
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.rc-bp-item + .rc-bp-item {
+  margin-top: 0.15rem;
+}
+
+.rc-bp-item:hover,
+.rc-bp-item:focus-visible {
+  color: var(--rc-bosque);
+  background: var(--rc-crema);
+}
+
+.rc-bp-item:focus-visible {
+  outline: 2px solid var(--rc-bosque);
+  outline-offset: 2px;
+}
+
+.rc-bp-foto {
+  display: block;
+  overflow: hidden;
+  width: 88px;
+  aspect-ratio: 1 / 1;
+  background: var(--rc-crema);
+  border: 1px solid rgb(var(--rc-bronce-rgb) / 0.35);
+  border-radius: 10px;
+}
+
+.rc-bp-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rc-bp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.rc-bp-cat {
+  color: var(--rc-gris-calido);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rc-bp-nombre {
+  color: var(--rc-bosque);
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.rc-bp-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: rgb(var(--rc-bosque-rgb) / 0.72);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.rc-bp-detalles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+}
+
+.rc-bp-detalles span {
+  padding: 0.12rem 0.5rem;
+  color: var(--rc-pampa);
+  background: rgb(var(--rc-pampa-rgb) / 0.08);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.rc-bp-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  margin-top: 0.25rem;
+}
+
+.rc-bp-precio {
+  color: var(--rc-bosque);
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.rc-bp-stock {
+  color: var(--rc-pampa);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rc-bp-stock.is-ultimo {
+  color: var(--rc-bosque);
+}
+
+.rc-bp-stock.is-agotado {
+  color: var(--rc-gris-calido);
+}
+
+.rc-busca-productos mark {
+  padding: 0 0.08em;
+  color: inherit;
+  background: rgb(var(--rc-bronce-rgb) / 0.22);
+  border-radius: 3px;
+}
+
+/* Con productos encontrados, no decir "No encontramos eso". */
+body .aa-DetachedContainer.rc-hay-productos .quarto-search-no-results,
+body .aa-DetachedContainer.rc-hay-productos .search-result-header-no-results {
+  display: none;
+}
+
+/* Tarjeta del catálogo a la que se llegó desde el buscador. */
+.catalog-card.rc-producto-destacado {
+  box-shadow:
+    0 0 0 3px var(--rc-bronce),
+    0 18px 40px rgb(var(--rc-tinta-rgb) / 0.35);
+  transition: box-shadow 300ms ease;
+}
+
+@media (max-width: 680px) {
+  .rc-bp-item {
+    grid-template-columns: 76px 1fr;
+    gap: 0.75rem;
+  }
+
+  .rc-bp-foto {
+    width: 76px;
+  }
+}
+
+/* Al saltar a un producto, que no quede bajo la barra y los filtros fijos. */
+.catalog-card {
+  scroll-margin-top: 9.5rem;
+}
+
+.catalog-card h3[tabindex="-1"]:focus {
+  outline: none;
+}
