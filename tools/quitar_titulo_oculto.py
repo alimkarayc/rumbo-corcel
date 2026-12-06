@@ -35,3 +35,32 @@ raiz = docs.parent
 if (raiz / "styles.css").read_bytes() != (docs / "styles.css").read_bytes():
     shutil.copyfile(raiz / "styles.css", docs / "styles.css")
     print("docs/styles.css actualizado")
+
+# Buscador: las migas de pan ("Inicio > Novedades > …") no van en el texto de
+# los resultados (salían pegadas: "InicioNovedadesMate por costumbre").
+import json, html as html_mod
+indice = docs / "search.json"
+if indice.exists():
+    entradas = json.loads(indice.read_text(encoding="utf-8"))
+    migas = {}
+    for pagina in docs.glob("*.html"):
+        m = re.search(r'<nav class="rc-migas"[^>]*>(.*?)</nav>', pagina.read_text(encoding="utf-8"), re.S)
+        if m:
+            texto = html_mod.unescape(re.sub(r"<[^>]+>", "", m.group(1)))
+            migas[pagina.name] = re.sub(r"\s+", "", texto)
+    limpias = 0
+    for e in entradas:
+        pref = migas.get(e.get("href", "").split("#")[0])
+        t = e.get("text", "")
+        if pref and re.sub(r"\s+", "", t).startswith(pref):
+            # quitar del inicio tantos caracteres no-espacio como tenga la miga
+            n, i = 0, 0
+            while i < len(t) and n < len(pref):
+                if not t[i].isspace():
+                    n += 1
+                i += 1
+            e["text"] = t[i:].lstrip()
+            limpias += 1
+    if limpias:
+        indice.write_text(json.dumps(entradas, ensure_ascii=False), encoding="utf-8")
+        print(f"Migas fuera del buscador en {limpias} resultados")

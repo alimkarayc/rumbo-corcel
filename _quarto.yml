@@ -15,6 +15,12 @@ resources:
   - llms.txt
   - robots.txt
 
+language:
+  search-text-placeholder: "Busca un mate, una bombilla o un kit"
+  search-no-results-text: "No encontramos eso. Prueba con otra palabra, como mate, bombilla o kit."
+  search-matching-documents-text: "resultados"
+  search-detached-cancel-button-title: "Cerrar"
+
 website:
   title: "Rumbo Corcel"
   description: "Mates, bombillas, materas, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos a todo Chile."
