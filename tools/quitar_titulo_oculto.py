@@ -188,3 +188,57 @@ for html in docs.rglob("*.html"):
     nuevo = nuevo.replace('aria-controls="navbarCollapse" role="menu"', 'aria-controls="navbarCollapse"')
     if nuevo != texto:
         html.write_text(nuevo, encoding="utf-8")
+
+# ---------------------------------------------------------------------------
+# Buscador de productos: arma docs/productos-busqueda.json desde las tarjetas
+# del catálogo ya generado (nombre, categoría, descripción, etiquetas,
+# variantes, precio de respaldo y primera foto). El precio y el stock en vivo
+# los pone script.js con el último inventario conocido.
+def indice_productos():
+    catalogo = docs / "catalogo.html"
+    if not catalogo.exists():
+        return
+    try:
+        from bs4 import BeautifulSoup
+    except ImportError:
+        print("Sin bs4: no se generó el índice de productos")
+        return
+    import json as json_mod
+    sopa = BeautifulSoup(catalogo.read_text(encoding="utf-8"), "html.parser")
+    productos = []
+    for tarjeta in sopa.select("article.catalog-card[data-product-sku]"):
+        sku = tarjeta["data-product-sku"].strip().upper()
+        titulo = tarjeta.select_one("h3")
+        if not titulo:
+            continue
+        texto = lambda el: re.sub(r"\s+", " ", el.get_text(" ", strip=True)) if el else ""
+        precio_txt = texto(tarjeta.select_one(".catalog-price"))
+        precio = int(re.sub(r"[^0-9]", "", precio_txt) or 0)
+        foto = tarjeta.select_one("img.catalog-gallery-main") or tarjeta.select_one(".catalog-media img")
+        descripcion = " ".join(
+            texto(p) for p in tarjeta.select(".catalog-body > p, .catalog-body p[data-variant-description]")
+            if "stock-status" not in (p.get("class") or [])
+        ).strip()
+        variantes = []
+        for v in tarjeta.select("[data-variant-option]"):
+            variantes.append({"sku": v.get("data-variant-sku", "").upper(),
+                              "nombre": v.get("data-variant-label", ""),
+                              "detalle": v.get("data-variant-detail", "")})
+        for o in tarjeta.select("select[data-variant-select] option"):
+            variantes.append({"sku": o.get("value", "").upper(), "nombre": texto(o), "detalle": ""})
+        productos.append({
+            "sku": sku,
+            "nombre": texto(titulo),
+            "categoria": texto(tarjeta.select_one(".product-category")),
+            "descripcion": descripcion,
+            "etiquetas": [texto(t) for t in tarjeta.select(".catalog-tags span")],
+            "variantes": variantes,
+            "precio": precio,
+            "imagen": "/" + foto["src"].lstrip("./") if foto and foto.get("src") else "",
+            "url": "/catalogo.html#producto-" + sku,
+        })
+    (docs / "productos-busqueda.json").write_text(
+        json_mod.dumps(productos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Índice del buscador de productos: {len(productos)} productos")
+
+indice_productos()
