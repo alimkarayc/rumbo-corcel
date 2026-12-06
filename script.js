@@ -1071,4 +1071,24 @@ document.addEventListener("DOMContentLoaded", () => {
     body.appendChild(link);
   });
 
+  /* Packs: si la opción del bombillón trae data-image, la foto de la
+     tarjeta cambia con ella. Sin data-image (o si la foto no carga),
+     se queda la foto actual. */
+  document.querySelectorAll("[data-variant-select]").forEach((select) => {
+    const card = select.closest(".catalog-card");
+    const foto = card && card.querySelector(".catalog-media img");
+    if (!foto) { return; }
+    const original = foto.getAttribute("src");
+
+    select.addEventListener("change", () => {
+      const opcion = select.selectedOptions[0];
+      const destino = (opcion && opcion.dataset.image) || original;
+      if (!destino || foto.getAttribute("src") === destino) { return; }
+
+      const prueba = new Image();
+      prueba.onload = () => { foto.src = destino; };
+      prueba.src = destino;
+    });
+  });
+
 });
