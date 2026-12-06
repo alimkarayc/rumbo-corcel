@@ -805,7 +805,11 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       dots.forEach((dot, dotIndex) => {
-        dot.setAttribute("aria-selected", String(dotIndex === currentIndex));
+        if (dotIndex === currentIndex) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
       });
 
       if (currentLabel) {
@@ -954,7 +958,11 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       dots.forEach((dot, dotIndex) => {
-        dot.setAttribute("aria-selected", String(dotIndex === currentIndex));
+        if (dotIndex === currentIndex) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
       });
 
       if (currentLabel) {

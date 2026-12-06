@@ -14,6 +14,7 @@ resources:
   - fonts/**
   - llms.txt
   - robots.txt
+  - site.webmanifest
 
 language:
   search-text-placeholder: "Busca un mate, una bombilla o un kit"
@@ -26,7 +27,7 @@ website:
   description: "Mates, bombillas, materas, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos a todo Chile."
   site-url: "https://rumbocorcel.cl"
   image: images/portada/hero-rumbo-corcel.jpeg
-  favicon: images/logo.png
+  favicon: images/iconos/favicon-32.png
   open-graph:
     locale: es_CL
     site-name: "Rumbo Corcel"
@@ -114,5 +115,7 @@ format:
     smooth-scroll: true
     anchor-sections: false
 
-    include-in-header: includes/analytics.html
+    include-in-header:
+      - includes/iconos.html
+      - includes/analytics.html
     include-after-body: includes/after-body.html

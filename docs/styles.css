@@ -201,6 +201,11 @@ main.content {
 
   background-image:
     url("images/portada/hero-rumbo-corcel.jpeg");
+  background-image:
+    image-set(
+      url("images/portada/hero-rumbo-corcel.webp") type("image/webp"),
+      url("images/portada/hero-rumbo-corcel.jpeg") type("image/jpeg")
+    );
 
   background-size: cover;
   background-position: center 46%;
@@ -2734,7 +2739,7 @@ body.cart-is-open > .cart-overlay {
   transition: background-color 200ms ease;
 }
 
-.home-carousel-dots button[aria-selected="true"] {
+.home-carousel-dots button[aria-current="true"] {
   width: 28px;
   background: var(--bronze);
 }
@@ -3110,7 +3115,7 @@ body.cart-is-open > .cart-overlay {
   cursor: pointer;
 }
 
-.story-gallery-dots button[aria-selected="true"] {
+.story-gallery-dots button[aria-current="true"] {
   background: var(--bronze);
 }
 
@@ -3461,12 +3466,20 @@ blockquote,
 
 /* Carrito visible en el celular, junto a la lupa */
 
-.navbar-container > .cart-nav-item.cart-nav-mobile {
+.navbar-container > .cart-nav-mobile-lista {
+  order: 3;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-container .cart-nav-item.cart-nav-mobile {
   order: 3;
   list-style: none;
 }
 
-.navbar-container > .cart-nav-item.cart-nav-mobile .cart-nav-button {
+.navbar-container .cart-nav-item.cart-nav-mobile .cart-nav-button {
   width: 44px;
   height: 44px;
 }
@@ -5338,4 +5351,79 @@ body .aa-DetachedOverlay .quarto-search-no-results {
   font-size: 0.98rem;
   line-height: 1.5;
   text-align: center;
+}
+
+
+/* =========================================================
+   VELOCIDAD (auditoría 6-dic): portada liviana en celular
+   ========================================================= */
+@media (max-width: 760px) {
+  .hero-background {
+    background-image:
+      image-set(
+        url("images/portada/hero-rumbo-corcel-760.webp") type("image/webp"),
+        url("images/portada/hero-rumbo-corcel.jpeg") type("image/jpeg")
+      );
+  }
+}
+
+/* Puntos de los carruseles: el botón mide 24 × 24 px (área para el dedo)
+   y el punto se dibuja adentro con ::before. Estado actual: aria-current. */
+.home-carousel-dots,
+.story-gallery-dots {
+  gap: 0.15rem;
+}
+
+.home-carousel-dots button,
+.story-gallery-dots button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.home-carousel-dots button::after {
+  content: none;
+}
+
+.home-carousel-dots button::before,
+.story-gallery-dots button::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  background: rgb(var(--rc-crema-rgb) / 0.38);
+  border-radius: 999px;
+  transition: background-color 200ms ease;
+}
+
+.story-gallery-dots button::before {
+  width: 8px;
+  height: 8px;
+  background: rgb(var(--rc-crema-rgb) / 0.36);
+}
+
+.home-carousel-dots button[aria-current="true"],
+.story-gallery-dots button[aria-current="true"] {
+  background: none;
+}
+
+.home-carousel-dots button[aria-current="true"] {
+  width: 36px;
+}
+
+.home-carousel-dots button[aria-current="true"]::before {
+  width: 28px;
+  background: var(--bronze);
+}
+
+.story-gallery-dots button[aria-current="true"]::before {
+  background: var(--bronze);
 }

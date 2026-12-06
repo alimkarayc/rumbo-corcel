@@ -307,13 +307,23 @@ document.addEventListener(
           const search =
             navbarContainer.querySelector("#quarto-search");
 
+          /* El <li> va dentro de su propia lista (accesibilidad). */
+          let lista = navbarContainer.querySelector(".cart-nav-mobile-lista");
+          if (!lista) {
+            lista = document.createElement("ul");
+            lista.className = "cart-nav-mobile-lista";
+          }
+          lista.appendChild(wrapper);
           navbarContainer.insertBefore(
-            wrapper,
+            lista,
             search || navbarContainer.querySelector(".navbar-toggler")
           );
         } else if (rightNavbar) {
           wrapper.classList.remove("cart-nav-mobile");
           rightNavbar.prepend(wrapper);
+          const listaVacia = navbarContainer &&
+            navbarContainer.querySelector(".cart-nav-mobile-lista");
+          if (listaVacia) { listaVacia.remove(); }
         }
       };
 
