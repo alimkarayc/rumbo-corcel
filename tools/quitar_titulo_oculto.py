@@ -64,3 +64,127 @@ if indice.exists():
     if limpias:
         indice.write_text(json.dumps(entradas, ensure_ascii=False), encoding="utf-8")
         print(f"Migas fuera del buscador en {limpias} resultados")
+
+# ---------------------------------------------------------------------------
+# Velocidad (auditoría 6-dic)
+# 1) Los scripts de Quarto en el <head> bloqueaban el dibujo de la página:
+#    con defer se bajan en paralelo y corren antes de DOMContentLoaded, que es
+#    cuando Quarto los usa. Los type="module" ya son diferidos.
+patron_script = re.compile(r'<script src="((?:/|\./|\.\./)*site_libs/[^"]+\.js)"></script>')
+con_defer = 0
+for html in docs.rglob("*.html"):
+    if "site_libs" in html.parts:
+        continue
+    texto = html.read_text(encoding="utf-8")
+    nuevo, n = patron_script.subn(r'<script src="\1" defer></script>', texto)
+    if n:
+        html.write_text(nuevo, encoding="utf-8")
+        con_defer += 1
+print(f"Scripts de Quarto con defer en {con_defer} páginas")
+
+# 2) Bootstrap Icons: la web usa ~30 de ~2.000 íconos. Se deja un CSS y una
+#    fuente (woff2) solo con los usados. Siempre se arma desde el original de
+#    Quarto (guardado aparte la primera vez), así un ícono nuevo nunca queda fuera.
+def recortar_iconos():
+    carpeta = docs / "site_libs" / "bootstrap"
+    css_doc = carpeta / "bootstrap-icons.css"
+    woff_doc = carpeta / "bootstrap-icons.woff"
+    if not css_doc.exists():
+        return
+    texto_css = css_doc.read_text(encoding="utf-8")
+    original_dir = raiz / "tools" / "iconos-originales"
+    if "RECORTADO POR RUMBO" not in texto_css:
+        original_dir.mkdir(exist_ok=True)
+        shutil.copyfile(css_doc, original_dir / "bootstrap-icons.css")
+        shutil.copyfile(woff_doc, original_dir / "bootstrap-icons.woff")
+    css_orig = (original_dir / "bootstrap-icons.css").read_text(encoding="utf-8")
+    mapa = dict(re.findall(r'\.bi-([a-z0-9-]+)::before\s*\{\s*content:\s*"\\([0-9a-f]+)"', css_orig))
+    usados = {"file-richtext", "check2", "clipboard", "exclamation-circle",
+              "caret-down-fill", "chevron-right", "chevron-down", "x", "x-lg",
+              "list", "search", "arrow-up"}
+    buscar = list(docs.rglob("*.html")) + list(docs.rglob("*.js"))
+    for archivo in buscar:
+        try:
+            usados.update(re.findall(r'\bbi-([a-z0-9-]+)', archivo.read_text(encoding="utf-8", errors="ignore")))
+        except OSError:
+            pass
+    usados = sorted(n for n in usados if n in mapa)
+    try:
+        from fontTools import subset
+        from fontTools.ttLib import TTFont
+        fuente = TTFont(original_dir / "bootstrap-icons.woff")
+        opciones = subset.Options(); opciones.flavor = "woff2"; opciones.layout_features = []
+        sub = subset.Subsetter(options=opciones)
+        sub.populate(unicodes=[int(mapa[n], 16) for n in usados])
+        sub.subset(fuente)
+        fuente.flavor = "woff2"
+        fuente.save(carpeta / "bootstrap-icons.woff2")
+    except Exception as error:  # sin fontTools/brotli: se deja el original
+        print("Íconos sin recortar:", error)
+        return
+    base = re.search(r'(\.bi::before,.*?\})', css_orig, re.S).group(1)
+    reglas = "\n".join(f'.bi-{n}::before {{ content: "\\{mapa[n]}"; }}' for n in usados)
+    css_doc.write_text(
+        "/* Bootstrap Icons v1.13.1 (MIT) — RECORTADO POR RUMBO: solo los íconos usados */\n"
+        '@font-face {\n  font-display: swap;\n  font-family: "bootstrap-icons";\n'
+        '  src: url("./bootstrap-icons.woff2") format("woff2");\n}\n\n'
+        + base + "\n\n" + reglas + "\n", encoding="utf-8")
+    if woff_doc.exists():
+        woff_doc.unlink()
+    print(f"Bootstrap Icons recortado a {len(usados)} íconos")
+
+recortar_iconos()
+
+# 3) Bootstrap CSS: la web usa una parte chica. PurgeCSS deja solo las reglas
+#    usadas (comparado píxel a píxel el 6-dic: 33 capturas + checkout iguales).
+#    Si PurgeCSS no está instalado (npm i -g purgecss@6), se deja el CSS completo.
+def recortar_bootstrap():
+    import subprocess, tempfile
+    carpeta = docs / "site_libs" / "bootstrap"
+    marca = "/* RECORTADO POR RUMBO */"
+    respaldo = raiz / "tools" / "bootstrap-original.css"
+    for css in carpeta.glob("bootstrap-*.min.css"):
+        texto = css.read_text(encoding="utf-8")
+        if not texto.startswith(marca):
+            shutil.copyfile(css, respaldo)
+        elif not respaldo.exists():
+            return
+        if shutil.which("purgecss") is None:
+            if texto.startswith(marca):
+                shutil.copyfile(respaldo, css)
+            print("PurgeCSS no instalado: Bootstrap sin recortar")
+            return
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run(["purgecss", "--config", str(raiz / "tools" / "purgecss.config.cjs"),
+                                "--css", str(respaldo), "--output", tmp],
+                               cwd=raiz, capture_output=True, text=True)
+            salida = Path(tmp) / respaldo.name
+            if r.returncode != 0 or not salida.exists():
+                print("PurgeCSS falló, Bootstrap sin recortar:", r.stderr[:200])
+                shutil.copyfile(respaldo, css)
+                return
+            nuevo = salida.read_text(encoding="utf-8")
+        css.write_text(marca + "\n" + nuevo, encoding="utf-8")
+        print(f"Bootstrap recortado: {len(texto)//1024} KB -> {len(nuevo)//1024} KB")
+
+recortar_bootstrap()
+
+# 4) Hojas que no hacen falta para dibujar la página:
+#    - resaltado de código (la web no muestra código) → fuera;
+#    - tippy.css y checkout.css → se cargan sin bloquear (media=print + onload).
+patron_resaltado = re.compile(r'<link href="[^"]*quarto-syntax-highlighting[^"]*\.css"[^>]*>\n?')
+patron_diferible = re.compile(r'<link (href="[^"]*(?:tippy\.css|checkout\.css[^"]*)") rel="stylesheet">|<link rel="stylesheet" (href="[^"]*checkout\.css[^"]*")>')
+def diferir(m):
+    href = m.group(1) or m.group(2)
+    return (f'<link rel="stylesheet" {href} media="print" onload="this.media=\'all\'">'
+            f'<noscript><link rel="stylesheet" {href}></noscript>')
+for html in docs.rglob("*.html"):
+    if "site_libs" in html.parts:
+        continue
+    texto = html.read_text(encoding="utf-8")
+    nuevo = patron_resaltado.sub("", texto)
+    nuevo = patron_diferible.sub(diferir, nuevo)
+    # El botón del menú de Quarto trae role="menu", que no corresponde a un botón.
+    nuevo = nuevo.replace('aria-controls="navbarCollapse" role="menu"', 'aria-controls="navbarCollapse"')
+    if nuevo != texto:
+        html.write_text(nuevo, encoding="utf-8")

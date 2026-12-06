@@ -4,6 +4,8 @@ pagetitle: "Mates, bombillas y kits de regalo en Rancagua"
 description: "Mates de calabaza y algarrobo, bombillones de alpaca, materas de cuero, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos a todo Chile."
 page-layout: full
 title-block-banner: false
+include-in-header:
+  text: '<link rel="preload" as="image" type="image/webp" href="images/portada/hero-rumbo-corcel-760.webp" imagesrcset="images/portada/hero-rumbo-corcel-760.webp 760w, images/portada/hero-rumbo-corcel.webp 1280w" imagesizes="100vw" fetchpriority="high">'
 ---
 
 ```{=html}
@@ -142,7 +144,7 @@ title-block-banner: false
             aria-label="Ver los nuevos productos de Rumbo Corcel"
           >
 
-            <img
+            <img loading="lazy" decoding="async"
               src="images/productos/agosto/mates/MATE-008_CAF (0).jpg"
               alt="Nuevos productos de Rumbo Corcel"
             >
@@ -186,8 +188,8 @@ title-block-banner: false
              data-novedad-open
              data-home-slide-index="2"
              aria-label="Abrir comparación entre mate de calabaza y acero inoxidable">
-            <img
-              src="images/novedades/calabaza-acero/portada.png"
+            <img loading="lazy" decoding="async"
+              src="images/novedades/calabaza-acero/portada.jpg"
               alt="Portada Calabaza o Acero Inoxidable">
             <span>Leer publicación completa</span>
           </a>
@@ -222,7 +224,7 @@ title-block-banner: false
              data-novedad-open
              data-home-slide-index="3"
              aria-label="Abrir publicación sobre tomar mate por costumbre">
-            <img
+            <img loading="lazy" decoding="async"
               src="images/novedades/mate-costumbre/portada.jpg"
               alt="Portada Sigues tomando mate por costumbre">
             <span>Leer publicación completa</span>
@@ -248,7 +250,7 @@ title-block-banner: false
 
     <div
     class="home-carousel-dots"
-    role="tablist"
+    role="group"
     aria-label="Seleccionar contenido"
   >
 
@@ -256,28 +258,25 @@ title-block-banner: false
       type="button"
       data-home-dot="0"
       aria-label="Ver portada"
-      aria-selected="true"
+      aria-current="true"
     ></button>
 
     <button
       type="button"
       data-home-dot="1"
       aria-label="Ver nuevos productos"
-      aria-selected="false"
     ></button>
 
     <button
       type="button"
       data-home-dot="2"
       aria-label="Ver Calabaza o acero"
-      aria-selected="false"
     ></button>
 
     <button
       type="button"
       data-home-dot="3"
       aria-label="Ver Mate por costumbre"
-      aria-selected="false"
     ></button>
 
   </div>

@@ -55,7 +55,7 @@ page-layout: full
 
     <article class="novedad-card">
       <a class="novedad-card-media" href="novedad-calabaza-acero.html">
-        <img src="images/novedades/calabaza-acero/portada.png"
+        <img src="images/novedades/calabaza-acero/portada.jpg"
              alt="Portada Calabaza o Acero Inoxidable">
       </a>
       <div class="novedad-card-body">

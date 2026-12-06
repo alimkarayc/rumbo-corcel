@@ -23,7 +23,7 @@ page-layout: full
     <div class="story-gallery-viewport">
       <div class="story-gallery-track" data-story-track>
         <figure class="story-gallery-slide" data-story-slide aria-label="Imagen 1 de 5">
-          <img src="images/novedades/calabaza-acero/portada.png" alt="Calabaza o acero inoxidable, imagen 1 de 5">
+          <img src="images/novedades/calabaza-acero/portada.jpg" alt="Calabaza o acero inoxidable, imagen 1 de 5">
         </figure>
         <figure class="story-gallery-slide" data-story-slide aria-label="Imagen 2 de 5">
           <img src="images/novedades/calabaza-acero/01.png" alt="Calabaza o acero inoxidable, imagen 2 de 5" loading="lazy">
@@ -43,12 +43,12 @@ page-layout: full
     <button class="story-gallery-arrow story-gallery-next" type="button" aria-label="Ver imagen siguiente">›</button>
 
     <div class="story-gallery-footer">
-      <div class="story-gallery-dots" role="tablist" aria-label="Elegir imagen">
-        <button type="button" data-story-dot="0" aria-label="Ver imagen 1" aria-selected="true"></button>
-        <button type="button" data-story-dot="1" aria-label="Ver imagen 2" aria-selected="false"></button>
-        <button type="button" data-story-dot="2" aria-label="Ver imagen 3" aria-selected="false"></button>
-        <button type="button" data-story-dot="3" aria-label="Ver imagen 4" aria-selected="false"></button>
-        <button type="button" data-story-dot="4" aria-label="Ver imagen 5" aria-selected="false"></button>
+      <div class="story-gallery-dots" role="group" aria-label="Elegir imagen">
+        <button type="button" data-story-dot="0" aria-label="Ver imagen 1" aria-current="true"></button>
+        <button type="button" data-story-dot="1" aria-label="Ver imagen 2"></button>
+        <button type="button" data-story-dot="2" aria-label="Ver imagen 3"></button>
+        <button type="button" data-story-dot="3" aria-label="Ver imagen 4"></button>
+        <button type="button" data-story-dot="4" aria-label="Ver imagen 5"></button>
       </div>
       <div class="story-gallery-count" aria-live="polite">
         <span data-story-current>01</span> / 05
