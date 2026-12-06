@@ -8,6 +8,9 @@ page-layout: full
 <main class="story-page">
 
   <header class="story-header">
+    <nav class="rc-migas" aria-label="Estás en">
+      <ol><li><a href="index.html">Inicio</a></li><li><a href="novedades.html">Novedades</a></li><li aria-current="page">Calabaza o acero</li></ol>
+    </nav>
     <a class="story-back" href="index.html?slide=2#inicio">Volver al carrusel</a>
     <h1>Calabaza o acero inoxidable</h1>
     <p>Compara las características de ambos materiales y descubre cuál encaja mejor con tu rutina y tu forma de cebar.</p>
@@ -60,4 +63,31 @@ page-layout: full
   </div>
 
 </main>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://rumbocorcel.cl/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Novedades",
+   "item": "https://rumbocorcel.cl/novedades.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Calabaza o acero",
+   "item": "https://rumbocorcel.cl/novedad-calabaza-acero.html"
+  }
+ ]
+}
+</script>
 ```

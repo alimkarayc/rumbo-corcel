@@ -10,6 +10,9 @@ title-block-banner: false
 <div class="guia-page">
 
   <header class="guia-hero">
+    <nav class="rc-migas" aria-label="Estás en">
+      <ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Tu primer mate</li></ol>
+    </nav>
     <h1>Antes del primer mate, un ritual</h1>
     <p>Si es tu primer mate de verdad, aquí está lo que necesitas saber para elegirlo, curarlo y que te acompañe por años.</p>
   </header>
@@ -108,6 +111,27 @@ title-block-banner: false
  },
  "datePublished": "2026-12-04",
  "mainEntityOfPage": "https://rumbocorcel.cl/tu-primer-mate.html"
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://rumbocorcel.cl/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Tu primer mate",
+   "item": "https://rumbocorcel.cl/tu-primer-mate.html"
+  }
+ ]
 }
 </script>
 ```

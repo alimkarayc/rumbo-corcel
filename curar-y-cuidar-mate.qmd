@@ -10,6 +10,9 @@ title-block-banner: false
 <div class="guia-page">
 
   <header class="guia-hero">
+    <nav class="rc-migas" aria-label="Estás en">
+      <ol><li><a href="index.html">Inicio</a></li><li><a href="novedades.html">Novedades</a></li><li aria-current="page">Curar y cuidar el mate</li></ol>
+    </nav>
     <h1>¿Cómo curar un mate nuevo y cuidarlo para que dure años?</h1>
     <p>El primer mate se gana. Unos días de paciencia y lo tienes para mucho tiempo.</p>
   </header>
@@ -99,6 +102,33 @@ title-block-banner: false
     {"@type": "Question", "name": "¿Qué hago si veo algo raro por dentro del mate?", "acceptedAnswer": {"@type": "Answer", "text": "Si notas manchas u olor raro por dentro, no lo uses y escríbele a Rumbo Corcel antes para revisarlo."}},
     {"@type": "Question", "name": "¿Cómo se guarda el mate entre una ronda y otra?", "acceptedAnswer": {"@type": "Answer", "text": "Vacío, enjuagado solo con agua y seco boca arriba, a la sombra."}}
    ]
+  }
+ ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://rumbocorcel.cl/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Novedades",
+   "item": "https://rumbocorcel.cl/novedades.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Curar y cuidar el mate",
+   "item": "https://rumbocorcel.cl/curar-y-cuidar-mate.html"
   }
  ]
 }

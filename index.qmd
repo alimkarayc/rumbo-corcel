@@ -223,7 +223,7 @@ title-block-banner: false
              data-home-slide-index="3"
              aria-label="Abrir publicación sobre tomar mate por costumbre">
             <img
-              src="images/novedades/mate-costumbre/portada.png"
+              src="images/novedades/mate-costumbre/portada.jpg"
               alt="Portada Sigues tomando mate por costumbre">
             <span>Leer publicación completa</span>
           </a>

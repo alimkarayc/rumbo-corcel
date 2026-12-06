@@ -358,6 +358,9 @@ ul.task-list li input[type="checkbox"] {
 <div class="guia-page">
 
   <header class="guia-hero">
+    <nav class="rc-migas" aria-label="Estás en">
+      <ol><li><a href="index.html">Inicio</a></li><li><a href="novedades.html">Novedades</a></li><li aria-current="page">Qué mate elegir</li></ol>
+    </nav>
     <h1>¿Qué mate comprar si nunca has tenido uno?</h1>
     <p>Calabaza, algarrobo o acero inoxidable. Te contamos en qué se diferencian y cuál te conviene para partir.</p>
   </header>
@@ -392,7 +395,7 @@ ul.task-list li input[type="checkbox"] {
       </div>
     </div>
 
-    <h2>¿Y la bombilla?</h2>
+    <h2 id="la-bombilla">¿Y la bombilla?</h2>
     <p>Para empezar, una <strong>bombilla de acero</strong> cumple de sobra ($9.990). Si quieres un mate más especial o lo vas a regalar, el <strong>bombillón de alpaca</strong> le da otro carácter: pico recto o pico loro a $35.990, y curvo a $37.990.</p>
 
     <h2>Cuatro opciones para partir</h2>
@@ -450,6 +453,33 @@ ul.task-list li input[type="checkbox"] {
 }
 </script>
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://rumbocorcel.cl/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Novedades",
+   "item": "https://rumbocorcel.cl/novedades.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Qué mate elegir",
+   "item": "https://rumbocorcel.cl/primer-mate-que-material-elegir.html"
+  }
+ ]
+}
+</script>
+
 
 
 </main> <!-- /main -->
@@ -466,6 +496,11 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="checkout.js?v=20261205-070" defer="">
 </script>
+<!-- Botón de WhatsApp fijo (solo en celular) -->
+<a class="rc-wsp-flotante" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+  <span>Escríbenos</span>
+</a>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
