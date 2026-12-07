@@ -1,0 +1,13 @@
+# ai.txt — Rumbo Corcel (https://rumbocorcel.cl)
+# Permisos para agentes y buscadores de IA. Coincide con robots.txt.
+
+User-Agent: *
+Allow: /
+Disallow: /admin/
+
+# Resumen para IA: https://rumbocorcel.cl/llms.txt
+# Datos de la tienda: https://rumbocorcel.cl/ai/summary.json
+# Preguntas frecuentes: https://rumbocorcel.cl/ai/faq.json
+
+# Precios y stock cambian en vivo: citar siempre el catálogo
+# (https://rumbocorcel.cl/catalogo.html), no un precio guardado.

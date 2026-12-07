@@ -18,7 +18,7 @@ page-layout: full
   <section class="novedades-grid" aria-label="Publicaciones disponibles">
     <article class="novedad-card">
       <a class="novedad-card-media" href="regalo-para-matero.html">
-        <img src="images/productos/nuevas/KIT-004.jpg" alt="Kit Matera Lista" loading="lazy">
+        <img src="images/productos/nuevas/KIT-004.jpg" alt="Kit Matera Lista" fetchpriority="high" decoding="async">
       </a>
       <div class="novedad-card-body">
         <span class="novedad-card-label">Guía de regalos</span>
@@ -93,3 +93,15 @@ page-layout: full
 
 </main>
 ```
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Novedades",
+ "url": "https://rumbocorcel.cl/novedades.html",
+ "inLanguage": "es-CL",
+ "dateModified": "2026-12-07",
+ "publisher": {"@type": "Organization", "name": "Rumbo Corcel", "url": "https://rumbocorcel.cl/"}
+}
+</script>

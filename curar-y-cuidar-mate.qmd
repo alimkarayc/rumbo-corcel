@@ -89,6 +89,7 @@ title-block-banner: false
    "headline": "¿Cómo curar un mate nuevo y cuidarlo para que dure años?",
    "inLanguage": "es-CL",
    "datePublished": "2026-12-04",
+   "dateModified": "2026-12-07",
    "author": {"@type": "Organization", "name": "Rumbo Corcel", "url": "https://rumbocorcel.cl/"},
    "publisher": {"@type": "Organization", "name": "Rumbo Corcel", "logo": {"@type": "ImageObject", "url": "https://rumbocorcel.cl/images/logo.png"}},
    "image": "https://rumbocorcel.cl/images/productos/nuevas/MATE-005%20(1).jpg",

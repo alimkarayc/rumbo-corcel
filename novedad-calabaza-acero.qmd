@@ -91,3 +91,15 @@ page-layout: full
 }
 </script>
 ```
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Calabaza o acero inoxidable",
+ "url": "https://rumbocorcel.cl/novedad-calabaza-acero.html",
+ "inLanguage": "es-CL",
+ "dateModified": "2026-12-07",
+ "publisher": {"@type": "Organization", "name": "Rumbo Corcel", "url": "https://rumbocorcel.cl/"}
+}
+</script>

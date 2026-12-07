@@ -15,6 +15,9 @@ resources:
   - rc-sitio.js
   - fonts/**
   - llms.txt
+  - .well-known/ai.txt
+  - ai/summary.json
+  - ai/faq.json
   - robots.txt
   - site.webmanifest
 

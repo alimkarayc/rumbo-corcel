@@ -1,0 +1,46 @@
+{
+  "name": "Rumbo Corcel",
+  "url": "https://rumbocorcel.cl/",
+  "slogan": "Está todo escrito.",
+  "description": "Tienda chilena de mates, bombillas, bombillones de alpaca, materas de cuero, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos por pagar a todo Chile.",
+  "language": "es-CL",
+  "location": {
+    "city": "Rancagua",
+    "region": "Región del Libertador General Bernardo O'Higgins",
+    "country": "CL"
+  },
+  "areaServed": "Chile (envíos solo dentro de Chile)",
+  "products": [
+    "Mates de calabaza, algarrobo y acero inoxidable (una sola pieza de cada mate)",
+    "Bombillas de acero y bombillones de alpaca",
+    "Materas de cuero y símil cuero",
+    "Yerba Baldo 1 kg",
+    "Kits listos para regalar"
+  ],
+  "prices": {
+    "currency": "CLP",
+    "note": "El precio y el stock de cada producto se actualizan en vivo en el catálogo.",
+    "source": "https://rumbocorcel.cl/catalogo.html"
+  },
+  "payment": "Transferencia bancaria o efectivo. Al reservar en la web, las unidades quedan guardadas 30 minutos mientras se transfiere.",
+  "delivery": [
+    "Retiro en Rancagua sin costo (la dirección se entrega al confirmar el pedido)",
+    "Delivery en Rancagua y alrededores desde $2.000 según la distancia",
+    "Envío a todo Chile por Blue Express, pagado al recibir",
+    "Despacho dentro de 24 horas desde que se confirma el pago"
+  ],
+  "contact": {
+    "whatsapp": "https://wa.me/message/5PEO6Z2GUZLNP1",
+    "instagram": "https://www.instagram.com/rumbocorcel.mate",
+    "facebook": "https://www.facebook.com/profile.php?id=61586241693849",
+    "tiktok": "https://www.tiktok.com/@rumbo.corcel"
+  },
+  "pages": {
+    "catalogo": "https://rumbocorcel.cl/catalogo.html",
+    "primer_mate": "https://rumbocorcel.cl/tu-primer-mate.html",
+    "nosotros": "https://rumbocorcel.cl/nosotros.html",
+    "cambios_y_devoluciones": "https://rumbocorcel.cl/cambios-devoluciones.html",
+    "llms_txt": "https://rumbocorcel.cl/llms.txt",
+    "faq": "https://rumbocorcel.cl/ai/faq.json"
+  }
+}

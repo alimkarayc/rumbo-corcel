@@ -104,3 +104,15 @@ page-layout: full
 }
 </script>
 ```
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "¿Sigues tomando mate por costumbre?",
+ "url": "https://rumbocorcel.cl/novedad-mate-costumbre.html",
+ "inLanguage": "es-CL",
+ "dateModified": "2026-12-07",
+ "publisher": {"@type": "Organization", "name": "Rumbo Corcel", "url": "https://rumbocorcel.cl/"}
+}
+</script>
