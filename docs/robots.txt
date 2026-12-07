@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /compartir.html
 
 Sitemap: https://rumbocorcel.cl/sitemap.xml

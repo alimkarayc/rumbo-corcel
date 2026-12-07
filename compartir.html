@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#22302a">
+<title>Compartir – Rumbo Corcel</title>
+<link rel="icon" href="images/iconos/favicon-32.png" type="image/png">
+<style>
+  /* Página interna, sin enlaces desde la web: sirve para pasar la foto y el texto de
+     una publicación a WhatsApp Business (rondas de grupos). Colores = paleta Cuero y Bosque. */
+  @font-face { font-family: "Playfair Display"; src: url("fonts/playfair-display-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Lato"; src: url("fonts/lato-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Lato"; src: url("fonts/lato-latin-700-normal.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+  @font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+  :root {
+    --rc-noche: #17241e;
+    --rc-bosque: #22302a;
+    --rc-bosque-700: #2c3d35;
+    --rc-bronce: #c49a4a;
+    --rc-bronce-claro: #d1ab61;
+    --rc-crema: #f2e8d9;
+    --rc-hueso: #fffdf9;
+    --rc-cuero-oscuro: #6e4a1d;
+    --rc-pampa: #4a6741;
+    --rc-error: #7a2e1d;
+    --font-title: "Playfair Display", Georgia, serif;
+    --font-body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-quote: "Source Serif 4", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+    color: var(--rc-crema);
+    background: linear-gradient(160deg, var(--rc-noche), var(--rc-bosque) 55%, var(--rc-bosque-700));
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  main { width: min(30rem, 100%); margin: 0 auto; display: grid; gap: 1rem; }
+  header { text-align: center; padding-top: 0.25rem; }
+  header p { margin: 0; }
+  .marca { font-family: var(--font-title); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.01em; }
+  .lema { font-family: var(--font-quote); font-style: italic; font-size: 0.95rem; opacity: 0.85; }
+
+  .foto {
+    margin: 0 auto;
+    background: var(--rc-crema);
+    border: 1px solid rgb(196 154 74 / 0.6);
+    border-radius: 0.9rem;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    width: min(100%, 33dvh);   /* así el botón grande se ve sin bajar la pantalla */
+    min-width: 12rem;
+    margin-inline: auto;
+  }
+  .foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .foto[hidden] { display: none; }
+
+  .texto {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    color: var(--rc-bosque);
+    background: var(--rc-crema);
+    border-radius: 0.9rem;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    white-space: pre-wrap;      /* respeta los saltos de línea; siempre como texto */
+    overflow-wrap: anywhere;
+    max-height: 13rem;
+    overflow: auto;
+  }
+  .texto[hidden] { display: none; }
+  .nombre { margin: 0; font-family: var(--font-title); font-weight: 700; font-size: 1.15rem; text-align: center; }
+  .nombre[hidden] { display: none; }
+
+  .acciones { display: grid; gap: 0.7rem; }
+  button {
+    appearance: none;
+    width: 100%;
+    min-height: 3.6rem;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-radius: 0.8rem;
+    font: 800 1.05rem/1.2 var(--font-body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:focus-visible { outline: 3px solid var(--rc-bronce-claro); outline-offset: 3px; }
+  button[hidden] { display: none; }
+  .principal { color: var(--rc-bosque); background: var(--rc-bronce); min-height: 4.4rem; font-size: 1.15rem; }
+  .principal:active { background: var(--rc-bronce-claro); }
+  .secundario { color: var(--rc-crema); background: transparent; border: 2px solid rgb(242 232 217 / 0.7); min-height: 3.4rem; }
+  .secundario:active { background: rgb(242 232 217 / 0.12); }
+  .discreto {
+    min-height: 2.75rem;
+    color: var(--rc-crema);
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--rc-bronce);
+  }
+  button:disabled { opacity: 0.55; cursor: progress; }
+
+  .estado {
+    margin: 0;
+    min-height: 1.5rem;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  .estado.error { color: var(--rc-hueso); background: var(--rc-error); padding: 0.6rem 0.8rem; border-radius: 0.6rem; }
+  .ayuda { margin: 0; text-align: center; font-size: 0.85rem; opacity: 0.8; }
+  .ayuda[hidden] { display: none; }
+  noscript p { padding: 1rem; background: var(--rc-error); color: var(--rc-hueso); border-radius: 0.6rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="marca">Rumbo Corcel</p>
+    <p class="lema">Está todo escrito.</p>
+  </header>
+
+  <noscript><p>Esta página necesita JavaScript para armar la foto y el texto.</p></noscript>
+
+  <p class="nombre" id="nombre" hidden></p>
+  <figure class="foto" id="foto" hidden><img id="img" alt="" width="700" height="700" decoding="async"></figure>
+  <p class="texto" id="texto" hidden></p>
+
+  <p class="estado" id="estado" role="status" aria-live="polite"></p>
+
+  <div class="acciones">
+    <button type="button" class="principal" id="compartir" hidden>Compartir foto y texto</button>
+    <button type="button" class="secundario" id="copiar" hidden>Copiar texto</button>
+    <button type="button" class="secundario" id="guardar" hidden>Guardar foto</button>
+  </div>
+  <p class="ayuda" id="ayuda" hidden></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* SKU de "Datos oficiales" (Excel Maestro) → foto principal en la web.
+     Ojo: los SKU de la web son distintos para mates y bombillones; la tabla de
+     equivalencias está en el doc "Modo web". Sin entrada = sin foto (solo texto). */
+  var FOTOS = Object.assign(Object.create(null), {
+    "MATE-001": ["Mate Camionero de algarrobo", "images/productos/nuevas/MATE-001 (1).jpg"],
+    "MATE-002": ["Mate Imperial de algarrobo", "images/productos/nuevas/MATE-002 (1).jpg"],
+    "MATE-003": ["Mate Imperial de acero inoxidable", "images/productos/nuevas/MATE-003 (1).jpg"],
+    "MATE-005": ["Mate Imperial de calabaza y cuero café", "images/productos/nuevas/MATE-005 (0).jpg"],
+    "MATE-006": ["Mate Imperial borravino", "images/productos/agosto/mates/MATE-007_PURP (0).jpg"],
+    "MATE-007": ["Mate Imperial rojizo con virola de alpaca", "images/productos/agosto/mates/MATE-006 (0).jpg"],
+    "MATE-008": ["Mate Imperial croco", "images/productos/agosto/mates/MATE-009 (0).jpg"],
+    "MATE-009": ["Mate Torpedo Cincelado Café", "images/productos/agosto/mates/MATE-008_CAF (0).jpg"],
+    "MATE-010": ["Mate Torpedo Cincelado Negro", "images/productos/agosto/mates/MATE-008_NEG (0).jpg"],
+    "MATE-011": ["Mate Imperial rojizo con virola de acero", "images/productos/agosto/mates/MATE-007_CAFE (0).jpg"],
+    "BOMB-001": ["Bombillas de acero", "images/productos/nuevas/BOMB-001 (1).png"],
+    "BOMB-002": ["Bombillón de alpaca pico recto", "images/productos/agosto/bombillones/recto (0).jpg"],
+    "BOMB-003": ["Bombillón de alpaca pico loro", "images/productos/agosto/bombillones/pico_loro (0).jpg"],
+    "BOMB-004": ["Bombillón de alpaca curvo", "images/productos/agosto/bombillones/curva (0).jpg"],
+    "MTER-001-NEG": ["Matera de cuero negra", "images/productos/nuevas/MTER-001-NEG (1).jpg"],
+    "MTER-002-VIN": ["Matera de cuero vino", "images/productos/nuevas/MTER-002-VIN (1).jpg"],
+    "MTER-003-SIML": ["Matera símil cuero", "images/productos/nuevas/MTER-003-SIML (1).jpg"],
+    "YERB-001": ["Yerba Baldo 1 kg", "images/productos/yerba-baldo.jpeg"],
+    "KIT-001": ["El Primer Rumbo", "images/productos/nuevas/KIT-001.jpg"],
+    "KIT-002": ["El Virola", "images/productos/nuevas/KIT-002.jpg"],
+    "KIT-003": ["El Compañero", "images/productos/nuevas/KIT-003.jpg"],
+    "KIT-004": ["Matera Lista", "images/productos/nuevas/KIT-004.jpg"],
+    "KIT-005": ["El Maestro", "images/productos/nuevas/KIT-005.jpg"],
+    "KIT-008": ["El Virola (sin yerba)", "images/productos/nuevas/KIT-008.jpg"],
+    "KIT-012": ["Dúo Premium", "images/productos/nuevas/KIT-012.jpg"],
+    "KIT-013": ["Kit Imperial Borravino", "images/productos/nuevas/KIT-013.jpg"],
+    "KIT-014": ["Kit Imperial Alpaca Rojizo", "images/productos/nuevas/KIT-014.jpg"],
+    "KIT-015": ["Kit Imperial Croco Negro", "images/productos/nuevas/KIT-015.jpg"],
+    "KIT-016": ["Kit Torpedo Cincelado Negro", "images/productos/nuevas/KIT-016.jpg"]
+  });
+  /* Sin foto en la web todavía: MATE-004, KIT-006, KIT-007, KIT-009, KIT-010, KIT-011. */
+
+  var MAX_TEXTO = 4000;
+  var $ = function (id) { return document.getElementById(id); };
+  var elNombre = $("nombre"), elFoto = $("foto"), elImg = $("img"), elTexto = $("texto");
+  var elEstado = $("estado"), elAyuda = $("ayuda");
+  var bCompartir = $("compartir"), bCopiar = $("copiar"), bGuardar = $("guardar");
+
+  var texto = "";
+  var archivo = null;      /* File de la foto, cuando ya se descargó */
+  var rutaFoto = "";
+  var nombreArchivo = "rumbo-corcel.jpg";
+
+  function aviso(msg, esError) {
+    elEstado.textContent = msg || "";
+    elEstado.className = "estado" + (esError ? " error" : "");
+  }
+
+  /* Lee #sku=KIT-014&t=texto: todo se muestra como texto, nunca como HTML. */
+  function leerEnlace() {
+    var h = (location.hash || "").replace(/^#/, "");
+    var sku = "", t = "";
+    try {
+      var p = new URLSearchParams(h);
+      sku = (p.get("sku") || "").trim().toUpperCase();
+      t = p.get("t") || "";
+    } catch (e) { /* enlace mal formado */ }
+    t = t.replace(/\r\n?/g, "\n").slice(0, MAX_TEXTO);
+    return { sku: sku, texto: t };
+  }
+
+  function nombreDeArchivo(sku, ruta) {
+    var ext = (ruta.match(/\.([a-z0-9]+)$/i) || [0, "jpg"])[1].toLowerCase();
+    return "rumbo-corcel-" + sku.toLowerCase() + "." + ext;
+  }
+
+  /* Descarga la foto una vez y la deja lista como archivo. */
+  function cargarArchivo() {
+    if (archivo) { return Promise.resolve(archivo); }
+    return fetch(encodeURI(rutaFoto), { cache: "force-cache" })
+      .then(function (r) { if (!r.ok) { throw new Error("foto " + r.status); } return r.blob(); })
+      .then(function (blob) {
+        var tipo = blob.type || (/\.png$/i.test(rutaFoto) ? "image/png" : "image/jpeg");
+        archivo = new File([blob], nombreArchivo, { type: tipo });
+        return archivo;
+      });
+  }
+
+  function puedeCompartirArchivos() {
+    if (!navigator.share || !navigator.canShare || !archivo) { return false; }
+    try { return navigator.canShare({ files: [archivo] }); } catch (e) { return false; }
+  }
+
+  function copiarTexto() {
+    if (!texto) { aviso("No hay texto para copiar.", true); return Promise.resolve(); }
+    var listo = function () { aviso("Texto copiado. Pégalo en el grupo."); };
+    var plan = function () {
+      var ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { listo(); } else { aviso("No pude copiar. Mantén apretado el texto y elige Copiar.", true); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(texto).then(listo, plan);
+    }
+    plan();
+    return Promise.resolve();
+  }
+
+  function guardarFoto() {
+    if (!rutaFoto) { return; }
+    aviso("Preparando la foto…");
+    cargarArchivo().then(function (f) {
+      var url = URL.createObjectURL(f);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = nombreArchivo;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      aviso("Si no se guardó, mantén apretada la foto y elige Guardar imagen.");
+    }).catch(function () {
+      aviso("No pude bajar la foto. Mantén apretada la foto y elige Guardar imagen.", true);
+    });
+  }
+
+  function compartir() {
+    bCompartir.disabled = true;
+    aviso("Preparando…");
+    var datos = { text: texto };
+    var paso = rutaFoto ? cargarArchivo() : Promise.resolve(null);
+    paso.then(function (f) {
+      if (f && puedeCompartirArchivos()) { datos.files = [f]; }
+      if (!navigator.share) { throw new Error("sin-share"); }
+      return navigator.share(datos);
+    }).then(function () {
+      aviso("Listo. Elige el grupo en WhatsApp Business.");
+    }).catch(function (e) {
+      if (e && e.name === "AbortError") { aviso(""); return; }
+      aviso("No pude abrir el menú de compartir. Usa Copiar texto y Guardar foto.", true);
+      mostrarRespaldo(true);
+    }).then(function () { bCompartir.disabled = false; });
+  }
+
+  function mostrarRespaldo(esRespaldo) {
+    bCopiar.hidden = !texto;
+    bGuardar.hidden = !rutaFoto;
+    bCopiar.className = esRespaldo ? "secundario" : "discreto";
+    bGuardar.className = esRespaldo ? "secundario" : "discreto";
+  }
+
+  function iniciar() {
+    var e = leerEnlace();
+    var item = Object.prototype.hasOwnProperty.call(FOTOS, e.sku) ? FOTOS[e.sku] : null;
+    texto = e.texto;
+
+    if (item) {
+      rutaFoto = item[1];
+      nombreArchivo = nombreDeArchivo(e.sku, rutaFoto);
+      elNombre.textContent = item[0];
+      elNombre.hidden = false;
+      elImg.alt = item[0];
+      elImg.onerror = function () { aviso("No pude cargar la foto de " + e.sku + ".", true); };
+      elImg.src = encodeURI(rutaFoto);
+      elFoto.hidden = false;
+    } else if (e.sku) {
+      aviso("No tengo foto para " + e.sku.replace(/[^A-Z0-9_-]/g, "").slice(0, 20) + ". Puedes compartir solo el texto.", true);
+    } else {
+      aviso("Falta el producto en el enlace (#sku=...).", true);
+    }
+
+    if (texto) { elTexto.textContent = texto; elTexto.hidden = false; }
+
+    if (!texto && !rutaFoto) {
+      aviso("El enlace no trae producto ni texto. Pídelo de nuevo en la ronda.", true);
+      return;
+    }
+
+    /* ¿Se pueden compartir archivos en este teléfono? Se prueba con la foto ya descargada. */
+    var fin = function () {
+      if (puedeCompartirArchivos() || (!rutaFoto && navigator.share)) {
+        bCompartir.hidden = false;
+        bCompartir.textContent = rutaFoto ? "Compartir foto y texto" : "Compartir texto";
+        mostrarRespaldo(false);
+        elAyuda.textContent = "Si en WhatsApp falta el texto, usa Copiar texto y pégalo.";
+        elAyuda.hidden = false;
+      } else {
+        mostrarRespaldo(true);
+        elAyuda.textContent = "Este teléfono no comparte archivos desde aquí: guarda la foto, copia el texto y súbelos al grupo.";
+        elAyuda.hidden = false;
+      }
+    };
+    if (rutaFoto && navigator.share) {
+      cargarArchivo().then(fin, function () { mostrarRespaldo(true); fin(); });
+    } else {
+      fin();
+    }
+  }
+
+  bCompartir.addEventListener("click", compartir);
+  bCopiar.addEventListener("click", copiarTexto);
+  bGuardar.addEventListener("click", guardarFoto);
+  window.addEventListener("hashchange", function () { location.reload(); });
+  iniciar();
+})();
+</script>
+</body>
+</html>
