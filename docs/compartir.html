@@ -50,19 +50,46 @@
   .marca { font-family: var(--font-title); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.01em; }
   .lema { font-family: var(--font-quote); font-style: italic; font-size: 0.95rem; opacity: 0.85; }
 
-  .foto {
-    margin: 0 auto;
-    background: var(--rc-crema);
-    border: 1px solid rgb(196 154 74 / 0.6);
-    border-radius: 0.9rem;
-    overflow: hidden;
+  .fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+  .fotos[hidden] { display: none; }
+  .fotos.una { grid-template-columns: minmax(0, 11rem); justify-content: center; }
+  .fotos.dos { grid-template-columns: repeat(2, minmax(0, 8.5rem)); justify-content: center; }
+  .fotos .mini {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
     aspect-ratio: 1 / 1;
-    width: min(100%, 33dvh);   /* así el botón grande se ve sin bajar la pantalla */
-    min-width: 12rem;
-    margin-inline: auto;
+    overflow: hidden;
+    color: var(--rc-bosque);
+    background: var(--rc-crema);
+    border: 2px solid var(--rc-bronce);
+    border-radius: 0.7rem;
+    letter-spacing: 0;
+    text-transform: none;
   }
-  .foto img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .foto[hidden] { display: none; }
+  .fotos .mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .fotos .mini .rotulo {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 0.25rem 0.3rem;
+    color: var(--rc-crema);
+    background: rgb(23 36 30 / 0.78);
+    font: 700 0.72rem/1.1 var(--font-body);
+    text-align: center;
+  }
+  .fotos .mini .quitar {
+    position: absolute; top: 0.3rem; right: 0.3rem;
+    display: grid; place-items: center;
+    width: 1.7rem; height: 1.7rem;
+    color: var(--rc-crema);
+    background: rgb(23 36 30 / 0.82);
+    border-radius: 50%;
+    font: 900 1.05rem/1 var(--font-body);
+  }
+  .fotos .mini[aria-pressed="false"] { border-color: rgb(242 232 217 / 0.45); border-style: dashed; }
+  .fotos .mini[aria-pressed="false"] img { opacity: 0.22; filter: grayscale(1); }
+  .fotos .mini[aria-pressed="false"] .quitar { background: var(--rc-bronce); color: var(--rc-bosque); }
 
   .texto {
     margin: 0;
@@ -135,13 +162,15 @@
   <noscript><p>Esta página necesita JavaScript para armar la foto y el texto.</p></noscript>
 
   <p class="nombre" id="nombre" hidden></p>
-  <figure class="foto" id="foto" hidden><img id="img" alt="" width="700" height="700" decoding="async"></figure>
+  <div class="fotos" id="fotos" hidden></div>
+  <p class="ayuda" id="ayudafotos" hidden>Toca una foto para quitarla o ponerla de nuevo.</p>
   <p class="texto" id="texto" hidden></p>
 
   <p class="estado" id="estado" role="status" aria-live="polite"></p>
 
   <div class="acciones">
     <button type="button" class="principal" id="compartir" hidden>Compartir foto y texto</button>
+    <button type="button" class="secundario" id="principal" hidden>Solo la principal</button>
     <button type="button" class="secundario" id="copiar" hidden>Copiar texto</button>
     <button type="button" class="secundario" id="guardar" hidden>Guardar foto</button>
   </div>
@@ -152,52 +181,76 @@
 (function () {
   "use strict";
 
-  /* SKU de "Datos oficiales" (Excel Maestro) → foto principal en la web.
-     Ojo: los SKU de la web son distintos para mates y bombillones; la tabla de
-     equivalencias está en el doc "Modo web". Sin entrada = sin foto (solo texto). */
-  var FOTOS = Object.assign(Object.create(null), {
-    "MATE-001": ["Mate Camionero de algarrobo", "images/productos/nuevas/MATE-001 (1).jpg"],
-    "MATE-002": ["Mate Imperial de algarrobo", "images/productos/nuevas/MATE-002 (1).jpg"],
-    "MATE-003": ["Mate Imperial de acero inoxidable", "images/productos/nuevas/MATE-003 (1).jpg"],
-    "MATE-005": ["Mate Imperial de calabaza y cuero café", "images/productos/nuevas/MATE-005 (0).jpg"],
-    "MATE-006": ["Mate Imperial borravino", "images/productos/agosto/mates/MATE-007_PURP (0).jpg"],
-    "MATE-007": ["Mate Imperial rojizo con virola de alpaca", "images/productos/agosto/mates/MATE-006 (0).jpg"],
-    "MATE-008": ["Mate Imperial croco", "images/productos/agosto/mates/MATE-009 (0).jpg"],
-    "MATE-009": ["Mate Torpedo Cincelado Café", "images/productos/agosto/mates/MATE-008_CAF (0).jpg"],
-    "MATE-010": ["Mate Torpedo Cincelado Negro", "images/productos/agosto/mates/MATE-008_NEG (0).jpg"],
-    "MATE-011": ["Mate Imperial rojizo con virola de acero", "images/productos/agosto/mates/MATE-007_CAFE (0).jpg"],
-    "BOMB-001": ["Bombillas de acero", "images/productos/nuevas/BOMB-001 (1).png"],
-    "BOMB-002": ["Bombillón de alpaca pico recto", "images/productos/agosto/bombillones/recto (0).jpg"],
-    "BOMB-003": ["Bombillón de alpaca pico loro", "images/productos/agosto/bombillones/pico_loro (0).jpg"],
-    "BOMB-004": ["Bombillón de alpaca curvo", "images/productos/agosto/bombillones/curva (0).jpg"],
-    "MTER-001-NEG": ["Matera de cuero negra", "images/productos/nuevas/MTER-001-NEG (1).jpg"],
-    "MTER-002-VIN": ["Matera de cuero vino", "images/productos/nuevas/MTER-002-VIN (1).jpg"],
-    "MTER-003-SIML": ["Matera símil cuero", "images/productos/nuevas/MTER-003-SIML (1).jpg"],
-    "YERB-001": ["Yerba Baldo 1 kg", "images/productos/yerba-baldo.jpeg"],
-    "KIT-001": ["El Primer Rumbo", "images/productos/nuevas/KIT-001.jpg"],
-    "KIT-002": ["El Virola", "images/productos/nuevas/KIT-002.jpg"],
-    "KIT-003": ["El Compañero", "images/productos/nuevas/KIT-003.jpg"],
-    "KIT-004": ["Matera Lista", "images/productos/nuevas/KIT-004.jpg"],
-    "KIT-005": ["El Maestro", "images/productos/nuevas/KIT-005.jpg"],
-    "KIT-008": ["El Virola (sin yerba)", "images/productos/nuevas/KIT-008.jpg"],
-    "KIT-012": ["Dúo Premium", "images/productos/nuevas/KIT-012.jpg"],
-    "KIT-013": ["Kit Imperial Borravino", "images/productos/nuevas/KIT-013.jpg"],
-    "KIT-014": ["Kit Imperial Alpaca Rojizo", "images/productos/nuevas/KIT-014.jpg"],
-    "KIT-015": ["Kit Imperial Croco Negro", "images/productos/nuevas/KIT-015.jpg"],
-    "KIT-016": ["Kit Torpedo Cincelado Negro", "images/productos/nuevas/KIT-016.jpg"]
+  /* SKU de "Datos oficiales" (Excel Maestro) → hasta 3 fotos que ya están en la web:
+     principal, otro ángulo y detalle (virola, cuero o bombillón). En los kits: la foto del
+     kit más 2 del mate que trae. Los SKU de la web son distintos para mates y bombillones;
+     la tabla de equivalencias está en "Modo web" (ej. Excel MATE-006 = web MATE-007_PURP).
+     Productos con menos de 3 fotos en la web comparten las que haya. */
+  var A = "images/productos/agosto/mates/";
+  var N = "images/productos/nuevas/";
+  var B = "images/productos/agosto/bombillones/";
+
+  var MATE = {
+    m001: [N + "MATE-001 (1).jpg", N + "MATE-001 (4).jpg", N + "MATE-001 (3).jpg"],
+    m002: [N + "MATE-002 (1).jpg", N + "MATE-002 (3).jpg", N + "MATE-002 (2).jpg"],
+    m003: [N + "MATE-003 (1).jpg", N + "MATE-003 (6).jpg", N + "MATE-003 (4).jpg"],
+    m005: [N + "MATE-005 (0).jpg", N + "MATE-005 (5).jpg", N + "MATE-005 (1).jpg"],
+    borravino: [A + "MATE-007_PURP (0).jpg", A + "MATE-007_PURP (3).jpg", A + "MATE-007_PURP (2).jpg"],
+    rojizoAlpaca: [A + "MATE-006 (0).jpg", A + "MATE-006 (2).jpg", A + "MATE-006 (3).jpg"],
+    rojizoAcero: [A + "MATE-007_CAFE (0).jpg", A + "MATE-007_CAFE (2).jpg"],
+    croco: [A + "MATE-009 (0).jpg", A + "MATE-009 (3).jpg", A + "MATE-009 (2).jpg"],
+    torpedoCafe: [A + "MATE-008_CAF (0).jpg", A + "MATE-008_CAF (4).jpg", A + "MATE-008_CAF (2).jpg"],
+    torpedoNegro: [A + "MATE-008_NEG (0).jpg", A + "MATE-008_NEG (4).jpg", A + "MATE-008_NEG (2).jpg"]
+  };
+  var ROT = ["Principal", "Otro ángulo", "Detalle"];
+  var ROT_KIT = ["El kit", "El mate", "Detalle del mate"];
+
+  function suelto(nombre, fotos, rotulos) { return { n: nombre, f: fotos, r: rotulos || ROT }; }
+  function kit(nombre, fotoKit, mate) { return { n: nombre, f: [fotoKit].concat(mate.slice(1, 3)), r: ROT_KIT }; }
+
+  var PRODUCTOS = Object.assign(Object.create(null), {
+    "MATE-001": suelto("Mate Camionero de algarrobo", MATE.m001),
+    "MATE-002": suelto("Mate Imperial de algarrobo", MATE.m002),
+    "MATE-003": suelto("Mate Imperial de acero inoxidable", MATE.m003),
+    "MATE-005": suelto("Mate Imperial de calabaza y cuero café", MATE.m005),
+    "MATE-006": suelto("Mate Imperial borravino", MATE.borravino),
+    "MATE-007": suelto("Mate Imperial rojizo con virola de alpaca", MATE.rojizoAlpaca),
+    "MATE-008": suelto("Mate Imperial croco", MATE.croco),
+    "MATE-009": suelto("Mate Torpedo Cincelado Café", MATE.torpedoCafe),
+    "MATE-010": suelto("Mate Torpedo Cincelado Negro", MATE.torpedoNegro),
+    "MATE-011": suelto("Mate Imperial rojizo con virola de acero", MATE.rojizoAcero),
+    "BOMB-001": suelto("Bombillas de acero", [N + "BOMB-001 (1).png", N + "BOMB-001 (2).png", N + "BOMB-001 (3).jpg"], ["Principal", "Otra vista", "Otra vista"]),
+    "BOMB-002": suelto("Bombillón de alpaca pico recto", [B + "recto (0).jpg", B + "recto (1).jpg", B + "recto (2).jpg"]),
+    "BOMB-003": suelto("Bombillón de alpaca pico loro", [B + "pico_loro (0).jpg", B + "pico_loro (2).jpg", B + "pico_loro (3).jpg"], ["Principal", "Otro ángulo", "Otra vista"]),
+    "BOMB-004": suelto("Bombillón de alpaca curvo", [B + "curva (0).jpg", B + "curva (1).jpg", B + "curva (2).jpg"]),
+    "MTER-001-NEG": suelto("Matera de cuero negra", [N + "MTER-001-NEG (1).jpg", N + "MTER-001-NEG (3).jpg", N + "MTER-001-NEG (2).jpg"], ["Principal", "Por dentro", "Detalle"]),
+    "MTER-002-VIN": suelto("Matera de cuero vino", [N + "MTER-002-VIN (1).jpg", N + "MTER-002-VIN (2).jpg"], ["Principal", "Por dentro"]),
+    "MTER-003-SIML": suelto("Matera símil cuero", [N + "MTER-003-SIML (1).jpg", N + "MTER-003-SIML (2).jpg"], ["Principal", "Por dentro"]),
+    "YERB-001": suelto("Yerba Baldo 1 kg", ["images/productos/yerba-baldo.jpeg"]),
+    "KIT-001": kit("El Primer Rumbo", N + "KIT-001.jpg", MATE.m001),
+    "KIT-002": kit("El Virola", N + "KIT-002.jpg", MATE.m003),
+    "KIT-003": kit("El Compañero", N + "KIT-003.jpg", MATE.m003),
+    "KIT-004": kit("Matera Lista", N + "KIT-004.jpg", MATE.m001),
+    "KIT-005": kit("El Maestro", N + "KIT-005.jpg", MATE.m005),
+    "KIT-008": kit("El Virola (sin yerba)", N + "KIT-008.jpg", MATE.m003),
+    "KIT-012": kit("Dúo Premium", N + "KIT-012.jpg", MATE.m003),
+    "KIT-013": kit("Kit Imperial Borravino", N + "KIT-013.jpg", MATE.borravino),
+    "KIT-014": kit("Kit Imperial Alpaca Rojizo", N + "KIT-014.jpg", MATE.rojizoAlpaca),
+    "KIT-015": kit("Kit Imperial Croco Negro", N + "KIT-015.jpg", MATE.croco),
+    "KIT-016": kit("Kit Torpedo Cincelado Negro", N + "KIT-016.jpg", MATE.torpedoNegro)
   });
-  /* Sin foto en la web todavía: MATE-004, KIT-006, KIT-007, KIT-009, KIT-010, KIT-011. */
+  /* Sin foto en la web todavía: MATE-004, KIT-006, KIT-007, KIT-009, KIT-010, KIT-011 (solo texto). */
 
   var MAX_TEXTO = 4000;
   var $ = function (id) { return document.getElementById(id); };
-  var elNombre = $("nombre"), elFoto = $("foto"), elImg = $("img"), elTexto = $("texto");
+  var elNombre = $("nombre"), elFotos = $("fotos"), elAyudaFotos = $("ayudafotos"), elTexto = $("texto");
   var elEstado = $("estado"), elAyuda = $("ayuda");
-  var bCompartir = $("compartir"), bCopiar = $("copiar"), bGuardar = $("guardar");
+  var bCompartir = $("compartir"), bPrincipal = $("principal"), bCopiar = $("copiar"), bGuardar = $("guardar");
 
   var texto = "";
-  var archivo = null;      /* File de la foto, cuando ya se descargó */
-  var rutaFoto = "";
-  var nombreArchivo = "rumbo-corcel.jpg";
+  var sku = "";
+  var items = [];          /* { ruta, rotulo, file, on } en orden: principal, ángulo, detalle */
+  var puedeArchivos = false;
 
   function aviso(msg, esError) {
     elEstado.textContent = msg || "";
@@ -207,36 +260,87 @@
   /* Lee #sku=KIT-014&t=texto: todo se muestra como texto, nunca como HTML. */
   function leerEnlace() {
     var h = (location.hash || "").replace(/^#/, "");
-    var sku = "", t = "";
+    var s = "", t = "";
     try {
       var p = new URLSearchParams(h);
-      sku = (p.get("sku") || "").trim().toUpperCase();
+      s = (p.get("sku") || "").trim().toUpperCase();
       t = p.get("t") || "";
     } catch (e) { /* enlace mal formado */ }
     t = t.replace(/\r\n?/g, "\n").slice(0, MAX_TEXTO);
-    return { sku: sku, texto: t };
+    return { sku: s, texto: t };
   }
 
-  function nombreDeArchivo(sku, ruta) {
-    var ext = (ruta.match(/\.([a-z0-9]+)$/i) || [0, "jpg"])[1].toLowerCase();
-    return "rumbo-corcel-" + sku.toLowerCase() + "." + ext;
+  function nombreDeArchivo(i) {
+    var ext = (items[i].ruta.match(/\.([a-z0-9]+)$/i) || [0, "jpg"])[1].toLowerCase();
+    return "rumbo-corcel-" + sku.toLowerCase() + "-" + (i + 1) + "." + ext;
   }
 
-  /* Descarga la foto una vez y la deja lista como archivo. */
-  function cargarArchivo() {
-    if (archivo) { return Promise.resolve(archivo); }
-    return fetch(encodeURI(rutaFoto), { cache: "force-cache" })
+  function descargar(item, i) {
+    return fetch(encodeURI(item.ruta), { cache: "force-cache" })
       .then(function (r) { if (!r.ok) { throw new Error("foto " + r.status); } return r.blob(); })
       .then(function (blob) {
-        var tipo = blob.type || (/\.png$/i.test(rutaFoto) ? "image/png" : "image/jpeg");
-        archivo = new File([blob], nombreArchivo, { type: tipo });
-        return archivo;
-      });
+        var tipo = blob.type || (/\.png$/i.test(item.ruta) ? "image/png" : "image/jpeg");
+        item.file = new File([blob], nombreDeArchivo(i), { type: tipo });
+      })
+      .catch(function () { item.file = null; });
   }
 
-  function puedeCompartirArchivos() {
-    if (!navigator.share || !navigator.canShare || !archivo) { return false; }
-    try { return navigator.canShare({ files: [archivo] }); } catch (e) { return false; }
+  function elegidas() { return items.filter(function (it) { return it.on && it.file; }); }
+
+  function probarArchivos(files) {
+    if (!navigator.share || !navigator.canShare || !files.length) { return false; }
+    try { return navigator.canShare({ files: files }); } catch (e) { return false; }
+  }
+
+  function pintarMiniaturas() {
+    elFotos.textContent = "";
+    elFotos.className = "fotos" + (items.length === 1 ? " una" : items.length === 2 ? " dos" : "");
+    items.forEach(function (it, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mini";
+      b.setAttribute("aria-pressed", it.on ? "true" : "false");
+      b.setAttribute("aria-label", it.rotulo + (it.on ? ": se compartirá. Toca para quitarla." : ": quitada. Toca para ponerla de nuevo."));
+      var img = document.createElement("img");
+      img.src = encodeURI(it.ruta);
+      img.alt = "";
+      img.width = 700; img.height = 700;
+      img.decoding = "async";
+      var rot = document.createElement("span");
+      rot.className = "rotulo";
+      rot.textContent = it.rotulo;
+      var x = document.createElement("span");
+      x.className = "quitar";
+      x.setAttribute("aria-hidden", "true");
+      x.textContent = it.on ? "×" : "+";
+      b.appendChild(img); b.appendChild(rot); b.appendChild(x);
+      b.addEventListener("click", function () { it.on = !it.on; pintarMiniaturas(); actualizarBotones(); });
+      elFotos.appendChild(b);
+    });
+    elFotos.hidden = !items.length;
+    elAyudaFotos.hidden = items.length < 2;
+  }
+
+  function actualizarBotones() {
+    var n = elegidas().length;
+    var hayAlgo = n > 0 || !!texto;
+    bCopiar.hidden = !texto;
+    bGuardar.hidden = n === 0;
+    bGuardar.textContent = n > 1 ? "Guardar fotos" : "Guardar foto";
+    var compartible = !!navigator.share && hayAlgo && (n === 0 || puedeArchivos);
+    bCompartir.hidden = !compartible;
+    bCompartir.textContent = n === 0 ? "Compartir solo el texto" : (n === 1 ? "Compartir foto y texto" : "Compartir " + n + " fotos y texto");
+    /* "Solo la principal": por si WhatsApp separa el texto cuando van varias fotos. */
+    bPrincipal.hidden = !(compartible && items.length > 1 && items[0].file && n > 1);
+    var respaldo = !compartible;
+    bCopiar.className = respaldo ? "secundario" : "discreto";
+    bGuardar.className = respaldo ? "secundario" : "discreto";
+    if (respaldo && hayAlgo) {
+      elAyuda.textContent = "Este teléfono no comparte archivos desde aquí: guarda las fotos, copia el texto y súbelos al grupo.";
+    } else {
+      elAyuda.textContent = "Si en WhatsApp falta el texto, usa Copiar texto y pégalo.";
+    }
+    elAyuda.hidden = !hayAlgo;
   }
 
   function copiarTexto() {
@@ -263,100 +367,89 @@
     return Promise.resolve();
   }
 
-  function guardarFoto() {
-    if (!rutaFoto) { return; }
-    aviso("Preparando la foto…");
-    cargarArchivo().then(function (f) {
-      var url = URL.createObjectURL(f);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = nombreArchivo;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      aviso("Si no se guardó, mantén apretada la foto y elige Guardar imagen.");
-    }).catch(function () {
-      aviso("No pude bajar la foto. Mantén apretada la foto y elige Guardar imagen.", true);
+  function guardarFotos() {
+    var lista = elegidas();
+    if (!lista.length) { return; }
+    aviso("Guardando " + lista.length + (lista.length > 1 ? " fotos…" : " foto…"));
+    lista.forEach(function (it, k) {
+      setTimeout(function () {
+        var url = URL.createObjectURL(it.file);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = it.file.name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }, k * 500);
     });
+    setTimeout(function () {
+      aviso("Si no se guardaron, mantén apretada una foto y elige Guardar imagen.");
+    }, lista.length * 500 + 300);
   }
 
-  function compartir() {
-    bCompartir.disabled = true;
-    aviso("Preparando…");
+  function compartir(soloPrincipal) {
+    var files = soloPrincipal ? (items[0] && items[0].file ? [items[0].file] : []) : elegidas().map(function (it) { return it.file; });
     var datos = { text: texto };
-    var paso = rutaFoto ? cargarArchivo() : Promise.resolve(null);
-    paso.then(function (f) {
-      if (f && puedeCompartirArchivos()) { datos.files = [f]; }
-      if (!navigator.share) { throw new Error("sin-share"); }
-      return navigator.share(datos);
-    }).then(function () {
-      aviso("Listo. Elige el grupo en WhatsApp Business.");
+    var aviso2 = "";
+    if (files.length > 1 && !probarArchivos(files)) {
+      files = [files[0]];
+      aviso2 = "Este teléfono pasó solo la primera foto.";
+    }
+    if (files.length) { datos.files = files; }
+    bCompartir.disabled = true; bPrincipal.disabled = true;
+    aviso("Preparando…");
+    var paso;
+    try { paso = navigator.share(datos); } catch (e) { paso = Promise.reject(e); }
+    paso.then(function () {
+      aviso(aviso2 || "Listo. Elige el grupo en WhatsApp Business.");
     }).catch(function (e) {
       if (e && e.name === "AbortError") { aviso(""); return; }
-      aviso("No pude abrir el menú de compartir. Usa Copiar texto y Guardar foto.", true);
-      mostrarRespaldo(true);
-    }).then(function () { bCompartir.disabled = false; });
-  }
-
-  function mostrarRespaldo(esRespaldo) {
-    bCopiar.hidden = !texto;
-    bGuardar.hidden = !rutaFoto;
-    bCopiar.className = esRespaldo ? "secundario" : "discreto";
-    bGuardar.className = esRespaldo ? "secundario" : "discreto";
+      aviso("No pude abrir el menú de compartir. Usa Copiar texto y Guardar fotos.", true);
+      puedeArchivos = false;
+      actualizarBotones();
+    }).then(function () { bCompartir.disabled = false; bPrincipal.disabled = false; });
   }
 
   function iniciar() {
     var e = leerEnlace();
-    var item = Object.prototype.hasOwnProperty.call(FOTOS, e.sku) ? FOTOS[e.sku] : null;
+    var prod = Object.prototype.hasOwnProperty.call(PRODUCTOS, e.sku) ? PRODUCTOS[e.sku] : null;
     texto = e.texto;
+    sku = e.sku.replace(/[^A-Z0-9_-]/g, "").slice(0, 20);
 
-    if (item) {
-      rutaFoto = item[1];
-      nombreArchivo = nombreDeArchivo(e.sku, rutaFoto);
-      elNombre.textContent = item[0];
+    if (prod) {
+      elNombre.textContent = prod.n;
       elNombre.hidden = false;
-      elImg.alt = item[0];
-      elImg.onerror = function () { aviso("No pude cargar la foto de " + e.sku + ".", true); };
-      elImg.src = encodeURI(rutaFoto);
-      elFoto.hidden = false;
+      items = prod.f.map(function (ruta, i) { return { ruta: ruta, rotulo: prod.r[i] || "Foto " + (i + 1), file: null, on: true }; });
+      pintarMiniaturas();
     } else if (e.sku) {
-      aviso("No tengo foto para " + e.sku.replace(/[^A-Z0-9_-]/g, "").slice(0, 20) + ". Puedes compartir solo el texto.", true);
+      aviso("No tengo fotos para " + sku + ". Puedes compartir solo el texto.", true);
     } else {
       aviso("Falta el producto en el enlace (#sku=...).", true);
     }
 
     if (texto) { elTexto.textContent = texto; elTexto.hidden = false; }
 
-    if (!texto && !rutaFoto) {
+    if (!texto && !items.length) {
       aviso("El enlace no trae producto ni texto. Pídelo de nuevo en la ronda.", true);
       return;
     }
 
-    /* ¿Se pueden compartir archivos en este teléfono? Se prueba con la foto ya descargada. */
-    var fin = function () {
-      if (puedeCompartirArchivos() || (!rutaFoto && navigator.share)) {
-        bCompartir.hidden = false;
-        bCompartir.textContent = rutaFoto ? "Compartir foto y texto" : "Compartir texto";
-        mostrarRespaldo(false);
-        elAyuda.textContent = "Si en WhatsApp falta el texto, usa Copiar texto y pégalo.";
-        elAyuda.hidden = false;
-      } else {
-        mostrarRespaldo(true);
-        elAyuda.textContent = "Este teléfono no comparte archivos desde aquí: guarda la foto, copia el texto y súbelos al grupo.";
-        elAyuda.hidden = false;
-      }
-    };
-    if (rutaFoto && navigator.share) {
-      cargarArchivo().then(fin, function () { mostrarRespaldo(true); fin(); });
-    } else {
-      fin();
-    }
+    actualizarBotones();
+    /* Se bajan las fotos de una vez para que el botón de compartir responda al tiro. */
+    Promise.all(items.map(descargar)).then(function () {
+      items = items.filter(function (it) { return it.file; });
+      if (!items.length && !texto) { aviso("No pude bajar las fotos. Intenta de nuevo.", true); }
+      puedeArchivos = probarArchivos(items.map(function (it) { return it.file; })) || probarArchivos(items.slice(0, 1).map(function (it) { return it.file; }));
+      pintarMiniaturas();
+      actualizarBotones();
+    });
   }
 
-  bCompartir.addEventListener("click", compartir);
+  bCompartir.addEventListener("click", function () { compartir(false); });
+  bPrincipal.addEventListener("click", function () { compartir(true); });
   bCopiar.addEventListener("click", copiarTexto);
-  bGuardar.addEventListener("click", guardarFoto);
+  bGuardar.addEventListener("click", guardarFotos);
   window.addEventListener("hashchange", function () { location.reload(); });
   iniciar();
 })();
