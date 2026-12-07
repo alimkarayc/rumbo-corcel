@@ -47,8 +47,8 @@
   --rc-tinta-rgb: 14 21 18;
   --rc-estado-ok: #3f704c;
   --rc-estado-ok-rgb: 63 112 76;
-  --rc-estado-pocas: #a56c11;
-  --rc-estado-pocas-rgb: 165 108 17;
+  --rc-estado-pocas: #8a5a0b;
+  --rc-estado-pocas-rgb: 138 90 11;
   --rc-estado-agotado: #a13d32;
   --rc-estado-agotado-rgb: 161 61 50;
   --rc-error-texto: #7c2f28;
@@ -6084,4 +6084,17 @@ footer.footer:has(.rc-pie) {
 /* El pie de Quarto ya no usa la columna derecha (WhatsApp está en "Contacto"). */
 .nav-footer-right {
   display: none;
+}
+
+
+/* Encabezado fijo: reservar su alto desde el inicio para que el contenido
+   no salte cuando Quarto lo mide (CLS de Novedades). 106 px en celular, 109 px en escritorio. */
+body.nav-fixed {
+  padding-top: 106px;
+}
+
+@media (min-width: 768px) {
+  body.nav-fixed {
+    padding-top: 109px;
+  }
 }

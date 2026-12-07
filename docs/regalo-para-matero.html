@@ -362,7 +362,7 @@ ul.task-list li input[type="checkbox"] {
     display: grid;
     place-items: center;
     background: var(--rc-bosque, #22302A);
-    transition: opacity 380ms ease, visibility 380ms;
+    transition: opacity 260ms ease, visibility 260ms;
   }
   .rc-carga[hidden] { display: none; }
   .rc-carga.is-saliendo { opacity: 0; visibility: hidden; }
@@ -378,7 +378,7 @@ ul.task-list li input[type="checkbox"] {
     height: auto;
     opacity: 0;
     transform: translateY(10px) scale(0.96);
-    animation: rc-carga-logo 700ms cubic-bezier(.2,.7,.2,1) 60ms forwards;
+    animation: rc-carga-logo 420ms cubic-bezier(.2,.7,.2,1) 30ms forwards;
   }
   .rc-carga-linea {
     width: clamp(120px, 34vw, 200px);
@@ -386,7 +386,7 @@ ul.task-list li input[type="checkbox"] {
     background: var(--rc-bronce, #C49A4A);
     transform: scaleX(0);
     transform-origin: left center;
-    animation: rc-carga-linea 820ms cubic-bezier(.65,0,.35,1) 260ms forwards;
+    animation: rc-carga-linea 460ms cubic-bezier(.65,0,.35,1) 130ms forwards;
   }
   .rc-carga-frase {
     margin: 0;
@@ -397,7 +397,7 @@ ul.task-list li input[type="checkbox"] {
     letter-spacing: 0.01em;
     opacity: 0;
     transform: translateY(6px);
-    animation: rc-carga-frase 600ms ease 520ms forwards;
+    animation: rc-carga-frase 380ms ease 260ms forwards;
   }
   @keyframes rc-carga-logo { to { opacity: 1; transform: none; } }
   @keyframes rc-carga-linea { to { transform: scaleX(1); } }
@@ -425,17 +425,17 @@ ul.task-list li input[type="checkbox"] {
   function salir() {
     if (listo) { return; }
     listo = true;
-    var espera = Math.max(0, 1100 - (Date.now() - inicio));
+    var espera = Math.max(0, 700 - (Date.now() - inicio));
     setTimeout(function () {
       carga.classList.add("is-saliendo");
-      setTimeout(function () { carga.remove(); }, 420);
+      setTimeout(function () { carga.remove(); }, 300);
     }, espera);
   }
-  /* Sale apenas la página está lista (mín. 1,1 s para que se vea la animación,
-     máx. 2,2 s aunque falten imágenes). */
-  if (document.readyState === "complete") { salir(); }
-  else { window.addEventListener("load", salir); }
-  setTimeout(salir, 2200);
+  /* Sale apenas la página está lista (mín. 0,7 s para que se vea la animación,
+     máx. 1,4 s aunque la página tarde). */
+  if (document.readyState !== "loading") { salir(); }
+  else { document.addEventListener("DOMContentLoaded", salir); }
+  setTimeout(salir, 1400);
 })();
 </script>
 
@@ -553,6 +553,7 @@ ul.task-list li input[type="checkbox"] {
  "headline": "¿Qué regalarle a alguien que toma mate? Ideas por presupuesto en Chile",
  "inLanguage": "es-CL",
  "datePublished": "2026-12-04",
+ "dateModified": "2026-12-07",
  "author": {"@type": "Organization", "name": "Rumbo Corcel", "url": "https://rumbocorcel.cl/"},
  "publisher": {"@type": "Organization", "name": "Rumbo Corcel", "logo": {"@type": "ImageObject", "url": "https://rumbocorcel.cl/images/logo.png"}},
  "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-004.jpg",

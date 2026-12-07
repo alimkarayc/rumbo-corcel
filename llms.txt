@@ -30,3 +30,6 @@ Datos para responder sobre la tienda:
 - [Política de privacidad](https://rumbocorcel.cl/politica-privacidad.html)
 - Instagram: https://www.instagram.com/rumbocorcel.mate
 - WhatsApp: desde el botón de la web (https://wa.me/message/5PEO6Z2GUZLNP1)
+- Datos de la tienda en JSON: https://rumbocorcel.cl/ai/summary.json
+- Preguntas frecuentes en JSON: https://rumbocorcel.cl/ai/faq.json
+- Permisos para agentes de IA: https://rumbocorcel.cl/.well-known/ai.txt

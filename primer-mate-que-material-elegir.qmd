@@ -98,6 +98,7 @@ title-block-banner: false
  "headline": "¿Qué mate comprar si nunca has tenido uno? Calabaza, algarrobo o acero inoxidable",
  "inLanguage": "es-CL",
  "datePublished": "2026-12-04",
+ "dateModified": "2026-12-07",
  "author": {"@type": "Organization", "name": "Rumbo Corcel", "url": "https://rumbocorcel.cl/"},
  "publisher": {"@type": "Organization", "name": "Rumbo Corcel", "logo": {"@type": "ImageObject", "url": "https://rumbocorcel.cl/images/logo.png"}},
  "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-001.jpg",

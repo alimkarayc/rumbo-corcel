@@ -4,6 +4,8 @@ pagetitle: "Mates, bombillas y kits de regalo en Rancagua"
 description: "Mates de calabaza y algarrobo, bombillones de alpaca, materas de cuero, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos a todo Chile."
 page-layout: full
 title-block-banner: false
+open-graph:
+  title: "Mates, bombillas y kits de regalo en Rancagua | Rumbo Corcel"
 include-in-header:
   text: '<link rel="preload" as="image" type="image/webp" href="images/portada/hero-rumbo-corcel-760.webp" imagesrcset="images/portada/hero-rumbo-corcel-760.webp 760w, images/portada/hero-rumbo-corcel.webp 1280w" imagesizes="100vw" fetchpriority="high">'
 ---
@@ -146,7 +148,7 @@ include-in-header:
 
             <img loading="lazy" decoding="async"
               src="images/productos/agosto/mates/MATE-008_CAF (0).jpg"
-              alt="Nuevos productos de Rumbo Corcel"
+              alt="Mate Torpedo Cincelado en cuero café, con virola cincelada"
             >
 
             <span>
@@ -190,7 +192,7 @@ include-in-header:
              aria-label="Abrir comparación entre mate de calabaza y acero inoxidable">
             <img loading="lazy" decoding="async"
               src="images/novedades/calabaza-acero/portada.jpg"
-              alt="Portada Calabaza o Acero Inoxidable">
+              alt="Dos mates lado a lado, uno de calabaza y otro de acero inoxidable, con el título Calabaza o Acero Inox">
             <span>Leer publicación completa</span>
           </a>
 
@@ -226,7 +228,7 @@ include-in-header:
              aria-label="Abrir publicación sobre tomar mate por costumbre">
             <img loading="lazy" decoding="async"
               src="images/novedades/mate-costumbre/portada.jpg"
-              alt="Portada Sigues tomando mate por costumbre">
+              alt="Gráfica verde y crema con el texto: Sigues tomando mate por costumbre. Deberías hacerlo por esto.">
             <span>Leer publicación completa</span>
           </a>
 
@@ -451,7 +453,7 @@ include-in-header:
           <div class="featured-media">
             <img
               src="images/productos/agosto/bombillones/curva (0).jpg"
-              alt="Bombillón Curvo"
+              alt="Bombillón curvo con filtro de cuchara y boquilla dorada"
               loading="lazy"
             >
 
@@ -703,7 +705,7 @@ include-in-header:
 
             <img
               src="images/productos/agosto/mates/MATE-008_CAF (0).jpg"
-              alt="Mate Imperial MATE-008 color café"
+              alt="Mate imperial de cuero café con virola cincelada"
               loading="lazy"
               data-featured-variant-image
             >
