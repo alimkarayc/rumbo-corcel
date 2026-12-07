@@ -2,6 +2,7 @@
 title: "Política de Privacidad"
 description: "Conoce cómo Rumbo Corcel recopila, utiliza, protege y conserva los datos personales necesarios para gestionar compras, pagos y entregas."
 lang: es
+css: legal-pages.css
 ---
 
 ::: {.legal-page}

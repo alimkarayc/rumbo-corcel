@@ -112,7 +112,6 @@ format:
     title-block-style: none
     css: 
     - styles.css
-    - legal-pages.css
     toc: false
     smooth-scroll: true
     anchor-sections: false
