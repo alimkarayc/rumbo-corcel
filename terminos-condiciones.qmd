@@ -2,6 +2,7 @@
 title: "Términos y Condiciones"
 description: "Revisa las condiciones de compra, reserva de stock, pago, retiro, despacho y confirmación de pedidos de Rumbo Corcel."
 lang: es
+css: legal-pages.css
 ---
 
 ::: {.legal-page}

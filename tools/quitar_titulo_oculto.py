@@ -189,6 +189,24 @@ for html in docs.rglob("*.html"):
     if nuevo != texto:
         html.write_text(nuevo, encoding="utf-8")
 
+# 5) Bootstrap Icons (CSS recortado, ~1 KB): va escrito dentro de la página en
+#    vez de pedirse aparte, así se ahorra una petición que bloqueaba el dibujo.
+#    La fuente (woff2) se sigue bajando del mismo lugar, con su ruta completa.
+patron_iconos = re.compile(r'<link href="([^"]*)bootstrap-icons\.css" rel="stylesheet">')
+css_iconos = (docs / "site_libs" / "bootstrap" / "bootstrap-icons.css").read_text(encoding="utf-8")
+css_iconos = re.sub(r"/\*.*?\*/", "", css_iconos, flags=re.S)
+css_iconos = re.sub(r"\s+", " ", css_iconos).strip()
+if "RECORTADO" in (docs / "site_libs" / "bootstrap" / "bootstrap-icons.css").read_text(encoding="utf-8"):
+    for html in docs.rglob("*.html"):
+        if "site_libs" in html.parts:
+            continue
+        texto = html.read_text(encoding="utf-8")
+        m = patron_iconos.search(texto)
+        if not m:
+            continue
+        css = css_iconos.replace('url("./bootstrap-icons.woff2")', f'url("{m.group(1)}bootstrap-icons.woff2")')
+        html.write_text(texto.replace(m.group(0), f"<style>{css}</style>", 1), encoding="utf-8")
+
 # ---------------------------------------------------------------------------
 # Buscador de productos: arma docs/productos-busqueda.json desde las tarjetas
 # del catálogo ya generado (nombre, categoría, descripción, etiquetas,
