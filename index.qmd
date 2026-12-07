@@ -976,6 +976,32 @@ include-in-header:
 
 </section>
 
+<section class="rc-estrella" aria-labelledby="estrella-titulo"
+  data-rc-estrella
+  data-skus="MATE-008_NEG,MATE-008_CAF"
+  data-etiquetas='{"MATE-008_NEG":"Negro","MATE-008_CAF":"Café"}'>
+  <div class="rc-estrella-foto">
+    <img src="images/productos/agosto/mates/MATE-008_NEG (0).jpg" alt="Mate Torpedo Cincelado en cuero negro, con virola cincelada" loading="lazy" decoding="async" width="700" height="700">
+  </div>
+  <div class="rc-estrella-texto">
+    <p class="rc-estrella-etiqueta">Pieza única</p>
+    <h2 id="estrella-titulo">Mate Torpedo Cincelado</h2>
+    <p class="rc-estrella-bajada">Hay una sola pieza de cada color: una en cuero negro y una en café.</p>
+    <ul class="rc-estrella-datos">
+      <li><i class="bi bi-cup-hot" aria-hidden="true"></i> Interior de calabaza</li>
+      <li><i class="bi bi-gem" aria-hidden="true"></i> Virola cincelada</li>
+      <li><i class="bi bi-palette" aria-hidden="true"></i> Cuero negro o café</li>
+      <li><i class="bi bi-droplet" aria-hidden="true"></i> <span>Necesita curado: <a href="curar-y-cuidar-mate.html">te enseñamos paso a paso</a></span></li>
+    </ul>
+    <p class="rc-estrella-precio" data-rc-estrella-precio>$38.990</p>
+    <p class="rc-estrella-stock" data-rc-estrella-stock hidden></p>
+    <div class="rc-estrella-botones">
+      <a class="rc-estrella-cta" href="catalogo.html#producto-MATE-008_CAF">Ver la pieza</a>
+      <a class="rc-estrella-link" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20me%20interesa%20el%20Mate%20Torpedo%20Cincelado" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
 <section class="como-comprar" aria-labelledby="como-comprar-titulo">
   <div class="section-container">
     <h2 id="como-comprar-titulo">Cómo comprar</h2>

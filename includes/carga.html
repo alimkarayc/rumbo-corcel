@@ -1,0 +1,86 @@
+<!-- Pantalla de carga (solo la primera visita de la sesión, ~1 s).
+     Sin JavaScript o con "reducir movimiento" no aparece. -->
+<style>
+  .rc-carga {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: center;
+    background: var(--rc-bosque, #22302A);
+    transition: opacity 380ms ease, visibility 380ms;
+  }
+  .rc-carga[hidden] { display: none; }
+  .rc-carga.is-saliendo { opacity: 0; visibility: hidden; }
+  .rc-carga-centro {
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    padding: 2rem;
+    text-align: center;
+  }
+  .rc-carga-logo {
+    width: clamp(96px, 24vw, 132px);
+    height: auto;
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    animation: rc-carga-logo 700ms cubic-bezier(.2,.7,.2,1) 60ms forwards;
+  }
+  .rc-carga-linea {
+    width: clamp(120px, 34vw, 200px);
+    height: 1px;
+    background: var(--rc-bronce, #C49A4A);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: rc-carga-linea 820ms cubic-bezier(.65,0,.35,1) 260ms forwards;
+  }
+  .rc-carga-frase {
+    margin: 0;
+    color: var(--rc-crema, #F2E8D9);
+    font-family: var(--font-quote, "Source Serif 4", Georgia, serif);
+    font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+    font-style: italic;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: rc-carga-frase 600ms ease 520ms forwards;
+  }
+  @keyframes rc-carga-logo { to { opacity: 1; transform: none; } }
+  @keyframes rc-carga-linea { to { transform: scaleX(1); } }
+  @keyframes rc-carga-frase { to { opacity: 1; transform: none; } }
+</style>
+<div class="rc-carga" id="rc-carga" hidden aria-hidden="true">
+  <div class="rc-carga-centro">
+    <img class="rc-carga-logo" src="/images/logo-carga.webp" alt="" width="237" height="240" fetchpriority="low">
+    <span class="rc-carga-linea"></span>
+    <p class="rc-carga-frase">Está todo escrito.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var carga = document.getElementById("rc-carga");
+  try {
+    var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducir || sessionStorage.getItem("rcCargaVista")) { carga.remove(); return; }
+    sessionStorage.setItem("rcCargaVista", "1");
+  } catch (e) { carga.remove(); return; }
+  document.body.appendChild(carga); /* fuera del contenido, encima de todo */
+  carga.hidden = false;
+  var inicio = Date.now();
+  var listo = false;
+  function salir() {
+    if (listo) { return; }
+    listo = true;
+    var espera = Math.max(0, 1100 - (Date.now() - inicio));
+    setTimeout(function () {
+      carga.classList.add("is-saliendo");
+      setTimeout(function () { carga.remove(); }, 420);
+    }, espera);
+  }
+  /* Sale apenas la página está lista (mín. 1,1 s para que se vea la animación,
+     máx. 2,2 s aunque falten imágenes). */
+  if (document.readyState === "complete") { salir(); }
+  else { window.addEventListener("load", salir); }
+  setTimeout(salir, 2200);
+})();
+</script>
