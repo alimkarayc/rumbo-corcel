@@ -5620,3 +5620,468 @@ body .aa-DetachedContainer.rc-hay-productos .search-result-header-no-results {
 .catalog-card h3[tabindex="-1"]:focus {
   outline: none;
 }
+
+/* =========================================================
+   DETALLES TIPO TIENDA (6-dic, referencia herreriadyn.cl)
+   Barra de avisos, menú del catálogo con fotos,
+   producto estrella del inicio y pie ampliado.
+   ========================================================= */
+
+/* --- Barra de avisos (dentro del encabezado fijo) --- */
+.rc-avisos {
+  background: var(--rc-noche);
+  border-bottom: 1px solid rgb(var(--rc-bronce-rgb) / 0.28);
+  color: var(--rc-crema);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.rc-avisos-lista {
+  display: flex;
+  justify-content: center;
+  gap: 2.25rem;
+  margin: 0 auto;
+  padding: 0.42rem 1rem;
+  list-style: none;
+}
+
+.rc-avisos-lista li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.rc-avisos-lista .bi {
+  color: var(--rc-bronce);
+  font-size: 0.85rem;
+}
+
+/* Celular: un aviso a la vez, rotando suave. */
+@media (max-width: 767.98px) {
+  .rc-avisos-lista {
+    position: relative;
+    display: block;
+    height: 1.95rem;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .rc-avisos-lista li {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+  }
+
+  .rc-avisos-lista li:first-child {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rc-avisos-lista li {
+      animation: rc-aviso-rota 12s infinite;
+    }
+
+    .rc-avisos-lista li:nth-child(2) { animation-delay: 4s; }
+    .rc-avisos-lista li:nth-child(3) { animation-delay: 8s; }
+    .rc-avisos-lista li:first-child { opacity: 0; }
+  }
+}
+
+@keyframes rc-aviso-rota {
+  0% { opacity: 0; transform: translateY(6px); }
+  4%, 30% { opacity: 1; transform: none; }
+  34%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* --- Menú del catálogo con fotos --- */
+.rc-con-menu {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.rc-menu-catalogo-boton {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: -0.35rem;
+  padding: 0;
+  color: var(--rc-crema);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rc-menu-catalogo-boton .bi {
+  font-size: 0.8rem;
+  transition: transform 200ms ease;
+}
+
+.rc-con-menu.is-abierto .rc-menu-catalogo-boton .bi {
+  transform: rotate(180deg);
+}
+
+.rc-menu-catalogo-boton:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 2px;
+}
+
+.rc-menu-catalogo {
+  z-index: 1040;
+  padding: 1rem;
+  background: var(--rc-crema-claro);
+  border: 1px solid rgb(var(--rc-bronce-rgb) / 0.35);
+  border-radius: 14px;
+  box-shadow: 0 22px 50px rgb(var(--rc-tinta-rgb) / 0.4);
+}
+
+.rc-menu-catalogo-lista {
+  display: grid;
+  grid-template-columns: repeat(5, 132px);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rc-menu-catalogo-lista a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.4rem;
+  color: var(--rc-bosque);
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.rc-menu-catalogo-lista a:hover,
+.rc-menu-catalogo-lista a:focus-visible {
+  background: var(--rc-crema);
+}
+
+.rc-menu-catalogo-lista a:focus-visible {
+  outline: 2px solid var(--rc-bosque);
+  outline-offset: 1px;
+}
+
+.rc-menu-catalogo-lista img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 0.35rem;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.rc-mc-nombre {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.rc-mc-linea {
+  color: var(--rc-gris-calido);
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.rc-menu-catalogo-todo {
+  display: inline-block;
+  margin: 0.85rem 0 0 0.4rem;
+  color: var(--rc-bosque);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-decoration-color: var(--rc-bronce);
+  text-transform: uppercase;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 992px) {
+  .rc-menu-catalogo {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: -1rem;
+  }
+}
+
+/* En el menú del celular: grilla de 2, dentro del mismo menú. */
+@media (max-width: 991.98px) {
+  .rc-menu-catalogo {
+    flex-basis: 100%;
+    margin: 0.4rem 0 0.8rem;
+    padding: 0.75rem;
+    box-shadow: none;
+  }
+
+  .rc-menu-catalogo-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rc-menu-catalogo-lista li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .rc-menu-catalogo-lista li:last-child a {
+    grid-template-columns: 64px 1fr;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+
+  .rc-menu-catalogo-lista li:last-child img {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .rc-menu-catalogo-boton {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* --- Producto estrella del inicio --- */
+.rc-estrella {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: clamp(3rem, 7vw, 5.5rem) max(1.25rem, calc((100vw - 1120px) / 2));
+  background: var(--rc-bosque);
+  border-top: 1px solid rgb(var(--rc-bronce-rgb) / 0.25);
+}
+
+.rc-estrella-foto {
+  overflow: hidden;
+  border: 1px solid rgb(var(--rc-bronce-rgb) / 0.4);
+  border-radius: 18px;
+  background: var(--rc-crema);
+}
+
+.rc-estrella-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.rc-estrella-etiqueta {
+  margin: 0 0 0.6rem;
+  color: var(--rc-crema);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.rc-estrella h2 {
+  margin: 0 0 0.8rem;
+  padding: 0;
+  color: var(--rc-crema);
+  border: 0;
+  font-family: var(--font-title);
+  font-size: var(--rc-titulo-seccion);
+  line-height: 1.1;
+}
+
+.rc-estrella-bajada {
+  max-width: 34rem;
+  margin: 0 0 1.4rem;
+  color: rgb(var(--rc-crema-rgb) / 0.82);
+  font-family: var(--font-quote);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.rc-estrella-datos {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  color: var(--rc-crema);
+  list-style: none;
+}
+
+.rc-estrella-datos li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.rc-estrella-datos .bi {
+  color: var(--rc-bronce);
+}
+
+.rc-estrella-datos a {
+  color: var(--rc-crema);
+  text-decoration-color: var(--rc-bronce);
+  text-underline-offset: 3px;
+}
+
+.rc-estrella-precio {
+  margin: 0;
+  color: var(--rc-crema);
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.rc-estrella-stock {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0.3rem 0 0;
+  color: rgb(var(--rc-crema-rgb) / 0.78);
+  font-size: 0.88rem;
+}
+
+.rc-estrella-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.4rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.rc-estrella-cta {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  color: var(--rc-bosque);
+  background: var(--rc-crema);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.rc-estrella-cta:hover {
+  color: var(--rc-bosque);
+  background: var(--rc-hueso);
+}
+
+.rc-estrella-link {
+  color: var(--rc-crema);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--rc-bronce);
+  text-underline-offset: 4px;
+}
+
+.rc-estrella a:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+  .rc-estrella {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Pie ampliado --- */
+.rc-pie {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 2.25rem;
+  color: rgb(var(--rc-crema-rgb) / 0.82);
+  border-bottom: 1px solid rgb(var(--rc-bronce-rgb) / 0.22);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+:where(.rc-pie) p,
+:where(.rc-pie) ul {
+  margin: 0;
+}
+
+.rc-pie ul {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rc-pie-nombre {
+  color: var(--rc-crema);
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.rc-pie-frase {
+  margin: 0.15rem 0 0.7rem;
+  color: var(--rc-crema);
+  font-family: var(--font-quote);
+  font-style: italic;
+}
+
+.rc-pie-titulo {
+  margin: 0 0 0.6rem;
+  color: var(--rc-crema);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.rc-pie-col ul + .rc-pie-titulo {
+  margin-top: 1.2rem;
+}
+
+.rc-pie a {
+  color: rgb(var(--rc-crema-rgb) / 0.82);
+  text-decoration: none;
+}
+
+.rc-pie a:hover {
+  color: var(--rc-crema);
+  text-decoration: underline;
+  text-decoration-color: var(--rc-bronce);
+  text-underline-offset: 3px;
+}
+
+.rc-pie-redes .bi {
+  margin-right: 0.35rem;
+  color: var(--rc-bronce);
+}
+
+footer.footer:has(.rc-pie) {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 991.98px) {
+  .rc-pie {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rc-pie-marca {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Al abrir una categoría desde el menú, el título queda bajo la barra y los filtros. */
+[data-categoria-titulo] {
+  scroll-margin-top: 10rem;
+}
+
+/* El pie de Quarto ya no usa la columna derecha (WhatsApp está en "Contacto"). */
+.nav-footer-right {
+  display: none;
+}

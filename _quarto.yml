@@ -12,6 +12,7 @@ resources:
   - checkout.js
   - checkout.css
   - busqueda-productos.js
+  - rc-sitio.js
   - fonts/**
   - llms.txt
   - robots.txt
@@ -97,9 +98,6 @@ website:
       - text: "Preferencias de privacidad"
         href: "#preferencias-privacidad"
 
-    right:
-      - text: "WhatsApp"
-        href: "https://wa.me/message/5PEO6Z2GUZLNP1"
 
 format:
   html:
@@ -119,4 +117,5 @@ format:
     include-in-header:
       - includes/iconos.html
       - includes/analytics.html
+    include-before-body: includes/carga.html
     include-after-body: includes/after-body.html

@@ -272,10 +272,10 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="legal-pages.css">
 <meta property="og:title" content="Catálogo de mates, bombillas, materas y kits">
 <meta property="og:description" content="Mates, bombillas, materas, kits y yerba con precio y stock al día. Retiro y delivery en Rancagua, envíos a todo Chile.">
-<meta property="og:image" content="https://rumbocorcel.cl/images/productos/nuevas/MATE-001 (1).jpg">
+<meta property="og:image" content="https://rumbocorcel.cl/images/logo-carga.webp">
 <meta property="og:site_name" content="Rumbo Corcel">
 <meta property="og:locale" content="es_CL">
-<meta property="og:image:alt" content="Camionero Algarrobo">
+<meta property="og:image:alt" content="">
 <link rel="canonical" href="https://rumbocorcel.cl/catalogo.html">
 </head>
 
@@ -352,6 +352,92 @@ ul.task-list li input[type="checkbox"] {
     
 <!-- main -->
 <main class="content column-page" id="quarto-document-content">
+<!-- Pantalla de carga (solo la primera visita de la sesión, ~1 s).
+     Sin JavaScript o con "reducir movimiento" no aparece. -->
+<style>
+  .rc-carga {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: center;
+    background: var(--rc-bosque, #22302A);
+    transition: opacity 380ms ease, visibility 380ms;
+  }
+  .rc-carga[hidden] { display: none; }
+  .rc-carga.is-saliendo { opacity: 0; visibility: hidden; }
+  .rc-carga-centro {
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    padding: 2rem;
+    text-align: center;
+  }
+  .rc-carga-logo {
+    width: clamp(96px, 24vw, 132px);
+    height: auto;
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    animation: rc-carga-logo 700ms cubic-bezier(.2,.7,.2,1) 60ms forwards;
+  }
+  .rc-carga-linea {
+    width: clamp(120px, 34vw, 200px);
+    height: 1px;
+    background: var(--rc-bronce, #C49A4A);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: rc-carga-linea 820ms cubic-bezier(.65,0,.35,1) 260ms forwards;
+  }
+  .rc-carga-frase {
+    margin: 0;
+    color: var(--rc-crema, #F2E8D9);
+    font-family: var(--font-quote, "Source Serif 4", Georgia, serif);
+    font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+    font-style: italic;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: rc-carga-frase 600ms ease 520ms forwards;
+  }
+  @keyframes rc-carga-logo { to { opacity: 1; transform: none; } }
+  @keyframes rc-carga-linea { to { transform: scaleX(1); } }
+  @keyframes rc-carga-frase { to { opacity: 1; transform: none; } }
+</style>
+<div class="rc-carga" id="rc-carga" hidden="" aria-hidden="true">
+  <div class="rc-carga-centro">
+    <img class="rc-carga-logo" src="./images/logo-carga.webp" alt="" width="237" height="240" fetchpriority="low">
+    <span class="rc-carga-linea"></span>
+    <p class="rc-carga-frase">Está todo escrito.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var carga = document.getElementById("rc-carga");
+  try {
+    var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducir || sessionStorage.getItem("rcCargaVista")) { carga.remove(); return; }
+    sessionStorage.setItem("rcCargaVista", "1");
+  } catch (e) { carga.remove(); return; }
+  document.body.appendChild(carga); /* fuera del contenido, encima de todo */
+  carga.hidden = false;
+  var inicio = Date.now();
+  var listo = false;
+  function salir() {
+    if (listo) { return; }
+    listo = true;
+    var espera = Math.max(0, 1100 - (Date.now() - inicio));
+    setTimeout(function () {
+      carga.classList.add("is-saliendo");
+      setTimeout(function () { carga.remove(); }, 420);
+    }, espera);
+  }
+  /* Sale apenas la página está lista (mín. 1,1 s para que se vea la animación,
+     máx. 2,2 s aunque falten imágenes). */
+  if (document.readyState === "complete") { salir(); }
+  else { window.addEventListener("load", salir); }
+  setTimeout(salir, 2200);
+})();
+</script>
 
 <header id="title-block-header">
 
@@ -2952,6 +3038,114 @@ ul.task-list li input[type="checkbox"] {
   <i class="bi bi-whatsapp" aria-hidden="true"></i>
   <span>Escríbenos</span>
 </a>
+
+<!-- =========================================================
+     Barra de avisos, menú del catálogo con fotos y pie ampliado.
+     El HTML está aquí (lo leen Google y las IA) y rc-sitio.js
+     lo ubica: la barra arriba del menú, el panel bajo "Catálogo"
+     y el pie antes de los links legales.
+     ========================================================= -->
+<div class="rc-avisos" id="rc-avisos" role="region" aria-label="Avisos de la tienda">
+  <ul class="rc-avisos-lista">
+    <li><i class="bi bi-truck" aria-hidden="true"></i> Envíos a todo Chile</li>
+    <li><i class="bi bi-clock" aria-hidden="true"></i> Despacho dentro de 24&nbsp;h desde el pago</li>
+    <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Retiro y delivery en Rancagua</li>
+  </ul>
+</div>
+
+<div class="rc-menu-catalogo" id="rc-menu-catalogo" hidden="">
+  <ul class="rc-menu-catalogo-lista">
+    <li><a href="./catalogo.html#categoria-mates">
+      <img src="./images/productos/agosto/mates/MATE-009 (0).jpg" alt="" loading="lazy" decoding="async" width="160" height="160">
+      <span class="rc-mc-nombre">Mates</span>
+      <span class="rc-mc-linea">Calabaza, algarrobo y acero</span>
+    </a></li>
+    <li><a href="./catalogo.html#categoria-bombillas">
+      <img src="./images/productos/agosto/bombillones/curva (0).jpg" alt="" loading="lazy" decoding="async" width="160" height="160">
+      <span class="rc-mc-nombre">Bombillas</span>
+      <span class="rc-mc-linea">Acero y bombillones de alpaca</span>
+    </a></li>
+    <li><a href="./catalogo.html#categoria-materas">
+      <img src="./images/productos/nuevas/MTER-001-NEG (1).jpg" alt="" loading="lazy" decoding="async" width="160" height="160">
+      <span class="rc-mc-nombre">Materas</span>
+      <span class="rc-mc-linea">Cuero y símil cuero</span>
+    </a></li>
+    <li><a href="./catalogo.html#categoria-kits">
+      <img src="./images/productos/nuevas/KIT-001.jpg" alt="" loading="lazy" decoding="async" width="160" height="160">
+      <span class="rc-mc-nombre">Kits</span>
+      <span class="rc-mc-linea">Listos para regalar</span>
+    </a></li>
+    <li><a href="./catalogo.html#categoria-yerba">
+      <img src="./images/productos/yerba-baldo.jpeg" alt="" loading="lazy" decoding="async" width="160" height="160">
+      <span class="rc-mc-nombre">Yerba</span>
+      <span class="rc-mc-linea">Baldo 1 kg</span>
+    </a></li>
+  </ul>
+  <a class="rc-menu-catalogo-todo" href="./catalogo.html">Ver todo el catálogo</a>
+</div>
+
+<section class="rc-pie" id="rc-pie" aria-label="Información de la tienda">
+  <div class="rc-pie-marca">
+    <p class="rc-pie-nombre">Rumbo Corcel</p>
+    <p class="rc-pie-frase">Está todo escrito.</p>
+    <p class="rc-pie-texto">Mates, bombillas, materas, yerba y kits de regalo desde Rancagua.</p>
+  </div>
+  <nav class="rc-pie-col" aria-label="Tienda">
+    <p class="rc-pie-titulo">Tienda</p>
+    <ul>
+      <li><a href="./catalogo.html#categoria-mates">Mates</a></li>
+      <li><a href="./catalogo.html#categoria-bombillas">Bombillas</a></li>
+      <li><a href="./catalogo.html#categoria-materas">Materas</a></li>
+      <li><a href="./catalogo.html#categoria-kits">Kits de regalo</a></li>
+      <li><a href="./catalogo.html#categoria-yerba">Yerba</a></li>
+    </ul>
+  </nav>
+  <nav class="rc-pie-col" aria-label="Aprende">
+    <p class="rc-pie-titulo">Aprende</p>
+    <ul>
+      <li><a href="./tu-primer-mate.html">Tu primer mate</a></li>
+      <li><a href="./curar-y-cuidar-mate.html">Curar y cuidar tu mate</a></li>
+      <li><a href="./regalo-para-matero.html">Regalos para materos</a></li>
+      <li><a href="./nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+  <div class="rc-pie-col">
+    <p class="rc-pie-titulo">Entregas</p>
+    <ul>
+      <li>Retiro sin costo en Rancagua</li>
+      <li>Delivery en Rancagua y alrededores</li>
+      <li>Envío por pagar a todo Chile (Starken o Blue Express)</li>
+      <li>Despacho dentro de 24&nbsp;h desde el pago</li>
+    </ul>
+  </div>
+  <div class="rc-pie-col">
+    <p class="rc-pie-titulo">Pagos</p>
+    <ul>
+      <li>Transferencia bancaria</li>
+      <li>Efectivo al retirar o en delivery</li>
+    </ul>
+    <p class="rc-pie-titulo">Contacto</p>
+    <ul class="rc-pie-redes">
+      <li><a href="https://wa.me/message/5PEO6Z2GUZLNP1" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+      <li><a href="https://www.instagram.com/rumbocorcel.mate" target="_blank" rel="noopener"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@rumbo.corcel" target="_blank" rel="noopener"><i class="bi bi-tiktok" aria-hidden="true"></i> TikTok</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61586241693849" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</a></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+/* Ubica la barra de avisos dentro del encabezado fijo antes de que
+   Quarto mida su alto (corre antes que los scripts diferidos). */
+(function () {
+  var header = document.getElementById("quarto-header");
+  var avisos = document.getElementById("rc-avisos");
+  if (header && avisos) { header.insertBefore(avisos, header.firstChild); }
+})();
+</script>
+
+<script src="rc-sitio.js?v=20261206-040" defer="">
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
@@ -3376,13 +3570,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
     </div>
     <div class="nav-footer-right">
-      <ul class="footer-items list-unstyled">
-    <li class="nav-item">
-    <a class="nav-link" href="https://wa.me/message/5PEO6Z2GUZLNP1">
-<p>WhatsApp</p>
-</a>
-  </li>  
-</ul>
+      &nbsp;
     </div>
   </div>
 </footer>
