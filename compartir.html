@@ -148,6 +148,29 @@
   }
   .estado.error { color: var(--rc-hueso); background: var(--rc-error); padding: 0.6rem 0.8rem; border-radius: 0.6rem; }
   .ayuda { margin: 0; text-align: center; font-size: 0.85rem; opacity: 0.8; }
+  /* Modo Facebook (#red=fb) */
+  a.boton {
+    display: grid; place-items: center;
+    min-height: 3.4rem; padding: 0.8rem 1rem;
+    color: var(--rc-crema);
+    border: 2px solid rgb(242 232 217 / 0.7);
+    border-radius: 0.8rem;
+    font: 800 1.05rem/1.2 var(--font-body);
+    letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  }
+  a.boton:active { background: rgb(242 232 217 / 0.12); }
+  a.boton:focus-visible { outline: 3px solid var(--rc-bronce-claro); outline-offset: 3px; }
+  a.boton[hidden], .venta[hidden], .pasos[hidden] { display: none; }
+  .venta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .venta.una { grid-template-columns: 1fr; }
+  .venta button { min-height: 3rem; font-size: 0.9rem; }
+  .pasos {
+    margin: 0; padding: 0.8rem 1rem;
+    color: var(--rc-bosque); background: var(--rc-crema);
+    border-left: 4px solid var(--rc-bronce); border-radius: 0.6rem;
+    font-size: 0.95rem; line-height: 1.45;
+  }
+  .pasos strong { font-weight: 800; }
   .ayuda[hidden] { display: none; }
   noscript p { padding: 1rem; background: var(--rc-error); color: var(--rc-hueso); border-radius: 0.6rem; }
 </style>
@@ -171,9 +194,15 @@
   <div class="acciones">
     <button type="button" class="principal" id="compartir" hidden>Compartir foto y texto</button>
     <button type="button" class="secundario" id="principal" hidden>Solo la principal</button>
+    <div class="venta" id="venta" hidden>
+      <button type="button" class="secundario" id="copiartitulo" hidden>Copiar título</button>
+      <button type="button" class="secundario" id="copiarprecio" hidden>Copiar precio</button>
+    </div>
+    <a class="boton" id="abrirgrupo" href="#" rel="noopener noreferrer" hidden>Abrir el grupo</a>
     <button type="button" class="secundario" id="copiar" hidden>Copiar texto</button>
     <button type="button" class="secundario" id="guardar" hidden>Guardar foto</button>
   </div>
+  <p class="pasos" id="pasos" hidden><strong>En el grupo:</strong> Escribe algo → mantén apretado → Pegar → agrega las fotos → Publicar.</p>
   <p class="ayuda" id="ayuda" hidden></p>
 </main>
 
@@ -246,6 +275,9 @@
   var elNombre = $("nombre"), elFotos = $("fotos"), elAyudaFotos = $("ayudafotos"), elTexto = $("texto");
   var elEstado = $("estado"), elAyuda = $("ayuda");
   var bCompartir = $("compartir"), bPrincipal = $("principal"), bCopiar = $("copiar"), bGuardar = $("guardar");
+  var elVenta = $("venta"), bTitulo = $("copiartitulo"), bPrecio = $("copiarprecio"), aGrupo = $("abrirgrupo"), elPasos = $("pasos");
+  var esFb = false;        /* #red=fb: modo Facebook */
+  var titulo = "", precio = "";
 
   var texto = "";
   var sku = "";
@@ -260,14 +292,20 @@
   /* Lee #sku=KIT-014&t=texto: todo se muestra como texto, nunca como HTML. */
   function leerEnlace() {
     var h = (location.hash || "").replace(/^#/, "");
-    var s = "", t = "";
+    var s = "", t = "", red = "", g = "", ti = "", pr = "";
     try {
       var p = new URLSearchParams(h);
       s = (p.get("sku") || "").trim().toUpperCase();
       t = p.get("t") || "";
+      red = (p.get("red") || "").trim().toLowerCase();
+      g = (p.get("g") || "").trim();
+      ti = (p.get("titulo") || "").replace(/\s+/g, " ").trim().slice(0, 100);
+      pr = (p.get("precio") || "").replace(/[^0-9]/g, "").replace(/^0+/, "").slice(0, 9);
     } catch (e) { /* enlace mal formado */ }
     t = t.replace(/\r\n?/g, "\n").slice(0, MAX_TEXTO);
-    return { sku: s, texto: t };
+    /* ID o nombre del grupo: solo letras, números, puntos y guiones. */
+    if (!/^[A-Za-z0-9.-]{1,100}$/.test(g) || !/[A-Za-z0-9]/.test(g)) { g = ""; }
+    return { sku: s, texto: t, red: red, grupo: g, titulo: ti, precio: pr };
   }
 
   function nombreDeArchivo(i) {
@@ -322,6 +360,7 @@
   }
 
   function actualizarBotones() {
+    if (esFb) { botonesFb(); return; }
     var n = elegidas().length;
     var hayAlgo = n > 0 || !!texto;
     bCopiar.hidden = !texto;
@@ -341,6 +380,86 @@
       elAyuda.textContent = "Si en WhatsApp falta el texto, usa Copiar texto y pégalo.";
     }
     elAyuda.hidden = !hayAlgo;
+  }
+
+  /* Copia en el mismo toque, sin esperar: así el menú de compartir puede abrirse
+     después en ese mismo toque (iPhone exige que ambos salgan del mismo gesto). */
+  function copiarSincrono(valor) {
+    var ta = document.createElement("textarea");
+    ta.value = valor;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.opacity = "0";
+    ta.style.fontSize = "16px"; /* evita el zoom de iOS */
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, valor.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(valor).catch(function () {});
+      ok = true;
+    }
+    return ok;
+  }
+
+  function botonesFb() {
+    var n = elegidas().length;
+    var hayShare = !!navigator.share && n > 0 && puedeArchivos;
+    bPrincipal.hidden = true;
+    bCompartir.hidden = !(texto || n);
+    bCompartir.textContent = texto && n ? (n > 1 ? "Copiar texto y guardar fotos" : "Copiar texto y guardar foto")
+      : (texto ? "Copiar texto" : (n > 1 ? "Guardar fotos" : "Guardar foto"));
+    bCopiar.hidden = !texto;
+    bCopiar.className = "discreto";
+    bGuardar.hidden = n === 0;
+    bGuardar.className = "discreto";
+    bGuardar.textContent = hayShare ? "Descargar fotos (otra forma)" : (n > 1 ? "Guardar fotos" : "Guardar foto");
+    bTitulo.hidden = !titulo;
+    bPrecio.hidden = !precio;
+    elVenta.hidden = !(titulo || precio);
+    elVenta.className = "venta" + (titulo && precio ? "" : " una");
+    elPasos.hidden = false;
+    elAyuda.textContent = hayShare ? "En el menú que se abre, elige Guardar imágenes." : "";
+    elAyuda.hidden = !hayShare;
+  }
+
+  function accionFb() {
+    var lista = elegidas();
+    var copiado = texto ? copiarSincrono(texto) : false;
+    var files = lista.map(function (it) { return it.file; });
+    if (!files.length) {
+      aviso(copiado ? "Texto copiado. Ahora abre el grupo." : "No pude copiar. Usa Copiar texto.", !copiado);
+      return;
+    }
+    if (navigator.share && probarArchivos(files)) {
+      var paso;
+      try { paso = navigator.share({ files: files }); } catch (e) { paso = Promise.reject(e); }
+      aviso(copiado ? "Texto copiado. Elige Guardar imágenes." : "Elige Guardar imágenes.");
+      paso.then(function () {
+        aviso((copiado ? "Texto copiado y fotos guardadas." : "Fotos guardadas.") + " Ahora abre el grupo.");
+      }).catch(function (e) {
+        if (e && e.name === "AbortError") {
+          aviso(copiado ? "Texto copiado. Las fotos no se guardaron: toca de nuevo o usa Descargar fotos." : "Las fotos no se guardaron.");
+          return;
+        }
+        guardarFotos();
+      });
+    } else {
+      if (copiado) { aviso("Texto copiado."); }
+      guardarFotos();
+    }
+  }
+
+  function copiarDato(valor, rotulo) {
+    if (copiarSincrono(valor)) { aviso(rotulo + " copiado: " + valor); }
+    else { aviso("No pude copiar el " + rotulo.toLowerCase() + ".", true); }
   }
 
   function copiarTexto() {
@@ -416,6 +535,16 @@
     var prod = Object.prototype.hasOwnProperty.call(PRODUCTOS, e.sku) ? PRODUCTOS[e.sku] : null;
     texto = e.texto;
     sku = e.sku.replace(/[^A-Z0-9_-]/g, "").slice(0, 20);
+    esFb = e.red === "fb";
+    if (esFb) {
+      titulo = e.titulo;
+      precio = e.precio;
+      document.title = "Publicar en Facebook – Rumbo Corcel";
+      if (e.grupo) {
+        aGrupo.href = "https://www.facebook.com/groups/" + encodeURIComponent(e.grupo);
+        aGrupo.hidden = false;
+      }
+    }
 
     if (prod) {
       elNombre.textContent = prod.n;
@@ -446,7 +575,9 @@
     });
   }
 
-  bCompartir.addEventListener("click", function () { compartir(false); });
+  bCompartir.addEventListener("click", function () { if (esFb) { accionFb(); } else { compartir(false); } });
+  bTitulo.addEventListener("click", function () { copiarDato(titulo, "Título"); });
+  bPrecio.addEventListener("click", function () { copiarDato(precio, "Precio"); });
   bPrincipal.addEventListener("click", function () { compartir(true); });
   bCopiar.addEventListener("click", copiarTexto);
   bGuardar.addEventListener("click", guardarFotos);
