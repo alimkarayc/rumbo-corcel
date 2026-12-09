@@ -583,6 +583,20 @@ function updateStockStatus(
       enableAction(action);
     } else {
       disableAction(action);
+
+      /* Agotado con texto propio (ej. "Agotada") */
+      if (card.dataset.agotado) {
+        statusElement.textContent = card.dataset.agotado;
+        if (action) {
+          action.textContent = card.dataset.agotado;
+        }
+      }
+    }
+
+    /* Enlace a alternativas: solo visible si está agotado */
+    const alternativa = card.querySelector("[data-alternativa]");
+    if (alternativa) {
+      alternativa.hidden = available > 0;
     }
 
     card.dataset.liveStock =

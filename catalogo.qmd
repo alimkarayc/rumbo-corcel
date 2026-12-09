@@ -1861,7 +1861,7 @@ title-block-banner: false
         </div>
       </article>
 
-      <article class="catalog-card" data-category="materas" data-product-sku="MTER-003-SIML">
+      <article class="catalog-card" data-category="materas" data-product-sku="MTER-003-SIML" data-agotado="Agotada">
         <div class="catalog-media catalog-gallery" data-gallery>
           <div class="catalog-gallery-stage">
             <img class="catalog-gallery-main" src="images/productos/nuevas/MTER-003-SIML (1).jpg" alt="Matera Símil Cuero" loading="lazy">
@@ -1882,6 +1882,7 @@ title-block-banner: false
           <p class="stock-status is-loading" data-stock-status aria-live="polite">Consultando stock…</p>
           <strong class="catalog-price">$19.990</strong>
           <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="product-cta" target="_blank" rel="noopener noreferrer">Consultar</a>
+          <a href="#categoria-materas" class="product-alternativa" data-alternativa hidden>Mira las otras materas</a>
         </div>
       </article>
 
