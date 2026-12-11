@@ -482,6 +482,25 @@ ul.task-list li input[type="checkbox"] {
   (function () {
     if (Date.now() <= new Date("2026-12-26T23:59:59-03:00").getTime()) {
       document.documentElement.classList.add("navidad");
+      /* Nieve suave: 14 copos de bronce, solo si la persona no pidió menos movimiento */
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.addEventListener("DOMContentLoaded", function () {
+          var capa = document.createElement("div");
+          capa.className = "nv-nieve";
+          capa.setAttribute("aria-hidden", "true");
+          for (var i = 0; i < 14; i++) {
+            var c = document.createElement("span");
+            c.className = "nv-copo";
+            c.style.setProperty("--x", ((i * 7.3 + 3) % 100).toFixed(1) + "%");
+            c.style.setProperty("--s", (14 + (i * 5) % 14) + "px");
+            c.style.setProperty("--d", (16 + (i * 3) % 12) + "s");
+            c.style.setProperty("--r", "-" + ((i * 2.3) % 18).toFixed(1) + "s");
+            c.style.setProperty("--dx", (((i % 3) - 1) * 60) + "px");
+            capa.appendChild(c);
+          }
+          document.body.appendChild(capa);
+        });
+      }
     }
   })();
 </script>

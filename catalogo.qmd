@@ -225,8 +225,8 @@ title-block-banner: false
 
 <div class="promo-navidad" data-promo-navidad data-hasta="2026-12-22T23:59:59-03:00" role="note">
   <p>
-    <strong>Navidad con Rumbo:</strong>
-    desde $30.000 va envuelto para regalo, con etiqueta para tu dedicatoria y delivery gratis en Rancagua.
+    <strong>🎄 Navidad con Rumbo:</strong>
+    desde $30.000 va envuelto para regalo 🎁, con etiqueta para tu dedicatoria y delivery gratis en Rancagua.
     <span class="promo-plazos">Para que llegue antes de Navidad: <span data-plazo-hasta="2026-12-17T23:59:59-03:00">regiones hasta el 17-dic, </span>Rancagua hasta el 22-dic.</span>
   </p>
 </div>

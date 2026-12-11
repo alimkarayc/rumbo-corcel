@@ -6689,6 +6689,7 @@ html.navidad #quarto-header::after {
 
 /* Banner de la promo: deja sitio a las luces y suma dos brillos a los lados */
 html.navidad .promo-navidad {
+  position: relative;
   padding-top: 1.35rem;
   background-image:
     radial-gradient(circle at 4% 50%, rgb(var(--rc-bronce-claro-rgb) / 0.32) 0 5px, transparent 44px),
@@ -6729,4 +6730,37 @@ html.navidad ::selection {
     animation: none;
     opacity: 0.85;
   }
+}
+
+
+/* ---- Navidad: nieve suave (copos de bronce), banner con adornos y saludo en el pie ---- */
+.nv-nieve { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.nv-copo {
+  position: absolute; top: -40px; left: var(--x); width: var(--s); aspect-ratio: 1;
+  background: url("images/navidad/copo.svg") center / contain no-repeat; opacity: 0.4;
+  animation: nv-cae var(--d) linear var(--r) infinite;
+}
+@keyframes nv-cae {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(var(--dx), calc(100vh + 80px), 0) rotate(240deg); }
+}
+@media (prefers-reduced-motion: reduce) { .nv-nieve { display: none; } }
+
+html.navidad .promo-navidad::before,
+html.navidad .promo-navidad::after {
+  content: ""; position: absolute; top: 50%; width: 26px; aspect-ratio: 1; translate: 0 -50%;
+  background: url("images/navidad/estrella.svg") center / contain no-repeat;
+}
+html.navidad .promo-navidad::before, html.navidad .promo-navidad::after { animation: rc-brillo-estrella 3.2s ease-in-out infinite; }
+html.navidad .promo-navidad::after { animation-delay: -1.6s; }
+@keyframes rc-brillo-estrella { 0%, 100% { opacity: 0.55; transform: scale(0.75) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(30deg); } }
+@media (prefers-reduced-motion: reduce) { html.navidad .promo-navidad::before, html.navidad .promo-navidad::after { animation: none; } }
+html.navidad .promo-navidad::before { left: clamp(10px, 2vw, 32px); }
+html.navidad .promo-navidad::after { right: clamp(10px, 2vw, 32px); }
+@media (max-width: 575.98px) { html.navidad .promo-navidad::before, html.navidad .promo-navidad::after { display: none; } }
+
+html.navidad .nav-footer { flex-wrap: wrap; }
+html.navidad .nav-footer::before {
+  content: "🎄 Felices fiestas desde Rumbo 🎁";
+  flex: 0 0 100%; text-align: center; padding: 0.4rem 1rem 0.8rem; font-size: 0.95rem; color: #F2E8D9;
 }
