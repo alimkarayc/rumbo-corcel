@@ -6640,3 +6640,93 @@ body.nav-fixed {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* =========================================================
+   AMBIENTE DE NAVIDAD (11-dic-2026)
+   Lo prende includes/after-body.html con la clase html.navidad,
+   solo hasta el 26-dic-2026. Luces cálidas del bronce de marca:
+   nada de rojo ni nieve, y solo se anima la opacidad.
+   ========================================================= */
+
+html.navidad #quarto-header::before,
+html.navidad #quarto-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 22px;
+  pointer-events: none;
+  z-index: 3;
+  background-repeat: repeat-x;
+  background-size: 240px 26px;
+}
+
+/* Cable fino con las luces del primer turno */
+html.navidad #quarto-header::before {
+  background-image:
+    linear-gradient(rgb(var(--rc-bronce-rgb) / 0.5), rgb(var(--rc-bronce-rgb) / 0.5)),
+    radial-gradient(circle at 30px 13px, rgb(var(--rc-bronce-claro-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.28) 4px, transparent 11px),
+    radial-gradient(circle at 150px 11px, rgb(var(--rc-crema-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.26) 4px, transparent 10px);
+  background-position: 0 0, 0 0, 0 0;
+  background-size: 240px 1px, 240px 26px, 240px 26px;
+  animation: rc-luces 5s ease-in-out infinite alternate;
+}
+
+/* Segundo turno, a contrafase */
+html.navidad #quarto-header::after {
+  background-image:
+    radial-gradient(circle at 90px 14px, rgb(var(--rc-bronce-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-rgb) / 0.3) 4px, transparent 11px),
+    radial-gradient(circle at 210px 12px, rgb(var(--rc-bronce-claro-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.26) 4px, transparent 10px);
+  animation: rc-luces 5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes rc-luces {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+/* Banner de la promo: deja sitio a las luces y suma dos brillos a los lados */
+html.navidad .promo-navidad {
+  padding-top: 1.35rem;
+  background-image:
+    radial-gradient(circle at 4% 50%, rgb(var(--rc-bronce-claro-rgb) / 0.32) 0 5px, transparent 44px),
+    radial-gradient(circle at 96% 50%, rgb(var(--rc-bronce-claro-rgb) / 0.32) 0 5px, transparent 44px);
+}
+
+/* Pie de página: borde con brillo cálido */
+html.navidad .nav-footer {
+  box-shadow: 0 -1px 0 rgb(var(--rc-bronce-rgb) / 0.55), 0 -22px 34px -26px rgb(var(--rc-bronce-claro-rgb) / 0.5);
+}
+
+html.navidad ::selection {
+  background: rgb(var(--rc-bronce-claro-rgb) / 0.4);
+}
+
+@media (max-width: 575.98px) {
+  html.navidad #quarto-header::before,
+  html.navidad #quarto-header::after {
+    background-size: 180px 26px;
+  }
+  html.navidad #quarto-header::before {
+    background-size: 180px 1px, 180px 26px, 180px 26px;
+    background-image:
+      linear-gradient(rgb(var(--rc-bronce-rgb) / 0.5), rgb(var(--rc-bronce-rgb) / 0.5)),
+      radial-gradient(circle at 24px 13px, rgb(var(--rc-bronce-claro-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.28) 4px, transparent 11px),
+      radial-gradient(circle at 112px 11px, rgb(var(--rc-crema-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.26) 4px, transparent 10px);
+  }
+  html.navidad #quarto-header::after {
+    background-image:
+      radial-gradient(circle at 68px 14px, rgb(var(--rc-bronce-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-rgb) / 0.3) 4px, transparent 11px),
+      radial-gradient(circle at 158px 12px, rgb(var(--rc-bronce-claro-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.26) 4px, transparent 10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.navidad #quarto-header::before,
+  html.navidad #quarto-header::after {
+    animation: none;
+    opacity: 0.85;
+  }
+}
