@@ -1445,6 +1445,7 @@ title-block-banner: false
           <p>
             Bombillón artesanal de diseño curvo,
             pensado para una posición cómoda al tomar mate.
+            Alpaca: firme, plateada y hecha para durar.
           </p>
 
           <p
@@ -1609,6 +1610,7 @@ title-block-banner: false
           <p>
             Bombillón artesanal con boquilla tipo pico loro
             y terminaciones trabajadas.
+            Alpaca: firme, plateada y hecha para durar.
           </p>
 
           <p
@@ -1776,6 +1778,7 @@ title-block-banner: false
           <p>
             Bombillón artesanal de perfil recto,
             con diseño clásico y terminaciones trabajadas.
+            Alpaca: firme, plateada y hecha para durar.
           </p>
 
           <p
@@ -2789,7 +2792,7 @@ title-block-banner: false
       "name": "Rumbo Corcel"
      }
     },
-    "description": "Bombillón artesanal de diseño curvo, pensado para una posición cómoda al tomar mate."
+    "description": "Bombillón artesanal de diseño curvo, pensado para una posición cómoda al tomar mate. Alpaca: firme, plateada y hecha para durar."
    }
   },
   {
@@ -2811,7 +2814,7 @@ title-block-banner: false
       "name": "Rumbo Corcel"
      }
     },
-    "description": "Bombillón artesanal con boquilla tipo pico loro y terminaciones trabajadas."
+    "description": "Bombillón artesanal con boquilla tipo pico loro y terminaciones trabajadas. Alpaca: firme, plateada y hecha para durar."
    }
   },
   {
@@ -2833,7 +2836,7 @@ title-block-banner: false
       "name": "Rumbo Corcel"
      }
     },
-    "description": "Bombillón artesanal de perfil recto, con diseño clásico y terminaciones trabajadas."
+    "description": "Bombillón artesanal de perfil recto, con diseño clásico y terminaciones trabajadas. Alpaca: firme, plateada y hecha para durar."
    }
   },
   {
