@@ -508,3 +508,24 @@ html.navidad .h-hero::after {
   background: url("images/navidad/rama.svg") no-repeat right top / contain; pointer-events: none; z-index: -1; opacity: 0.95;
   transform-origin: 100% 0; animation: nv-mece 7.5s var(--ease-in-out) infinite alternate;
 }
+
+/* ---------- Navidad: cuenta regresiva real y aviso en la portada ---------- */
+.navidad-cuenta {
+  justify-self: start; margin: 0; padding: var(--space-xs) var(--space-md); border-radius: 999px;
+  border: var(--rule-hair) solid var(--color-accent); color: var(--color-field-ink); font-size: var(--text-md); font-weight: 700;
+  background: color-mix(in oklab, var(--color-accent) 16%, transparent);
+}
+.navidad-cuenta[hidden] { display: none; }
+html:not(.navidad) .h-navidad-aviso { display: none; }
+.h-navidad-aviso {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-md); align-items: center;
+  max-width: 34rem; padding: var(--space-sm); border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card); text-decoration: none; color: var(--color-ink);
+  background: color-mix(in oklab, var(--color-accent) 12%, transparent);
+}
+.h-navidad-aviso img { width: 72px; height: 72px; border-radius: var(--radius-card); object-fit: cover; }
+.h-navidad-aviso span { font-size: var(--text-md); line-height: 1.4; }
+.h-navidad-aviso strong { display: block; font-family: var(--font-display); font-size: var(--text-lead); }
+.h-navidad-aviso:hover strong { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
+.h-navidad-aviso:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (max-width: 40rem) { html.navidad .h-hero::after { width: 130px; } }
