@@ -6751,6 +6751,10 @@ html.navidad .promo-navidad::after {
   content: ""; position: absolute; top: 50%; width: 26px; aspect-ratio: 1; translate: 0 -50%;
   background: url("images/navidad/estrella.svg") center / contain no-repeat;
 }
+html.navidad .promo-navidad::before, html.navidad .promo-navidad::after { animation: rc-brillo-estrella 3.2s ease-in-out infinite; }
+html.navidad .promo-navidad::after { animation-delay: -1.6s; }
+@keyframes rc-brillo-estrella { 0%, 100% { opacity: 0.55; transform: scale(0.75) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(30deg); } }
+@media (prefers-reduced-motion: reduce) { html.navidad .promo-navidad::before, html.navidad .promo-navidad::after { animation: none; } }
 html.navidad .promo-navidad::before { left: clamp(10px, 2vw, 32px); }
 html.navidad .promo-navidad::after { right: clamp(10px, 2vw, 32px); }
 @media (max-width: 575.98px) { html.navidad .promo-navidad::before, html.navidad .promo-navidad::after { display: none; } }
