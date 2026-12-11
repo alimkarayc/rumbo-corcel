@@ -6098,3 +6098,22 @@ body.nav-fixed {
     padding-top: 109px;
   }
 }
+
+/* =========================================================
+   AGOTADO CON ALTERNATIVAS (9-dic)
+   Enlace que aparece solo en una tarjeta agotada.
+   ========================================================= */
+.product-alternativa {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+
+  color: var(--rc-bosque);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-decoration-color: var(--rc-bronce);
+  text-underline-offset: 3px;
+}
+
+.product-alternativa[hidden] {
+  display: none;
+}
