@@ -173,7 +173,7 @@ recortar_bootstrap()
 #    - resaltado de código (la web no muestra código) → fuera;
 #    - tippy.css y checkout.css → se cargan sin bloquear (media=print + onload).
 patron_resaltado = re.compile(r'<link href="[^"]*quarto-syntax-highlighting[^"]*\.css"[^>]*>\n?')
-patron_diferible = re.compile(r'<link (href="[^"]*(?:tippy\.css|checkout\.css[^"]*)") rel="stylesheet">|<link rel="stylesheet" (href="[^"]*checkout\.css[^"]*")>')
+patron_diferible = re.compile(r'<link (href="[^"]*(?:tippy\.css|checkout\.css[^"]*)") rel="stylesheet">|(?<!<noscript>)<link rel="stylesheet" (href="[^"]*checkout\.css[^"]*")>(?!</noscript>)')
 def diferir(m):
     href = m.group(1) or m.group(2)
     return (f'<link rel="stylesheet" {href} media="print" onload="this.media=\'all\'">'
