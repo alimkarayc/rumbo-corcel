@@ -102,7 +102,7 @@ title-block-banner: false
         <li>Llena el mate con yerba hasta un poco más de la mitad.</li>
         <li>Inclínalo para que la yerba quede hacia un lado.</li>
         <li>Pon la bombilla en el lado libre, hasta el fondo.</li>
-        <li>Echa el agua caliente (unos 70 a 80 °C) por ese mismo lado, y toma.</li>
+        <li>Echa el agua caliente por ese mismo lado, y toma. Que no hierva: a unos 70 a 80 °C no te quema.</li>
         <li>Cuando se acabe, vuelves a echar agua. En la ronda, cada uno toma el mate entero y se lo devuelve a quien lo sirve.</li>
       </ol>
     </section>
@@ -127,7 +127,7 @@ title-block-banner: false
         <div><dt>Camionero</dt><dd>Mate de boca ancha.</dd></div>
         <div><dt>Torpedo</dt><dd>Un modelo de mate de calabaza de forma más alargada.</dd></div>
         <div><dt>Bombillón</dt><dd>Una bombilla más grande, de alpaca.</dd></div>
-        <div><dt>Alpaca</dt><dd>Un metal plateado; no es plata.</dd></div>
+        <div><dt>Alpaca</dt><dd>Un metal plateado, firme y resistente (no es plata). Es el de las bombillas premium: bien cuidada, te acompaña por años.</dd></div>
         <div><dt>Ronda</dt><dd>Cuando el mate pasa de mano en mano entre varios.</dd></div>
       </dl>
     </section>
