@@ -448,8 +448,8 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="promo-navidad" data-promo-navidad="" data-hasta="2026-12-22T23:59:59-03:00" role="note">
   <p>
-    <strong>Navidad con Rumbo:</strong>
-    desde $30.000 va envuelto para regalo, con etiqueta para tu dedicatoria y delivery gratis en Rancagua.
+    <strong>🎄 Navidad con Rumbo:</strong>
+    desde $30.000 va envuelto para regalo 🎁, con etiqueta para tu dedicatoria y delivery gratis en Rancagua.
     <span class="promo-plazos">Para que llegue antes de Navidad: <span data-plazo-hasta="2026-12-17T23:59:59-03:00">regiones hasta el 17-dic, </span>Rancagua hasta el 22-dic.</span>
   </p>
 </div>
@@ -516,17 +516,22 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 <section class="navidad-seccion" id="regalos" data-hasta="2026-12-22T23:59:59-03:00" aria-labelledby="regalos-titulo">
+  <div class="navidad-adornos" aria-hidden="true">
+    <span class="nv-rama"></span>
+    <span class="nv-bola nv-b1"></span><span class="nv-bola nv-b2"></span><span class="nv-bola nv-b3"></span><span class="nv-bola nv-b4"></span><span class="nv-bola nv-b5"></span>
+    <span class="nv-estrella nv-e1"></span><span class="nv-estrella nv-e2"></span><span class="nv-estrella nv-e3"></span>
+  </div>
   <div class="container navidad-in">
 
     <div class="navidad-cabecera">
-      <h2 id="regalos-titulo">Esta Navidad<br> regala Rumbo</h2>
+      <h2 id="regalos-titulo">Esta Navidad<br> regala Rumbo <span class="navidad-emoji" aria-hidden="true">🎁</span></h2>
       <div class="navidad-promo">
         <p class="navidad-lead">En compras desde $30.000:</p>
         <ul class="navidad-lista">
-          <li>Envuelto para regalo</li>
-          <li>Etiqueta para tu dedicatoria</li>
-          <li>Delivery gratis en Rancagua</li>
-          <li>Envíos a todo Chile (por pagar)</li>
+          <li><span aria-hidden="true">🎀</span> Envuelto para regalo</li>
+          <li><span aria-hidden="true">✍️</span> Etiqueta para tu dedicatoria</li>
+          <li><span aria-hidden="true">🛵</span> Delivery gratis en Rancagua</li>
+          <li><span aria-hidden="true">📦</span> Envíos a todo Chile (por pagar)</li>
         </ul>
         <p class="navidad-plazo">Hasta el 22 de diciembre.<span data-plazo-hasta="2026-12-17T23:59:59-03:00"> Para regiones, pedidos hasta el 17.</span></p>
       </div>
@@ -1302,6 +1307,25 @@ ul.task-list li input[type="checkbox"] {
   (function () {
     if (Date.now() <= new Date("2026-12-26T23:59:59-03:00").getTime()) {
       document.documentElement.classList.add("navidad");
+      /* Nieve suave: 14 copos de bronce, solo si la persona no pidió menos movimiento */
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.addEventListener("DOMContentLoaded", function () {
+          var capa = document.createElement("div");
+          capa.className = "nv-nieve";
+          capa.setAttribute("aria-hidden", "true");
+          for (var i = 0; i < 14; i++) {
+            var c = document.createElement("span");
+            c.className = "nv-copo";
+            c.style.setProperty("--x", ((i * 7.3 + 3) % 100).toFixed(1) + "%");
+            c.style.setProperty("--s", (14 + (i * 5) % 14) + "px");
+            c.style.setProperty("--d", (16 + (i * 3) % 12) + "s");
+            c.style.setProperty("--r", "-" + ((i * 2.3) % 18).toFixed(1) + "s");
+            c.style.setProperty("--dx", (((i % 3) - 1) * 60) + "px");
+            capa.appendChild(c);
+          }
+          document.body.appendChild(capa);
+        });
+      }
     }
   })();
 </script>

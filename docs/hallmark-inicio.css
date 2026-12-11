@@ -204,11 +204,9 @@ html.navidad .h-hero::before {
   background: color-mix(in oklab, var(--color-field-ink) 7%, transparent);
   color: var(--color-field-ink); font-size: var(--text-md);
 }
-.navidad-lista li::before {
-  content: ""; position: absolute; left: var(--space-md); top: 50%;
-  width: 10px; height: 10px; transform: translateY(-50%); border-radius: 50%;
-  background: var(--color-accent);
-}
+.navidad-lista li { padding-left: var(--space-md); }
+.navidad-lista li > span { display: inline-block; width: 1.6em; }
+.navidad-emoji { font-size: 0.7em; vertical-align: 0.08em; }
 .navidad-plazo { color: var(--color-field-muted); font-size: var(--text-md); }
 .navidad-plazo::first-line { color: var(--color-field-ink); font-weight: 700; }
 
@@ -470,4 +468,38 @@ footer.footer { background: var(--color-field); color: var(--color-field-ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Navidad: adornos de la sección (ramas, bolas colgando, estrellas) ---------- */
+.navidad-seccion { padding-top: calc(var(--section-gap-s) + 56px); }
+.navidad-adornos { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.nv-rama {
+  position: absolute; top: 0; right: 0; width: clamp(170px, 24vw, 340px); aspect-ratio: 400 / 250;
+  background: url("images/navidad/rama.svg") no-repeat right top / contain;
+}
+.nv-bola {
+  position: absolute; top: 0; width: 34px; aspect-ratio: 1 / 2; background-repeat: no-repeat; background-size: contain;
+  transform-origin: 50% 0; animation: nv-balanceo 6s var(--ease-in-out) infinite alternate;
+}
+.nv-b1 { left: 8%;  height: 78px; background-image: url("images/navidad/bola-bronce.svg"); }
+.nv-b2 { left: 21%; height: 112px; background-image: url("images/navidad/bola-crema.svg"); animation-delay: -2s; }
+.nv-b3 { left: 44%; height: 64px; background-image: url("images/navidad/bola-pampa.svg"); animation-delay: -4s; }
+.nv-b4 { left: 58%; height: 96px; background-image: url("images/navidad/bola-bronce.svg"); animation-delay: -1s; }
+.nv-b5 { left: 69%; height: 70px; background-image: url("images/navidad/bola-crema.svg"); animation-delay: -3s; }
+@keyframes nv-balanceo { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+.nv-estrella { position: absolute; width: 22px; aspect-ratio: 1; background: url("images/navidad/estrella.svg") center / contain no-repeat; animation: navidad-respira 3.4s var(--ease-in-out) infinite alternate; }
+.nv-e1 { left: 3%; top: 38%; }
+.nv-e2 { right: 4%; top: 52%; width: 16px; animation-delay: -1.4s; }
+.nv-e3 { left: 47%; bottom: 5%; width: 18px; animation-delay: -2.2s; }
+@media (max-width: 40rem) {
+  .nv-b2, .nv-b5 { display: none; }
+  .nv-b1 { left: 5%; } .nv-b3 { left: 30%; } .nv-b4 { left: 52%; }
+  .nv-rama { width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { .nv-bola, .nv-estrella { animation: none; } }
+
+/* ---------- Navidad: rama en la esquina de la portada ---------- */
+html.navidad .h-hero::after {
+  content: ""; position: absolute; top: 0; right: 0; width: clamp(170px, 27vw, 400px); aspect-ratio: 400 / 250;
+  background: url("images/navidad/rama.svg") no-repeat right top / contain; pointer-events: none; z-index: -1; opacity: 0.95;
 }
