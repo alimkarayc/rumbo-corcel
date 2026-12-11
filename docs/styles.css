@@ -6117,3 +6117,220 @@ body.nav-fixed {
 .product-alternativa[hidden] {
   display: none;
 }
+
+/* =========================================================
+   MENÚ DEL CELULAR (11-dic)
+   Panel a pantalla completa bajo el encabezado, enlaces en
+   filas grandes con línea fina, categorías del catálogo como
+   lista compacta y redes en una sola fila al final.
+   ========================================================= */
+@media (max-width: 991.98px) {
+  #quarto-header .navbar-collapse.show,
+  #quarto-header .navbar-collapse.collapsing {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--rc-menu-arriba, 88px)) !important;
+    margin-inline: calc(-1 * var(--bs-navbar-padding-x, 0.5rem));
+    padding: 0.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+    overflow-x: clip;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--rc-bosque);
+    border-top: 1px solid rgb(var(--rc-crema-rgb) / 0.12);
+    transition: none;
+  }
+
+  /* Enlaces principales */
+  #quarto-header .navbar-collapse > .navbar-nav {
+    align-self: stretch;
+    width: 100%;
+    overflow: visible;
+  }
+
+  #quarto-header .navbar-collapse > .navbar-nav.me-auto {
+    max-height: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #quarto-header .navbar-collapse > .navbar-nav.me-auto > .nav-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid rgb(var(--rc-crema-rgb) / 0.12);
+  }
+
+  #quarto-header .navbar-collapse > .navbar-nav.me-auto .nav-link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0;
+    color: rgb(var(--rc-crema-rgb) / 0.86);
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  #quarto-header .navbar-collapse > .navbar-nav.me-auto .nav-link.active {
+    color: var(--rc-crema);
+    font-weight: 700;
+  }
+
+  #quarto-header .navbar-collapse > .navbar-nav.me-auto .nav-link.active .menu-text {
+    text-decoration: underline;
+    text-decoration-color: var(--rc-bronce);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+
+  #quarto-header .rc-menu-catalogo-boton {
+    width: 48px;
+    height: 48px;
+    margin-right: -0.75rem;
+    color: var(--rc-crema);
+  }
+
+  /* Categorías del catálogo: lista compacta, sin caja crema */
+  #quarto-header .rc-menu-catalogo {
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  #quarto-header .rc-menu-catalogo-lista {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  #quarto-header .rc-menu-catalogo-lista li,
+  #quarto-header .rc-menu-catalogo-lista li:last-child {
+    grid-column: auto;
+  }
+
+  #quarto-header .rc-menu-catalogo-lista a,
+  #quarto-header .rc-menu-catalogo-lista li:last-child a {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 0.875rem;
+    row-gap: 0;
+    padding: 0.5rem 0;
+    color: var(--rc-crema);
+    border-radius: 0;
+    background: none;
+  }
+
+  #quarto-header .rc-menu-catalogo-lista a:hover,
+  #quarto-header .rc-menu-catalogo-lista a:focus-visible {
+    background: rgb(var(--rc-crema-rgb) / 0.06);
+  }
+
+  #quarto-header .rc-menu-catalogo-lista img,
+  #quarto-header .rc-menu-catalogo-lista li:last-child img {
+    grid-row: 1 / span 2;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  #quarto-header .rc-mc-nombre {
+    align-self: end;
+    color: var(--rc-crema);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  #quarto-header .rc-mc-linea {
+    align-self: start;
+    color: rgb(var(--rc-crema-rgb) / 0.7);
+    font-size: 0.875rem;
+  }
+
+  #quarto-header .rc-menu-catalogo-todo {
+    margin: 0.5rem 0 0 calc(48px + 0.875rem);
+    color: var(--rc-crema);
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* Redes: una fila al final del panel */
+  #quarto-header .navbar-collapse > .navbar-nav.ms-auto {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    max-height: none;
+    margin: auto 0 0;
+    padding: 1.5rem 0 0;
+  }
+
+  #quarto-header .navbar-collapse > .navbar-nav.ms-auto::before {
+    content: "Síguenos o escríbenos";
+    flex-basis: 100%;
+    color: rgb(var(--rc-crema-rgb) / 0.7);
+    font-size: 0.875rem;
+  }
+
+  #quarto-header .navbar-collapse > .navbar-nav.ms-auto .nav-link {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    color: var(--rc-crema);
+    border: 1px solid rgb(var(--rc-crema-rgb) / 0.28);
+    border-radius: 999px;
+    font-size: 1.25rem;
+    transition: background-color 160ms ease-out, border-color 160ms ease-out;
+  }
+
+  #quarto-header .navbar-collapse > .navbar-nav.ms-auto .nav-link:hover {
+    background: rgb(var(--rc-crema-rgb) / 0.08);
+    border-color: rgb(var(--rc-crema-rgb) / 0.5);
+  }
+
+  #quarto-header .navbar-collapse > .navbar-nav.ms-auto .menu-text {
+    display: none;
+  }
+
+  #quarto-header .navbar-collapse .nav-link:focus-visible,
+  #quarto-header .rc-menu-catalogo-lista a:focus-visible {
+    outline: 2px solid var(--rc-bronce);
+    outline-offset: 2px;
+  }
+
+  #quarto-header .navbar-toggler:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* Botón del menú: se vuelve una X cuando está abierto */
+  #quarto-header .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23f2e8d9' stroke-linecap='round' stroke-width='2' d='M8 8l14 14M22 8L8 22'/%3e%3c/svg%3e");
+  }
+
+  /* Con el menú abierto: la página no se mueve y el botón de WhatsApp se esconde */
+  html:has(#navbarCollapse.show),
+  body:has(#navbarCollapse.show) {
+    overflow: hidden;
+  }
+
+  body:has(#navbarCollapse.show) .rc-wsp-flotante {
+    display: none;
+  }
+}
