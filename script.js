@@ -926,25 +926,27 @@ document.addEventListener("DOMContentLoaded", () => {
       reducedMotion.addEventListener("change", startAutoPlay);
     }
 
-    document.querySelectorAll("[data-novedad-open]").forEach((link) => {
-      link.addEventListener("click", () => {
-        const index = Number(link.dataset.homeSlideIndex);
-        if (Number.isInteger(index)) {
-          sessionStorage.setItem("rumboHomeCarouselIndex", String(index));
-        }
-
-        if (typeof window.gtag === "function") {
-          window.gtag("event", "abrir_novedad", {
-            novedad: link.getAttribute("href") || "",
-            slide: index
-          });
-        }
-      });
-    });
-
     updateCarousel(currentIndex);
     startAutoPlay();
   }
+
+  /* Novedades: medición al abrir (fuera del carrusel desde el rediseño de dic-2026) */
+  document.querySelectorAll("[data-novedad-open]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const index = Number(link.dataset.homeSlideIndex);
+      if (Number.isInteger(index)) {
+        sessionStorage.setItem("rumboHomeCarouselIndex", String(index));
+      }
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "abrir_novedad", {
+          novedad: link.getAttribute("href") || "",
+          slide: index
+        });
+      }
+    });
+  });
+
 
 
   document.querySelectorAll("[data-story-gallery]").forEach((gallery) => {

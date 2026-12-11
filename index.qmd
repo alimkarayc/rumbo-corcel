@@ -3,11 +3,12 @@ title: "Rumbo Corcel"
 pagetitle: "Mates, bombillas y kits de regalo en Rancagua"
 description: "Mates de calabaza y algarrobo, bombillones de alpaca, materas de cuero, yerba y kits de regalo. Retiro y delivery en Rancagua, envíos a todo Chile."
 page-layout: full
+css: hallmark-inicio.css
 title-block-banner: false
 open-graph:
   title: "Mates, bombillas y kits de regalo en Rancagua | Rumbo Corcel"
 include-in-header:
-  text: '<link rel="preload" as="image" type="image/webp" href="images/portada/hero-rumbo-corcel-760.webp" imagesrcset="images/portada/hero-rumbo-corcel-760.webp 760w, images/portada/hero-rumbo-corcel.webp 1280w" imagesizes="100vw" fetchpriority="high">'
+  text: '<link rel="preload" as="image" type="image/webp" href="images/productos/agosto/mates/MATE-008_NEG (0).jpg" fetchpriority="high">'
 ---
 
 ```{=html}
@@ -31,264 +32,56 @@ include-in-header:
     });
   })();
 </script>
-<section class="hero-section home-carousel" id="inicio" data-home-carousel aria-roledescription="carrusel" aria-label="Portada y novedades de Rumbo Corcel">
 
-  <div class="home-carousel-viewport">
-    <div class="home-carousel-track" data-home-carousel-track>
+<section class="h-hero" id="inicio" aria-labelledby="h-hero-titulo">
+  <div class="container h-hero-grid">
 
-      <article class="home-slide home-slide-cover" data-home-slide aria-label="1 de 4">
-
-        <div class="hero-background" aria-hidden="true"></div>
-        <div class="hero-overlay" aria-hidden="true"></div>
-
-        <div class="hero-inner">
-          <div class="hero-content">
-
-            <p class="hero-eyebrow">EN CADA CAMINO</p>
-
-            <h1>
-              Tradición matera<br>
-              con alma del sur
-            </h1>
-
-            <p class="hero-description">
-              Mates, bombillas, yerba, kits y materas para acompañar cada ritual.
-            </p>
-
-            <div class="hero-buttons">
-
-              <a href="#productos"
-                 class="button button-primary">
-                Ver los más elegidos
-              </a>
-
-              <a href="https://wa.me/message/5PEO6Z2GUZLNP1"
-                 class="button button-secondary"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                Hablar por WhatsApp
-              </a>
-
-            </div>
-
-            <div class="hero-shipping">
-              <span class="shipping-icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
-
-              <div>
-                <strong>Envíos a todo Chile</strong>
-                <small>Retiro y delivery en Rancagua, o envío por pagar a todo Chile</small>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <a href="#productos"
-           class="hero-scroll"
-           aria-label="Bajar a productos destacados">
-          <span>Descubrir</span>
-          <strong>↓</strong>
-        </a>
-
-      </article>
-
-
-      <!-- NOVEDAD · NUEVOS PRODUCTOS -->
-
-      <article
-        class="home-slide home-slide-novedad"
-        data-home-slide
-        aria-label="2 de 4"
-      >
-
-        <div class="home-novedad-inner">
-
-          <div class="home-novedad-copy">
-
-
-            <h2>
-              Nuevos mates imperiales y bombillones
-            </h2>
-
-            <p>
-              Llegaron para darle otro estilo a tu ritual.
-              Nuevos colores, diseños y piezas para elegir.
-            </p>
-
-            <div class="home-novedad-actions">
-
-              <a
-                href="catalogo.html"
-                class="button button-primary"
-                data-novedad-open
-                data-home-slide-index="1"
-              >
-                Ver nuevos productos
-              </a>
-
-              <a
-                href="catalogo.html"
-                class="home-novedad-secondary"
-              >
-                Ir al catálogo
-              </a>
-
-            </div>
-
-          </div>
-
-
-          <a
-            href="catalogo.html"
-            class="home-novedad-cover"
-            data-novedad-open
-            data-home-slide-index="1"
-            aria-label="Ver los nuevos productos de Rumbo Corcel"
-          >
-
-            <img loading="lazy" decoding="async"
-              src="images/productos/agosto/mates/MATE-008_CAF (0).jpg"
-              alt="Mate Torpedo Cincelado en cuero café, con virola cincelada"
-            >
-
-            <span>
-              Descubrir nuevos productos
-            </span>
-
-          </a>
-
-        </div>
-
-      </article>
-
-
-
-      <article class="home-slide home-slide-novedad" data-home-slide aria-label="3 de 4">
-        <div class="home-novedad-inner">
-
-          <div class="home-novedad-copy">
-            <h2>¿Calabaza o acero inoxidable?</h2>
-            <p>
-              Tradición, sabor, practicidad y limpieza. Compara ambos materiales y
-              descubre cuál se adapta mejor a tu forma de tomar mate.
-            </p>
-            <div class="home-novedad-actions">
-              <a href="novedad-calabaza-acero.html"
-                 class="button button-primary"
-                 data-novedad-open
-                 data-home-slide-index="2">
-                Ver comparación
-              </a>
-              <a href="novedades.html" class="home-novedad-secondary">
-                Ver todas las novedades
-              </a>
-            </div>
-          </div>
-
-          <a href="novedad-calabaza-acero.html"
-             class="home-novedad-cover"
-             data-novedad-open
-             data-home-slide-index="2"
-             aria-label="Abrir comparación entre mate de calabaza y acero inoxidable">
-            <img loading="lazy" decoding="async"
-              src="images/novedades/calabaza-acero/portada.jpg"
-              alt="Dos mates lado a lado, uno de calabaza y otro de acero inoxidable, con el título Calabaza o Acero Inox">
-            <span>Leer publicación completa</span>
-          </a>
-
-        </div>
-      </article>
-
-      <article class="home-slide home-slide-novedad" data-home-slide aria-label="4 de 4">
-        <div class="home-novedad-inner">
-
-          <div class="home-novedad-copy">
-            <h2>¿Sigues tomando mate por costumbre?</h2>
-            <p>
-              Hay rituales que permanecen porque se sienten bien. Descubre algunas
-              razones para seguir haciendo una pausa con tu mate.
-            </p>
-            <div class="home-novedad-actions">
-              <a href="novedad-mate-costumbre.html"
-                 class="button button-primary"
-                 data-novedad-open
-                 data-home-slide-index="3">
-                Descubrir razones
-              </a>
-              <a href="novedades.html" class="home-novedad-secondary">
-                Ver todas las novedades
-              </a>
-            </div>
-          </div>
-
-          <a href="novedad-mate-costumbre.html"
-             class="home-novedad-cover"
-             data-novedad-open
-             data-home-slide-index="3"
-             aria-label="Abrir publicación sobre tomar mate por costumbre">
-            <img loading="lazy" decoding="async"
-              src="images/novedades/mate-costumbre/portada.jpg"
-              alt="Gráfica verde y crema con el texto: Sigues tomando mate por costumbre. Deberías hacerlo por esto.">
-            <span>Leer publicación completa</span>
-          </a>
-
-        </div>
-      </article>
-
+    <div class="h-hero-texto">
+      <h1 id="h-hero-titulo">Tradición matera<br> con alma del sur</h1>
+      <p class="lead">Mates, bombillas, yerba, kits y materas para acompañar cada ritual.</p>
+      <div class="h-acciones">
+        <a href="#productos" class="h-boton h-boton-borde">Ver los más elegidos</a>
+        <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="h-link" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+      </div>
     </div>
-  </div>
 
-  <button class="home-carousel-arrow home-carousel-prev"
-          type="button"
-          aria-label="Ver elemento anterior">
-    ‹
-  </button>
-
-  <button class="home-carousel-arrow home-carousel-next"
-          type="button"
-          aria-label="Ver elemento siguiente">
-    ›
-  </button>
-
-    <div
-    class="home-carousel-dots"
-    role="group"
-    aria-label="Seleccionar contenido"
-  >
-
-    <button
-      type="button"
-      data-home-dot="0"
-      aria-label="Ver portada"
-      aria-current="true"
-    ></button>
-
-    <button
-      type="button"
-      data-home-dot="1"
-      aria-label="Ver nuevos productos"
-    ></button>
-
-    <button
-      type="button"
-      data-home-dot="2"
-      aria-label="Ver Calabaza o acero"
-    ></button>
-
-    <button
-      type="button"
-      data-home-dot="3"
-      aria-label="Ver Mate por costumbre"
-    ></button>
+    <div class="h-oferta" aria-labelledby="estrella-titulo"
+      data-rc-estrella
+      data-skus="MATE-008_NEG,MATE-008_CAF"
+      data-etiquetas='{"MATE-008_NEG":"Negro","MATE-008_CAF":"Café"}'>
+      <div class="h-oferta-fotos">
+        <figure>
+          <img src="images/productos/agosto/mates/MATE-008_NEG (0).jpg" alt="Mate Torpedo Cincelado en cuero negro, con virola cincelada" fetchpriority="high" decoding="async" width="700" height="700">
+          <figcaption>Negro</figcaption>
+        </figure>
+        <figure>
+          <img src="images/productos/agosto/mates/MATE-008_CAF (0).jpg" alt="Mate Torpedo Cincelado en cuero café, con virola cincelada" decoding="async" width="700" height="700">
+          <figcaption>Café</figcaption>
+        </figure>
+      </div>
+      <div class="h-oferta-datos">
+        <div class="h-oferta-nombre">
+          <h2 id="estrella-titulo">Mate Torpedo Cincelado</h2>
+          <p>Hay una sola pieza de cada color: una en cuero negro y una en café.</p>
+        </div>
+        <ul class="h-ficha">
+          <li>Interior de calabaza</li>
+          <li>Virola cincelada</li>
+          <li>Cuero negro o café</li>
+          <li>Necesita curado: <a href="curar-y-cuidar-mate.html">te enseñamos paso a paso</a></li>
+        </ul>
+        <div class="h-oferta-compra">
+          <p class="h-precio num" data-rc-estrella-precio>$38.990</p>
+          <p class="h-stock" data-rc-estrella-stock hidden></p>
+          <div class="h-acciones">
+            <a class="h-boton" href="catalogo.html#producto-MATE-008_CAF">Ver la pieza</a>
+            <a class="h-link" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20me%20interesa%20el%20Mate%20Torpedo%20Cincelado" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
 
   </div>
-
-  <div class="home-carousel-counter" aria-live="polite">
-    <span data-home-current>01</span>
-    <span aria-hidden="true">/</span>
-    <span>04</span>
-  </div>
-
 </section>
 
 <section class="regalos-navidad" id="regalos" data-hasta="2026-12-22T23:59:59-03:00" aria-labelledby="regalos-titulo">
@@ -341,35 +134,20 @@ include-in-header:
   })();
 </script>
 
-<section class="compra-confianza" aria-labelledby="confianza-titulo">
-  <div class="section-container">
-    <h2 id="confianza-titulo" class="confianza-titulo">Así cuidamos tu compra</h2>
-    <ul class="confianza-lista">
-      <li>
-        <span class="confianza-icono"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
-        <strong>Pagas con tu reserva lista</strong>
-        <p>Reservas en la web y confirmamos tu compra al verificar el pago. Te llega un correo con tu código de venta.</p>
-      </li>
-      <li>
-        <span class="confianza-icono"><i class="bi bi-camera" aria-hidden="true"></i></span>
-        <strong>Fotos reales, piezas únicas</strong>
-        <p>Cada producto se muestra con fotos propias. Hay una sola pieza de cada mate.</p>
-      </li>
-      <li>
-        <span class="confianza-icono"><i class="bi bi-truck" aria-hidden="true"></i></span>
-        <strong>Envíos a todo Chile</strong>
-        <p>Retiro en Rancagua, delivery en la zona o envío por pagar con número de seguimiento.</p>
-      </li>
-      <li>
-        <span class="confianza-icono"><i class="bi bi-chat-dots" aria-hidden="true"></i></span>
-        <strong>Te ayudamos a elegir</strong>
-        <p>¿Dudas con el material o el curado? Escríbenos por WhatsApp antes de comprar.</p>
-      </li>
-    </ul>
+
+<section class="h-foto" aria-labelledby="h-envios-titulo">
+  <div class="container">
+    <figure class="h-foto-marco">
+      <img src="images/portada/mesa-rumbo-corcel.webp" srcset="images/portada/mesa-rumbo-corcel-760.webp 760w, images/portada/mesa-rumbo-corcel.webp 1280w" sizes="(max-width: 60rem) 100vw, 1312px" alt="Mates de calabaza y algarrobo con sus bombillas y dos materas de cuero sobre una mesa de madera" loading="lazy" decoding="async" width="1280" height="605">
+      <figcaption class="h-foto-placa">
+        <h2 id="h-envios-titulo">Envíos a todo Chile</h2>
+        <p>Retiro y delivery en Rancagua, o envío por pagar a todo Chile.</p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="productos" class="leather-section featured-section">
+<section id="productos" class="featured-section">
 
   <div class="section-container">
 
@@ -946,24 +724,6 @@ include-in-header:
       </button>
 
     </div>
-        
-        
-        
-        
-        
-        
-        
-
-      </div>
-
-      <button
-        class="carousel-arrow carousel-arrow-right"
-        type="button"
-        aria-label="Ver productos siguientes">
-        ›
-      </button>
-
-    </div>
 
     <div class="featured-footer">
 
@@ -978,29 +738,44 @@ include-in-header:
 
 </section>
 
-<section class="rc-estrella" aria-labelledby="estrella-titulo"
-  data-rc-estrella
-  data-skus="MATE-008_NEG,MATE-008_CAF"
-  data-etiquetas='{"MATE-008_NEG":"Negro","MATE-008_CAF":"Café"}'>
-  <div class="rc-estrella-foto">
-    <img src="images/productos/agosto/mates/MATE-008_NEG (0).jpg" alt="Mate Torpedo Cincelado en cuero negro, con virola cincelada" loading="lazy" decoding="async" width="700" height="700">
-  </div>
-  <div class="rc-estrella-texto">
-    <p class="rc-estrella-etiqueta">Pieza única</p>
-    <h2 id="estrella-titulo">Mate Torpedo Cincelado</h2>
-    <p class="rc-estrella-bajada">Hay una sola pieza de cada color: una en cuero negro y una en café.</p>
-    <ul class="rc-estrella-datos">
-      <li><i class="bi bi-cup-hot" aria-hidden="true"></i> Interior de calabaza</li>
-      <li><i class="bi bi-gem" aria-hidden="true"></i> Virola cincelada</li>
-      <li><i class="bi bi-palette" aria-hidden="true"></i> Cuero negro o café</li>
-      <li><i class="bi bi-droplet" aria-hidden="true"></i> <span>Necesita curado: <a href="curar-y-cuidar-mate.html">te enseñamos paso a paso</a></span></li>
-    </ul>
-    <p class="rc-estrella-precio" data-rc-estrella-precio>$38.990</p>
-    <p class="rc-estrella-stock" data-rc-estrella-stock hidden></p>
-    <div class="rc-estrella-botones">
-      <a class="rc-estrella-cta" href="catalogo.html#producto-MATE-008_CAF">Ver la pieza</a>
-      <a class="rc-estrella-link" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20me%20interesa%20el%20Mate%20Torpedo%20Cincelado" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+<section class="h-novedades" aria-labelledby="h-novedades-titulo">
+  <div class="container h-novedades-grid">
+    <div class="h-cabeza">
+      <h2 id="h-novedades-titulo">Lo nuevo y para leer</h2>
+      <a href="novedades.html" class="h-link">Ver todas las novedades</a>
     </div>
+    <ol class="h-filas">
+      <li>
+        <a href="catalogo.html" class="h-fila" data-novedad-open data-home-slide-index="1">
+          <img loading="lazy" decoding="async" src="images/productos/agosto/mates/MATE-008_CAF (0).jpg" alt="" width="700" height="700">
+          <span class="h-fila-texto">
+            <span class="h-fila-titulo">Nuevos mates imperiales y bombillones</span>
+            <span>Llegaron para darle otro estilo a tu ritual. Nuevos colores, diseños y piezas para elegir.</span>
+          </span>
+          <span class="h-fila-accion">Ver nuevos productos</span>
+        </a>
+      </li>
+      <li>
+        <a href="novedad-calabaza-acero.html" class="h-fila" data-novedad-open data-home-slide-index="2">
+          <img loading="lazy" decoding="async" src="images/novedades/calabaza-acero/portada.jpg" alt="" width="700" height="700">
+          <span class="h-fila-texto">
+            <span class="h-fila-titulo">¿Calabaza o acero inoxidable?</span>
+            <span>Tradición, sabor, practicidad y limpieza. Compara ambos materiales y descubre cuál se adapta mejor a tu forma de tomar mate.</span>
+          </span>
+          <span class="h-fila-accion">Ver comparación</span>
+        </a>
+      </li>
+      <li>
+        <a href="novedad-mate-costumbre.html" class="h-fila" data-novedad-open data-home-slide-index="3">
+          <img loading="lazy" decoding="async" src="images/novedades/mate-costumbre/portada.jpg" alt="" width="700" height="875">
+          <span class="h-fila-texto">
+            <span class="h-fila-titulo">¿Sigues tomando mate por costumbre?</span>
+            <span>Hay rituales que permanecen porque se sienten bien. Descubre algunas razones para seguir haciendo una pausa con tu mate.</span>
+          </span>
+          <span class="h-fila-accion">Descubrir razones</span>
+        </a>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -1035,6 +810,34 @@ include-in-header:
     <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="button button-primary" target="_blank" rel="noopener noreferrer">
       Escríbenos por WhatsApp
     </a>
+  </div>
+</section>
+
+<section class="compra-confianza" aria-labelledby="confianza-titulo">
+  <div class="section-container">
+    <h2 id="confianza-titulo" class="confianza-titulo">Así cuidamos tu compra</h2>
+    <ul class="confianza-lista">
+      <li>
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <strong>Pagas con tu reserva lista</strong>
+        <p>Reservas en la web y confirmamos tu compra al verificar el pago. Te llega un correo con tu código de venta.</p>
+      </li>
+      <li>
+        <i class="bi bi-camera" aria-hidden="true"></i>
+        <strong>Fotos reales, piezas únicas</strong>
+        <p>Cada producto se muestra con fotos propias. Hay una sola pieza de cada mate.</p>
+      </li>
+      <li>
+        <i class="bi bi-truck" aria-hidden="true"></i>
+        <strong>Envíos a todo Chile</strong>
+        <p>Retiro en Rancagua, delivery en la zona o envío por pagar con número de seguimiento.</p>
+      </li>
+      <li>
+        <i class="bi bi-chat-dots" aria-hidden="true"></i>
+        <strong>Te ayudamos a elegir</strong>
+        <p>¿Dudas con el material o el curado? Escríbenos por WhatsApp antes de comprar.</p>
+      </li>
+    </ul>
   </div>
 </section>
 ```
