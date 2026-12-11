@@ -477,6 +477,10 @@ ul.task-list li input[type="checkbox"] {
         <a href="#productos" class="h-boton h-boton-borde">Ver los más elegidos</a>
         <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="h-link" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
       </div>
+      <a class="h-navidad-aviso" href="#regalos" data-hasta="2026-12-22T23:59:59-03:00">
+        <img src="images/navidad/KIT-001.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+        <span><strong>🎁 Kits para regalar esta Navidad</strong> Envueltos, con etiqueta para tu dedicatoria. Míralos aquí</span>
+      </a>
     </div>
 
     <div class="h-oferta" aria-labelledby="estrella-titulo" data-rc-estrella="" data-skus="MATE-008_NEG,MATE-008_CAF" data-etiquetas="{&quot;MATE-008_NEG&quot;:&quot;Negro&quot;,&quot;MATE-008_CAF&quot;:&quot;Café&quot;}">
@@ -533,6 +537,7 @@ ul.task-list li input[type="checkbox"] {
           <li><span aria-hidden="true">🛵</span> Delivery gratis en Rancagua</li>
           <li><span aria-hidden="true">📦</span> Envíos a todo Chile (por pagar)</li>
         </ul>
+        <p class="navidad-cuenta" data-cuenta="" hidden=""></p>
         <p class="navidad-plazo">Hasta el 22 de diciembre.<span data-plazo-hasta="2026-12-17T23:59:59-03:00"> Para regiones, pedidos hasta el 17.</span></p>
       </div>
     </div>
@@ -645,9 +650,29 @@ ul.task-list li input[type="checkbox"] {
 <script>
   (function () {
     var el = document.getElementById("regalos");
+    var aviso = document.querySelector(".h-navidad-aviso");
     if (el && Date.now() > new Date(el.dataset.hasta).getTime()) {
       el.remove();
+      if (aviso) aviso.remove();
       return;
+    }
+    /* Cuenta regresiva real: primero el plazo de regiones (17-dic), después el de Rancagua (22-dic) */
+    var cuenta = document.querySelector("[data-cuenta]");
+    if (cuenta) {
+      var plazos = [
+        ["regiones", new Date("2026-12-17T23:59:59-03:00").getTime()],
+        ["Rancagua", new Date("2026-12-22T23:59:59-03:00").getTime()]
+      ];
+      var ahora = Date.now();
+      for (var i = 0; i < plazos.length; i++) {
+        if (ahora <= plazos[i][1]) {
+          var dias = Math.ceil((plazos[i][1] - ahora) / 864e5);
+          var cuando = dias <= 1 ? "Hoy es el último día" : "Quedan " + dias + " días";
+          cuenta.textContent = "⏳ " + cuando + " para pedidos a " + plazos[i][0];
+          cuenta.hidden = false;
+          break;
+        }
+      }
     }
     document.querySelectorAll("#regalos [data-plazo-hasta]").forEach(function (span) {
       if (Date.now() > new Date(span.dataset.plazoHasta).getTime()) {
@@ -1303,30 +1328,38 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="checkout.css?v=20261205-060" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="checkout.css?v=20261205-060"></noscript>
 
 <script>
-  /* Ambiente de Navidad: se prende solo hasta el 26-dic-2026 y después se apaga. */
+  /* Temporadas del sitio. Para una fecha nueva: agrega una fila aquí y un bloque
+     "html.<clase>" en styles.css. La clase se prende sola entre "desde" y "hasta". */
   (function () {
-    if (Date.now() <= new Date("2026-12-26T23:59:59-03:00").getTime()) {
-      document.documentElement.classList.add("navidad");
-      /* Nieve suave: 14 copos de bronce, solo si la persona no pidió menos movimiento */
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var TEMPORADAS = [
+      { clase: "navidad", desde: "2026-12-01T00:00:00-03:00", hasta: "2026-12-26T23:59:59-03:00", nieve: true }
+    ];
+    var ahora = Date.now();
+    var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    TEMPORADAS.forEach(function (t) {
+      if (ahora < new Date(t.desde).getTime() || ahora > new Date(t.hasta).getTime()) return;
+      document.documentElement.classList.add(t.clase);
+      /* Nieve suave: pocos copos de bronce (menos en celular), nunca con movimiento reducido */
+      if (t.nieve && !sinMovimiento) {
         document.addEventListener("DOMContentLoaded", function () {
+          var cuantos = window.matchMedia("(max-width: 600px)").matches ? 6 : 9;
           var capa = document.createElement("div");
           capa.className = "nv-nieve";
           capa.setAttribute("aria-hidden", "true");
-          for (var i = 0; i < 14; i++) {
+          for (var i = 0; i < cuantos; i++) {
             var c = document.createElement("span");
             c.className = "nv-copo";
-            c.style.setProperty("--x", ((i * 7.3 + 3) % 100).toFixed(1) + "%");
-            c.style.setProperty("--s", (14 + (i * 5) % 14) + "px");
-            c.style.setProperty("--d", (16 + (i * 3) % 12) + "s");
-            c.style.setProperty("--r", "-" + ((i * 2.3) % 18).toFixed(1) + "s");
+            c.style.setProperty("--x", ((i * 11.3 + 5) % 100).toFixed(1) + "%");
+            c.style.setProperty("--s", (14 + (i * 5) % 12) + "px");
+            c.style.setProperty("--d", (18 + (i * 3) % 12) + "s");
+            c.style.setProperty("--r", "-" + ((i * 3.1) % 20).toFixed(1) + "s");
             c.style.setProperty("--dx", (((i % 3) - 1) * 60) + "px");
             capa.appendChild(c);
           }
           document.body.appendChild(capa);
         });
       }
-    }
+    });
   })();
 </script>
 
