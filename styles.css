@@ -6334,3 +6334,309 @@ body.nav-fixed {
     display: none;
   }
 }
+
+/* =========================================================
+   TU PRIMER MATE, VERSIÓN SIMPLE (11-dic)
+   Para quien nunca ha tomado mate y para el que ya sabe:
+   índice arriba, secciones cortas, pasos de curado plegables
+   y las palabras del mate explicadas al final.
+   ========================================================= */
+.tpm .guia-container {
+  max-width: 760px;
+}
+
+.tpm .guia-hero p {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.tpm-indice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin: 1.5rem auto 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tpm;
+}
+
+.tpm-indice li {
+  counter-increment: tpm;
+}
+
+.tpm-indice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  color: var(--rc-crema);
+  border: 1px solid rgb(var(--rc-crema-rgb) / 0.3);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+
+.tpm-indice a::before {
+  content: counter(tpm);
+  color: var(--rc-bronce);
+  font-weight: 700;
+}
+
+.tpm-indice a:hover {
+  background: rgb(var(--rc-crema-rgb) / 0.08);
+  border-color: rgb(var(--rc-crema-rgb) / 0.55);
+}
+
+.tpm-indice a:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 2px;
+}
+
+.tpm-seccion {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--rc-linea-crema);
+  scroll-margin-top: 7rem;
+}
+
+.tpm-seccion:first-child {
+  padding-top: 0;
+}
+
+.tpm .guia-container .tpm-seccion h2 {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.tpm .guia-lead {
+  margin-bottom: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.tpm-nota {
+  margin: 1.25rem 0 0;
+  color: rgb(var(--rc-bosque-rgb) / 0.8);
+}
+
+.tpm-nota a,
+.tpm-cuidado a {
+  color: var(--rc-bosque);
+  font-weight: 700;
+  text-decoration-color: var(--rc-bronce);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Lo que necesitas */
+.tpm-cosas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpm-cosas li {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+}
+
+.tpm-cosas img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  background: var(--rc-crema-oscuro);
+}
+
+.tpm-cosas strong {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+}
+
+.tpm-cosas span {
+  color: rgb(var(--rc-bosque-rgb) / 0.8);
+  line-height: 1.5;
+}
+
+/* Cuál elijo */
+.tpm-opciones {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rc-linea-crema);
+}
+
+.tpm-opciones li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rc-linea-crema);
+}
+
+.tpm-si {
+  color: var(--rc-pampa);
+  font-size: 0.9375rem;
+}
+
+.tpm-opciones strong {
+  font-family: var(--font-title);
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.tpm-opciones li > span:last-child {
+  color: rgb(var(--rc-bosque-rgb) / 0.8);
+}
+
+/* Curado: pasos plegables */
+.tpm-pasos {
+  margin-top: 0.75rem;
+  background: var(--rc-crema-claro);
+  border: 1px solid var(--rc-linea-crema);
+  border-radius: 8px;
+}
+
+.tpm-pasos summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 0 1.25rem;
+  color: var(--rc-bosque);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tpm-pasos summary::-webkit-details-marker {
+  display: none;
+}
+
+.tpm-pasos summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--rc-cuero-oscuro);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.tpm-pasos[open] summary::after {
+  content: "−";
+}
+
+.tpm-pasos summary:focus-visible {
+  outline: 2px solid var(--rc-bosque);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.tpm-pasos ol {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem 2.5rem;
+  line-height: 1.6;
+}
+
+.tpm-pasos li + li {
+  margin-top: 0.4rem;
+}
+
+/* Cómo se prepara */
+.tpm-preparar {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.tpm-preparar li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline;
+  counter-increment: paso;
+  line-height: 1.6;
+}
+
+.tpm-preparar li::before {
+  content: counter(paso);
+  color: var(--rc-bosque);
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Para que te dure */
+.tpm-cuidado {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+  line-height: 1.6;
+}
+
+.tpm-cuidado li + li {
+  margin-top: 0.5rem;
+}
+
+/* Palabras que vas a ver */
+.tpm-palabras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 1rem 0 0;
+}
+
+.tpm-palabras div {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rc-linea-crema);
+}
+
+.tpm-palabras dt {
+  font-weight: 700;
+}
+
+.tpm-palabras dd {
+  margin: 0.15rem 0 0;
+  color: rgb(var(--rc-bosque-rgb) / 0.8);
+}
+
+.tpm .guia-cta {
+  margin-top: 3rem;
+}
+
+@media (max-width: 640px) {
+  .tpm-indice {
+    justify-content: flex-start;
+  }
+
+  .tpm-cosas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tpm-cosas li {
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 1rem;
+  }
+
+  .tpm-cosas img {
+    grid-row: 1 / span 2;
+    width: 88px;
+    height: 88px;
+    margin: 0;
+  }
+
+  .tpm-palabras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
