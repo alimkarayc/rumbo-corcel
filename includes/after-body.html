@@ -1,12 +1,21 @@
 <link rel="stylesheet" href="checkout.css?v=20261205-060">
 
+<script>
+  /* Ambiente de Navidad: se prende solo hasta el 26-dic-2026 y después se apaga. */
+  (function () {
+    if (Date.now() <= new Date("2026-12-26T23:59:59-03:00").getTime()) {
+      document.documentElement.classList.add("navidad");
+    }
+  })();
+</script>
+
 <script
   src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
   defer>
 </script>
 
 <script
-  src="script.js?v=20261211-022"
+  src="script.js?v=20261211-023"
   defer>
 </script>
 

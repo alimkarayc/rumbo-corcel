@@ -579,6 +579,24 @@ function updateStockStatus(
         );
     }
 
+    /*
+     * Oferta (ej. Navidad): el "Antes" y la etiqueta solo se muestran
+     * cuando la planilla ya trae un precio menor al de referencia.
+     * Si el precio de la planilla no cambió, no se muestra nada.
+     */
+    const antesEl = card.querySelector("[data-antes]");
+    if (antesEl) {
+      const antes = Number(antesEl.dataset.antes) || 0;
+      const actual = Number(product.precio) || 0;
+      const hayRebaja = actual > 0 && antes > actual;
+      antesEl.textContent = hayRebaja
+        ? "Antes " + formatCLP.format(antes)
+        : "";
+      card.querySelectorAll("[data-oferta]").forEach((el) => {
+        el.hidden = !hayRebaja;
+      });
+    }
+
     if (available > 0) {
       enableAction(action);
     } else {
