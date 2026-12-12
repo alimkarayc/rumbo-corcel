@@ -6737,7 +6737,7 @@ html.navidad ::selection {
 .nv-nieve { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
 .nv-copo {
   position: absolute; top: -40px; left: var(--x); width: var(--s); aspect-ratio: 1;
-  background: url("images/navidad/copo.svg") center / contain no-repeat; opacity: 0.4;
+  background: url("images/navidad/copo.svg") center / contain no-repeat; opacity: 0.35;
   animation: nv-cae var(--d) linear var(--r) infinite;
 }
 @keyframes nv-cae {

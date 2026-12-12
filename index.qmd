@@ -43,6 +43,10 @@ include-in-header:
         <a href="#productos" class="h-boton h-boton-borde">Ver los más elegidos</a>
         <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="h-link" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
       </div>
+      <a class="h-navidad-aviso" href="#regalos" data-hasta="2026-12-22T23:59:59-03:00">
+        <img src="images/navidad/KIT-001.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+        <span><strong>🎁 Kits para regalar esta Navidad</strong> Envueltos, con etiqueta para tu dedicatoria. Míralos aquí</span>
+      </a>
     </div>
 
     <div class="h-oferta" aria-labelledby="estrella-titulo"
@@ -102,6 +106,7 @@ include-in-header:
           <li><span aria-hidden="true">🛵</span> Delivery gratis en Rancagua</li>
           <li><span aria-hidden="true">📦</span> Envíos a todo Chile (por pagar)</li>
         </ul>
+        <p class="navidad-cuenta" data-cuenta hidden></p>
         <p class="navidad-plazo">Hasta el 22 de diciembre.<span data-plazo-hasta="2026-12-17T23:59:59-03:00"> Para regiones, pedidos hasta el 17.</span></p>
       </div>
     </div>
@@ -214,9 +219,29 @@ include-in-header:
 <script>
   (function () {
     var el = document.getElementById("regalos");
+    var aviso = document.querySelector(".h-navidad-aviso");
     if (el && Date.now() > new Date(el.dataset.hasta).getTime()) {
       el.remove();
+      if (aviso) aviso.remove();
       return;
+    }
+    /* Cuenta regresiva real: primero el plazo de regiones (17-dic), después el de Rancagua (22-dic) */
+    var cuenta = document.querySelector("[data-cuenta]");
+    if (cuenta) {
+      var plazos = [
+        ["regiones", new Date("2026-12-17T23:59:59-03:00").getTime()],
+        ["Rancagua", new Date("2026-12-22T23:59:59-03:00").getTime()]
+      ];
+      var ahora = Date.now();
+      for (var i = 0; i < plazos.length; i++) {
+        if (ahora <= plazos[i][1]) {
+          var dias = Math.ceil((plazos[i][1] - ahora) / 864e5);
+          var cuando = dias <= 1 ? "Hoy es el último día" : "Quedan " + dias + " días";
+          cuenta.textContent = "⏳ " + cuando + " para pedidos a " + plazos[i][0];
+          cuenta.hidden = false;
+          break;
+        }
+      }
     }
     document.querySelectorAll("#regalos [data-plazo-hasta]").forEach(function (span) {
       if (Date.now() > new Date(span.dataset.plazoHasta).getTime()) {
