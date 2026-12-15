@@ -27,6 +27,9 @@
   const detalle = document.getElementById("rr-detalle");
   const botonWsp = document.getElementById("rr-wsp");
   const botonOtra = document.getElementById("rr-otra");
+  const titulo = document.getElementById("rr-tarjeta-titulo");
+  const botonCatalogo = document.getElementById("rr-catalogo");
+  const sinMovimiento = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const TEXTOS = {
     wspInvalido: "Revisa tu WhatsApp: escríbelo con sus 9 dígitos, por ejemplo 9 1234 5678.",
@@ -71,6 +74,7 @@
     casillas.textContent = "";
     for (let i = 1; i <= meta; i += 1) {
       const li = document.createElement("li");
+      li.style.setProperty("--i", String(i - 1));
       const deRegalo = conRegalo && i === 1;
       li.className =
         "rr-casilla" +
@@ -104,6 +108,34 @@
 
       casillas.appendChild(li);
     }
+    /* Las casillas marcadas aparecen una tras otra cada vez que se dibuja la tarjeta. */
+    casillas.classList.remove("rr-anima");
+    void casillas.offsetWidth;
+    casillas.classList.add("rr-anima");
+  }
+
+  /* Confeti breve en bronce, pampa y crema cuando la racha está completa. */
+  function lanzarConfeti() {
+    if (sinMovimiento()) return;
+    const viejo = tarjeta.querySelector(".rr-confeti");
+    if (viejo) viejo.remove();
+    const capa = document.createElement("div");
+    capa.className = "rr-confeti";
+    capa.setAttribute("aria-hidden", "true");
+    const colores = ["var(--rc-bronce)", "var(--rc-pampa)", "var(--rc-cuero)", "var(--rc-bosque)"];
+    for (let n = 0; n < 34; n += 1) {
+      const pieza = document.createElement("span");
+      pieza.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+      pieza.style.setProperty("--dx", (Math.random() * 80 - 40).toFixed(0) + "px");
+      pieza.style.setProperty("--r", (Math.random() * 720 - 360).toFixed(0) + "deg");
+      pieza.style.setProperty("--d", (1.8 + Math.random() * 1.4).toFixed(2) + "s");
+      pieza.style.setProperty("--t", (0.7 + Math.random() * 0.6).toFixed(2) + "s");
+      pieza.style.setProperty("--c", colores[n % colores.length]);
+      if (n % 3 === 0) pieza.className = "rr-redonda";
+      capa.appendChild(pieza);
+    }
+    tarjeta.appendChild(capa);
+    setTimeout(() => capa.remove(), 4500);
   }
 
   function mostrarTarjeta(datos, esEjemplo) {
@@ -114,9 +146,18 @@
     const faltan = meta - sellos;
 
     const nombre = typeof datos.nombre === "string" ? datos.nombre.slice(0, 30) : "";
-    saludo.textContent = esEjemplo
-      ? "Ejemplo de tarjeta"
-      : nombre ? "Hola, " + nombre + "." : "Hola.";
+    const completa = premio !== "ninguno";
+    if (esEjemplo) saludo.textContent = "Ejemplo de tarjeta";
+    else if (completa) saludo.textContent = nombre ? "¡Felicitaciones, " + nombre + "!" : "¡Felicitaciones!";
+    else saludo.textContent = nombre ? "Hola, " + nombre + "." : "Hola.";
+
+    if (completa) titulo.textContent = "¡Completaste tu racha!";
+    else if (faltan === 1) titulo.textContent = "Te falta una sola casilla";
+    else if (sellos > 0) titulo.textContent = "Vas en racha";
+    else titulo.textContent = "Tu tarjeta de racha";
+
+    tarjeta.classList.toggle("rr-completa", completa);
+    tarjeta.classList.toggle("rr-casi", !completa && faltan === 1);
 
     const casillaRegalo = datos.casillaRegalo === true;
     dibujarCasillas(sellos, meta, casillaRegalo);
@@ -124,7 +165,7 @@
     let textoWsp = "Hola Rumbo Corcel, quiero hacer un pedido";
     if (premio === "listo") {
       estado.textContent =
-        "Completaste tu racha. Tu próximo pedido lleva 1 kg de yerba mate de regalo.";
+        "Juntaste las cinco casillas. Tu próximo pedido lleva 1 kg de yerba mate de regalo, por cuenta nuestra.";
       textoWsp = "Hola Rumbo Corcel, completé mi racha y quiero hacer mi pedido con la yerba de regalo";
     } else if (premio === "en_espera") {
       const desde = fechaLarga(datos.premioDesde);
@@ -138,14 +179,18 @@
       estado.textContent =
         "Tu tarjeta está lista para empezar. Con tu próxima compra desde $10.000 marcas la primera casilla.";
     } else if (faltan === 1) {
-      estado.textContent = "Llevas " + sellos + " de " + meta + ". Te falta una compra para tu yerba de regalo.";
+      estado.textContent =
+        "Llevas " + sellos + " de " + meta + ". Con tu próxima compra desde $10.000 te llevas 1 kg de yerba mate de regalo.";
     } else {
       estado.textContent =
         "Llevas " + sellos + " de " + meta + ". Te faltan " + faltan + " compras para tu yerba de regalo.";
     }
 
     const completas = Number.isInteger(datos.rachasCompletas) ? datos.rachasCompletas : 0;
-    if (casillaRegalo && premio === "ninguno" && sellos > 0) {
+    if (premio === "listo") {
+      detalle.textContent = "Gracias por matear con nosotros. Haz tu pedido cuando quieras y la yerba va incluida.";
+      detalle.hidden = false;
+    } else if (casillaRegalo && premio === "ninguno" && sellos > 0) {
       detalle.textContent = "La primera casilla te la regalamos nosotros, por ser cliente de Rumbo Corcel.";
       detalle.hidden = false;
     } else if (completas > 0 && premio === "ninguno") {
@@ -159,15 +204,27 @@
     }
 
     botonWsp.href = linkWsp(textoWsp);
+    /* Con la racha lista, el botón principal es pedir la yerba. */
+    if (premio === "listo") {
+      botonWsp.textContent = "Pedir con mi yerba de regalo";
+      botonWsp.className = "button button-primary";
+      botonCatalogo.className = "button rr-boton-wsp";
+      botonCatalogo.parentNode.insertBefore(botonWsp, botonCatalogo);
+    } else {
+      botonWsp.textContent = "Pedir por WhatsApp";
+      botonWsp.className = "button rr-boton-wsp";
+      botonCatalogo.className = "button button-primary";
+      botonCatalogo.parentNode.insertBefore(botonCatalogo, botonWsp);
+    }
 
     consulta.hidden = true;
     tarjeta.hidden = false;
     if (!esEjemplo) {
       tarjeta.setAttribute("tabindex", "-1");
       tarjeta.focus({ preventScroll: true });
-      const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      tarjeta.scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth", block: "start" });
+      tarjeta.scrollIntoView({ behavior: sinMovimiento() ? "auto" : "smooth", block: "start" });
     }
+    if (completa) lanzarConfeti();
   }
 
   async function consultar(whatsapp, codigo) {

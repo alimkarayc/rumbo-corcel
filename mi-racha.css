@@ -283,3 +283,122 @@
   font-weight: 700;
   color: var(--rc-pampa);
 }
+
+/* Emoción (15-dic): las casillas se marcan una tras otra, la de la yerba brilla
+   y, con la racha completa, cae un confeti breve. Nada se mueve con
+   prefers-reduced-motion. */
+.rr-tarjeta {
+  position: relative;
+  overflow: hidden;
+}
+
+.rr-anima .rr-marcada .rr-marca {
+  animation: rr-marcar 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+  animation-delay: calc(var(--i, 0) * 0.16s);
+}
+
+.rr-completa .rr-anima .rr-premio.rr-marcada .rr-marca {
+  animation:
+    rr-marcar 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.35) both,
+    rr-brillo 1.5s ease-out 3;
+  animation-delay: calc(var(--i, 0) * 0.16s), calc(var(--i, 0) * 0.16s + 0.5s);
+}
+
+.rr-casi .rr-premio .rr-marca {
+  animation: rr-brillo 1.8s ease-out 1s 3;
+}
+
+@keyframes rr-marcar {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rr-brillo {
+  0% {
+    box-shadow: 0 0 0 4px rgb(var(--rc-bronce-rgb) / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgb(var(--rc-bronce-rgb) / 0);
+  }
+}
+
+.rr-tarjeta.rr-completa {
+  border: 2px solid var(--rc-bronce);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(var(--rc-bronce-rgb) / 0.16), transparent 70%),
+    var(--rc-hueso);
+}
+
+.rr-completa .rr-saludo {
+  font-size: 1.3rem;
+  color: var(--rc-cuero);
+}
+
+.rr-completa h2 {
+  font-size: clamp(1.9rem, 6vw, 2.4rem);
+}
+
+.rr-completa .rr-estado {
+  font-size: 1.2rem;
+}
+
+.rr-confeti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rr-confeti span {
+  position: absolute;
+  top: -14px;
+  left: var(--x);
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+  animation: rr-caer var(--d) cubic-bezier(0.25, 0.6, 0.4, 1) var(--t) forwards;
+}
+
+.rr-confeti span.rr-redonda {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+@keyframes rr-caer {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), 560px, 0) rotate(var(--r));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-anima .rr-marcada .rr-marca,
+  .rr-completa .rr-anima .rr-premio.rr-marcada .rr-marca,
+  .rr-casi .rr-premio .rr-marca {
+    animation: none;
+  }
+
+  .rr-confeti {
+    display: none;
+  }
+}
