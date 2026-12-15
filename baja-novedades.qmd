@@ -1,0 +1,41 @@
+---
+title: "Darte de baja"
+pagetitle: "Darte de baja de las novedades"
+description: "Deja de recibir novedades y recordatorios por correo de Rumbo Corcel."
+page-layout: full
+title-block-banner: false
+search: false
+include-in-header:
+  text: |
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="mi-racha.css?v=20261215-003">
+    <script src="baja-novedades.js?v=20261215-001"></script>
+---
+
+```{=html}
+<div class="guia-page rr">
+
+  <header class="guia-hero rr-hero">
+    <h1>Darte de baja</h1>
+    <p>Deja de recibir nuestras novedades y recordatorios por correo.</p>
+  </header>
+
+  <div class="guia-container rr-contenedor">
+
+    <section class="rr-consulta" aria-labelledby="bn-titulo">
+      <h2 id="bn-titulo">¿Dejamos de escribirte?</h2>
+      <p class="guia-lead" id="bn-texto">Si confirmas, no te enviaremos más novedades ni recordatorios. Tus compras, tus correos de confirmación y tu racha siguen igual.</p>
+
+      <button class="button button-primary" id="bn-boton" type="button">Darme de baja</button>
+
+      <p class="rr-mensaje" id="bn-mensaje" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="rr-reglas">
+      <p class="rr-nota">Si te arrepientes, marca la casilla de novedades en tu próxima compra. ¿Dudas? Escríbenos por <a href="https://wa.me/56920861795">WhatsApp</a>.</p>
+    </section>
+
+  </div>
+</div>
+```

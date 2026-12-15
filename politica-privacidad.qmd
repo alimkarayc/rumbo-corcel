@@ -8,7 +8,7 @@ css: legal-pages.css
 ::: {.legal-page}
 ::: {.legal-card}
 
-<p class="legal-updated">Última actualización: 5 de diciembre de 2026</p>
+<p class="legal-updated">Última actualización: 15 de diciembre de 2026</p>
 
 # Política de Privacidad
 
@@ -61,8 +61,9 @@ Utilizamos los datos para:
 9. Administrar el programa de fidelización.
 10. Prevenir fraude, abuso de reservas y accesos no autorizados.
 11. Cumplir obligaciones legales, tributarias, contables y de protección al consumidor.
+12. Enviarte novedades y recordatorios de tu racha por correo, solo si marcas la casilla de novedades en el checkout (viene sin marcar).
 
-Los datos entregados para una compra **no serán utilizados para publicidad sin una autorización adicional y separada**.
+Los datos entregados para una compra **no serán utilizados para publicidad sin una autorización adicional y separada**. Esa autorización es la casilla de novedades del checkout: guardamos la fecha en que la marcaste, te escribimos como máximo una vez al mes y cada correo trae un link para darte de baja. Darte de baja no cambia tus compras, tus correos de confirmación ni tu racha.
 
 ## 4. Fundamento del tratamiento
 
@@ -78,7 +79,7 @@ Tratamos los datos cuando:
 Podemos utilizar:
 
 - **Google Sheets y Google Apps Script:** inventario, reservas, pedidos y automatizaciones.
-- **Gmail:** comunicaciones relacionadas con pedidos.
+- **Gmail:** comunicaciones relacionadas con pedidos y, si lo autorizas, novedades.
 - **GitHub Pages:** alojamiento del sitio.
 - **Cloudflare:** DNS, HTTPS y seguridad.
 - **Blue Express:** despacho y seguimiento cuando la persona elige envío.
@@ -98,6 +99,7 @@ Aplicamos los siguientes criterios:
 - **Reservas vencidas o no pagadas:** hasta 90 días.
 - **Pedidos confirmados, pagos y antecedentes tributarios o contables:** hasta 6 años o por más tiempo si una obligación legal o controversia lo exige.
 - **Programa de fidelización:** mientras la relación se mantenga activa o hasta que la persona solicite su eliminación, salvo datos que deban conservarse por ley.
+- **Autorización para recibir novedades:** mientras siga vigente; si te das de baja, guardamos solo la fecha de alta y de baja para respetar tu decisión.
 - **Consultas y mensajes:** hasta 24 meses desde la última comunicación, salvo que estén asociados a una compra o reclamo pendiente.
 - **Registros técnicos y de seguridad:** por el plazo necesario para investigar incidentes y según las políticas de los proveedores.
 
