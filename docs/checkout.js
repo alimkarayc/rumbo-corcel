@@ -620,13 +620,21 @@ function prepararPersonalizacionesParaEnvio_(item) {
         event.preventDefault();
         event.stopImmediatePropagation();
 
-        const activeReservation = loadActiveReservation();
+        let activeReservation = loadActiveReservation();
+
+        /* Una transferencia ya informada no debe impedir una compra nueva:
+           si la persona agregó productos, empieza un pedido nuevo. */
+        if (
+          activeReservation &&
+          esPagoInformado_(activeReservation) &&
+          loadCart().length > 0
+        ) {
+          removeActiveReservation();
+          activeReservation = null;
+        }
 
         if (activeReservation) {
-          if (
-            String(activeReservation.estado || "").toLowerCase() ===
-            "pago informado"
-          ) {
+          if (esPagoInformado_(activeReservation)) {
             showPaymentReportedScreen(activeReservation);
           } else {
             showTransferScreen(activeReservation);
@@ -711,9 +719,11 @@ if (!validacionPersonalizacion.ok) {
     }
 
     const formData = new FormData(form);
-    const whatsapp = String(
-  formData.get("whatsapp") || ""
-).trim();
+
+    /* Al copiar un número desde Contactos, el iPhone agrega caracteres
+       invisibles que antes hacían rechazar un número bueno. */
+    const whatsapp = limpiarTelefono_(formData.get("whatsapp"));
+    formData.set("whatsapp", whatsapp);
 
 const digitosWhatsapp = whatsapp.replace(/\D/g, "");
 
@@ -730,7 +740,7 @@ const digitosWhatsapp = whatsapp.replace(/\D/g, "");
     formData.set("nombre", `${nombrePila} ${apellido}`);
 
 const formatoWhatsappValido =
-  /^\+?[0-9\s()-]+$/.test(whatsapp);
+  /^\+?[0-9\s().-]+$/.test(whatsapp);
 
 if (
   !formatoWhatsappValido ||
@@ -968,6 +978,7 @@ if (
         );
       } else {
         setPendingState(false);
+        reiniciarTurnstile_();
         showError(
           "La reserva está tardando demasiado. Revisa tu conexión " +
           "y vuelve a intentarlo antes de transferir."
@@ -1111,6 +1122,9 @@ function handleAppsScriptMessage(event) {
   setPendingState(false);
 
   if (!response.ok) {
+    /* La verificación sirve una sola vez: sin reiniciarla, el segundo
+       intento fallaba aunque la persona corrigiera sus datos. */
+    reiniciarTurnstile_();
     showError(
       response.error ||
       "No fue posible crear la reserva."
@@ -1133,6 +1147,10 @@ function handleAppsScriptMessage(event) {
   reservation.rcIdMedicion =
     "RW-" + Date.now().toString(36) + "-" +
     Math.random().toString(36).slice(2, 8);
+  /* Copia del carrito: si la reserva vence, se devuelve al carrito
+     para no obligar a buscar y agregar todo de nuevo. */
+  reservation.carritoCopia = loadCart();
+
   reservation.rcItems = loadCart().map((item) => ({
     sku: item.sku,
     name: item.name,
@@ -1360,7 +1378,7 @@ function handleAppsScriptMessage(event) {
             <input
               type="text"
               name="rut"
-              maxlength="12"
+              maxlength="16"
               autocomplete="off"
               inputmode="text"
               placeholder="Ej.: 12345678-9"
@@ -1540,6 +1558,17 @@ function handleAppsScriptMessage(event) {
           La compra solo quedará confirmada después de
           comprobar el depósito.
         </p>
+
+        <p class="checkout-ayuda-wsp">
+          ¿Algo no te deja terminar la compra?
+          <a
+            href="${escapeHtml(enlaceWhatsappPedido_())}"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-checkout-ayuda-wsp>
+            Escríbenos por WhatsApp con tu pedido
+          </a>
+        </p>
       </form>
     `;
 
@@ -1555,8 +1584,50 @@ function handleAppsScriptMessage(event) {
     renderTurnstileWidget(form);
   }
   
-  function renderTurnstileWidget(form) {
-  if (!form) {
+  /* Pedido armado para WhatsApp, por si algo impide reservar en la web. */
+  function enlaceWhatsappPedido_() {
+    const lineas = loadCart().map(
+      (item) =>
+        `${Number(item.quantity) || 1} × ${item.name || item.sku} (${item.sku})`
+    );
+
+    const texto = [
+      "Hola Rumbo Corcel, no pude terminar la compra en la web. Quiero:",
+      ...lineas,
+      `Total productos: ${formatMoney(getCartSubtotal())}`
+    ].join("\n");
+
+    return `https://wa.me/56920861795?text=${encodeURIComponent(texto)}`;
+  }
+
+  function reiniciarTurnstile_() {
+    turnstileToken = "";
+
+    const submitButton = document.querySelector("[data-checkout-submit]");
+
+    if (submitButton) {
+      submitButton.disabled = true;
+    }
+
+    if (
+      turnstileWidgetId !== null &&
+      window.turnstile &&
+      typeof window.turnstile.reset === "function"
+    ) {
+      try {
+        window.turnstile.reset(turnstileWidgetId);
+      } catch (_error) {
+        // Si no se pudo reiniciar, el botón queda habilitado de nuevo
+        // para que el envío muestre el aviso de verificación.
+        if (submitButton) {
+          submitButton.disabled = false;
+        }
+      }
+    }
+  }
+
+  function renderTurnstileWidget(form, intento = 0) {
+  if (!form || !form.isConnected) {
     return;
   }
 
@@ -1583,9 +1654,23 @@ function handleAppsScriptMessage(event) {
     typeof window.turnstile.render !==
       "function"
   ) {
+    /* Si a los ~10 s no cargó (bloqueador de anuncios, mala señal),
+       se avisa en vez de dejar el espacio vacío sin explicación. */
+    if (intento === 66) {
+      if (submitButton) {
+        submitButton.disabled = true;
+      }
+
+      showError(
+        "No cargó la verificación de seguridad. Revisa tu conexión, " +
+        "desactiva el bloqueador de anuncios para esta página o " +
+        "escríbenos por WhatsApp con el enlace de abajo."
+      );
+    }
+
     window.setTimeout(
       () => {
-        renderTurnstileWidget(form);
+        renderTurnstileWidget(form, intento + 1);
       },
       150
     );
@@ -1656,7 +1741,7 @@ function handleAppsScriptMessage(event) {
           }
 
           showError(
-            "No pudimos completar la verificación de seguridad. Recarga la página e inténtalo nuevamente."
+            "No pudimos completar la verificación de seguridad. Recarga la página e inténtalo nuevamente, o escríbenos por WhatsApp con el enlace de abajo."
           );
 
           return true;
@@ -2071,7 +2156,7 @@ function handleAppsScriptMessage(event) {
       .replace(/[^0-9kK]/g, "")
       .toUpperCase();
 
-    if (limpio.length < 8 || limpio.length > 9) {
+    if (limpio.length < 7 || limpio.length > 9) {
       return "";
     }
 
@@ -2096,12 +2181,25 @@ function handleAppsScriptMessage(event) {
     return dv === esperado ? `${Number(cuerpo)}-${dv}` : "";
   }
 
+  /* Deja solo dígitos, espacios, +, guiones, puntos y paréntesis. */
+  function limpiarTelefono_(valor) {
+    return String(valor || "")
+      .replace(/[^0-9+\s().-]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   /* Celular como lo pide Blue Express: 9 dígitos que parten con 9. */
   function normalizarCelularBlue(valor) {
     let digitos = String(valor || "").replace(/\D/g, "");
 
     if (digitos.length === 11 && digitos.startsWith("56")) {
       digitos = digitos.slice(2);
+    }
+
+    /* "09 1234 5678" o "+56 09 1234 5678": se quita el 0. */
+    if (digitos.length === 10 && digitos.startsWith("09")) {
+      digitos = digitos.slice(1);
     }
 
     return /^9[0-9]{8}$/.test(digitos) ? digitos : "";
@@ -2581,6 +2679,9 @@ function handleAppsScriptMessage(event) {
   }
 
   function renderExpiredReservation() {
+    const vencida = loadStoredReservationWithoutExpiryCheck();
+    const devueltos = devolverCarritoDeReserva_(vencida);
+
     removeActiveReservation();
 
     const body = document.querySelector("[data-checkout-body]");
@@ -2598,13 +2699,19 @@ function handleAppsScriptMessage(event) {
         <h3>Tu reserva ha vencido</h3>
         <p>
           Han pasado más de 30 minutos, por lo que las unidades
-          fueron liberadas. Te invitamos a revisar nuevamente
-          el stock e iniciar otra compra.
+          fueron liberadas.
+          ${devueltos
+            ? "Dejamos tus productos de vuelta en el carrito para que reserves de nuevo."
+            : "Te invitamos a revisar nuevamente el stock e iniciar otra compra."}
         </p>
 
-        <a class="checkout-submit checkout-link" href="catalogo.html">
-          Volver al catálogo
-        </a>
+        ${devueltos
+          ? `<button class="checkout-submit" type="button" data-reservar-de-nuevo>
+              Ver mi carrito y reservar de nuevo
+            </button>`
+          : `<a class="checkout-submit checkout-link" href="catalogo.html">
+              Volver al catálogo
+            </a>`}
 
         <p class="checkout-legal-note">
           Si alcanzaste a transferir antes del vencimiento,
@@ -2612,27 +2719,61 @@ function handleAppsScriptMessage(event) {
         </p>
       </div>
     `;
+
+    body
+      .querySelector("[data-reservar-de-nuevo]")
+      ?.addEventListener("click", () => {
+        closeCheckout();
+        document.querySelector("[data-cart-open]")?.click();
+      });
+  }
+
+  function devolverCarritoDeReserva_(reservation) {
+    const copia = Array.isArray(reservation?.carritoCopia)
+      ? reservation.carritoCopia.filter(
+          (item) => item && item.sku && Number(item.quantity) > 0
+        )
+      : [];
+
+    if (!copia.length || loadCart().length > 0) {
+      return false;
+    }
+
+    try {
+      localStorage.setItem(
+        CHECKOUT_CONFIG.cartStorageKey,
+        JSON.stringify(copia)
+      );
+    } catch (_error) {
+      return false;
+    }
+
+    /* cart.js vuelve a leer el carrito guardado. */
+    window.dispatchEvent(new CustomEvent("rumbo:carrito-recargar"));
+    return true;
   }
 
   function restoreActiveReservation() {
     const reservation = loadActiveReservation();
 
-    if (!reservation) {
+    /* Solo se reabre sola una reserva que sigue corriendo (30 min).
+       Una transferencia ya informada no vuelve a taparle la tienda
+       en cada visita; se ve al apretar "Continuar al pago". */
+    if (!reservation || esPagoInformado_(reservation)) {
       return;
     }
 
     window.setTimeout(() => {
-      if (
-        String(reservation.estado || "").toLowerCase() ===
-        "pago informado"
-      ) {
-        showPaymentReportedScreen(reservation);
-      } else {
-        showTransferScreen(reservation);
-      }
-
+      showTransferScreen(reservation);
       openCheckout();
     }, 500);
+  }
+
+  function esPagoInformado_(reservation) {
+    return (
+      String(reservation?.estado || "").toLowerCase() ===
+      "pago informado"
+    );
   }
 
   function loadActiveReservation() {
@@ -2642,10 +2783,19 @@ function handleAppsScriptMessage(event) {
       return null;
     }
 
-    if (
-      String(reservation.estado || "").toLowerCase() ===
-      "pago informado"
-    ) {
+    if (esPagoInformado_(reservation)) {
+      /* Se muestra hasta 24 horas (el plazo de confirmación es de 12).
+         Antes quedaba guardada para siempre y tapaba compras nuevas. */
+      const informada = new Date(reservation.savedAt).getTime();
+
+      if (
+        !Number.isFinite(informada) ||
+        Date.now() - informada > 24 * 60 * 60 * 1000
+      ) {
+        removeActiveReservation();
+        return null;
+      }
+
       return reservation;
     }
 
@@ -2654,6 +2804,13 @@ function handleAppsScriptMessage(event) {
     ).getTime();
 
     if (!Number.isFinite(deadline) || deadline <= Date.now()) {
+      /* Venció sin informar pago: los productos vuelven al carrito. */
+      if (devolverCarritoDeReserva_(reservation)) {
+        showCartToast(
+          "Tu reserva venció. Dejamos tus productos de vuelta en el carrito."
+        );
+      }
+
       localStorage.removeItem(
         CHECKOUT_CONFIG.reservationStorageKey
       );
