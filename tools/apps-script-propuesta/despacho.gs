@@ -26,6 +26,8 @@
  *   - Avance de la racha (casillas) solo si Racha.gs ya está en el proyecto.
  *   - Solo tres emojis, pedido de Luis: 🧉 🚚 🇨🇱.
  *
+ * La racha muestra la casilla de regalo de la primera compra (Luis, 15-dic: "2 de 5").
+ *
  * Para mirarlo antes de activarlo: en enviarMuestraEnCamino escribir el correo de Luis
  * en paraMi y ejecutarla. Solo le llega a ese correo, con datos de ejemplo.
  */
@@ -201,6 +203,9 @@ function rachaHtmlEc_(r) {
 function rachaFraseEc_(r) {
   const meta = Number(r.meta), c = Number(r.casillas) || 0;
   if (c >= meta) return "¡Completaste tu racha! Tu próximo pedido lleva 1 kg de yerba mate de regalo.";
+  if (r.bienvenida && c === 2) {
+    return "Con tu primera compra marcaste 2 casillas: una de regalo y la de esta compra. Llevas 2 de " + meta + ".";
+  }
   if (c === 1) return "Con esta compra marcaste tu primera casilla: llevas 1 de " + meta + ".";
   return "Con esta compra llevas " + c + " de " + meta + " casillas.";
 }
@@ -227,7 +232,9 @@ function rachaParaEnCamino_(whatsapp) {
     const pedidos = leerPedidosDelNumero_(numero, cfg);
     if (!pedidos.some(function (p) { return p.valido; })) return null;
     const r = calcularRacha_(pedidos, cfg, new Date());
-    return { casillas: r.sellos, meta: cfg.meta, minimo: cfg.montoMinimo };
+    // bienvenida: la primera compra marcó también la casilla de regalo (racha_sello_bienvenida).
+    return { casillas: r.sellos, meta: cfg.meta, minimo: cfg.montoMinimo,
+      bienvenida: Boolean(r.casillaRegalo) && r.sellos === 2 };
   } catch (err) {
     console.error("rachaParaEnCamino_: " + (err && err.message));
     return null;

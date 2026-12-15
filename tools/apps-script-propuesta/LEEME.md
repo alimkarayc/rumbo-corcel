@@ -137,6 +137,6 @@ Propuesta del 15-dic-2026 (pedido de Luis: un correo más formal cuando el pedid
 ## Para revisar con Luis
 
 - El link de seguimiento lleva a la página oficial de Blue Express sin el número cargado; la persona lo copia del correo. No se encontró en el sitio de Blue una dirección confirmada que abra el envío directo.
-- Con la casilla de regalo de la racha prendida (`racha_sello_bienvenida`), la primera compra marca dos casillas, y el correo mostrará "2 de 5".
+- Racha: con la casilla de regalo (`racha_sello_bienvenida`), la primera compra marca dos casillas y el correo dice "Con tu primera compra marcaste 2 casillas: una de regalo y la de esta compra. Llevas 2 de 5." (confirmado por Luis el 15-dic: "2 de 5").
 
 Prueba local sin Apps Script: `node tools/apps-script-propuesta/prueba_despacho.js` escribe `despacho_muestra.html` con datos de ejemplo.
