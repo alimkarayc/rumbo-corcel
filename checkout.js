@@ -478,12 +478,12 @@ function validarPersonalizacionesCarrito_(cart) {
     const campos =
       obtenerCamposPersonalizacion_(item);
 
+    /*
+     * La personalización es opcional:
+     * si no hay campos, no hay nada que revisar.
+     */
     if (!campos.length) {
-      return {
-        ok: false,
-        error:
-          `No pudimos cargar la personalización de ${item.name}.`
-      };
+      continue;
     }
 
     const unidades =
@@ -498,8 +498,6 @@ function validarPersonalizacionesCarrito_(cart) {
     ) {
       const unidad =
         unidades[unidadIndex] || {};
-
-      let cantidadValidas = 0;
 
       for (const campo of campos) {
         const key =
@@ -553,27 +551,14 @@ function validarPersonalizacionesCarrito_(cart) {
               `La personalización de ${campo.producto} permite como máximo ${max} caracteres.`
           };
         }
-
-        cantidadValidas += 1;
       }
 
       /*
-       * Producto individual:
-       * su único campo es obligatorio.
-       *
-       * Kit:
-       * al menos uno de sus productos
-       * de cuero debe personalizarse.
+       * La personalización es opcional:
+       * un campo vacío es válido. Si la
+       * persona escribe algo, se revisa
+       * A-Z/0-9 y el mínimo/máximo de arriba.
        */
-      if (cantidadValidas === 0) {
-        return {
-          ok: false,
-          error:
-            item.esKitVirtual
-              ? `Debes personalizar al menos un producto de cuero del kit "${item.name}".`
-              : `Debes ingresar la personalización de "${item.name}".`
-        };
-      }
     }
   }
 
@@ -922,13 +907,29 @@ if (
       Number(item.quantity) || 1
     ),
 
-  personalizacion:
-    Boolean(item.personalizacion),
+  ...(() => {
+    const personalizaciones =
+      prepararPersonalizacionesParaEnvio_(
+        item
+      );
 
-  personalizaciones:
-    prepararPersonalizacionesParaEnvio_(
-      item
-    )
+    /*
+     * Personalización opcional: si no
+     * escribió nada, el producto viaja
+     * como uno normal, sin grabado.
+     */
+    const conGrabado =
+      personalizaciones.some(
+        (unidad) =>
+          Object.keys(unidad).length > 0
+      );
+
+    return {
+      personalizacion: conGrabado,
+      personalizaciones:
+        conGrabado ? personalizaciones : []
+    };
+  })()
 }))
     };
 
