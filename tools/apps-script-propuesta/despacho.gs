@@ -46,6 +46,8 @@ const EN_CAMINO_ = Object.freeze({
     crema: "#f2e8d9",
     hueso: "#fffdf9",
     bronce: "#c49a4a",
+    bronceOscuro: "#8a6a2c", // bronce legible sobre fondo claro
+    arena: "#f7efe2",
     pampa: "#4a6741",
     gris: "#766d62",
     niebla: "#edf2ee",
@@ -89,8 +91,8 @@ function correoEnCamino_(d) {
 
   const filaDato = function (etiqueta, valor) {
     if (!valor) return "";
-    return '<tr><td style="padding:5px 0;color:' + C.gris + ';font-size:14px;width:38%;vertical-align:top;">' +
-      htmlEc_(etiqueta) + '</td><td style="padding:5px 0;font-size:15px;vertical-align:top;">' + htmlEc_(valor) + "</td></tr>";
+    return '<tr><td class="rc-suave" style="padding:5px 0;color:' + C.gris + ';font-size:14px;width:38%;vertical-align:top;">' +
+      htmlEc_(etiqueta) + '</td><td class="rc-txt" style="padding:5px 0;font-size:15px;color:' + C.bosque + ';vertical-align:top;">' + htmlEc_(valor) + "</td></tr>";
   };
 
   const detallePorPagar = (porPagar ? "Son " + pesosEc_(porPagar) + ", que pagas a " : "Lo pagas a ") +
@@ -98,22 +100,22 @@ function correoEnCamino_(d) {
   const textoPorPagar = "Envío por pagar. " + detallePorPagar;
 
   const filasItems = items.map(function (i) {
-    return '<tr><td style="padding:10px 0;border-bottom:1px solid ' + C.linea + ';">' +
+    return '<tr><td class="rc-txt rc-borde" style="padding:10px 0;color:' + C.bosque + ';border-bottom:1px solid ' + C.linea + ';">' +
       htmlEc_(i.cantidad || 1) + " × " + htmlEc_(i.producto) +
-      '</td><td style="padding:10px 0 10px 12px;border-bottom:1px solid ' + C.linea +
+      '</td><td class="rc-txt rc-borde" style="padding:10px 0 10px 12px;color:' + C.bosque + ';border-bottom:1px solid ' + C.linea +
       ';text-align:right;font-weight:700;white-space:nowrap;">' + htmlEc_(pesosEc_(i.total)) + "</td></tr>";
   }).join("");
 
   const bloqueRacha = racha ? rachaHtmlEc_(racha) : "";
 
   const cuerpo =
-    "<p style=\"margin:0 0 12px;\">Hola" + (nombre ? ", <strong>" + htmlEc_(nombre) + "</strong>" : "") + ":</p>" +
-    '<p style="margin:0 0 18px;">' + fraseIngreso + "</p>" +
+    '<p class="rc-txt" style="margin:0 0 12px;color:' + C.bosque + ';">Hola' + (nombre ? ", <strong>" + htmlEc_(nombre) + "</strong>" : "") + ":</p>" +
+    '<p class="rc-txt" style="margin:0 0 18px;color:' + C.bosque + ';">' + fraseIngreso + "</p>" +
 
     // Seguimiento
-    '<div style="margin:0 0 18px;padding:18px 18px 20px;background:' + C.niebla + ';border-radius:10px;">' +
-      '<div style="font-size:12px;letter-spacing:.08em;color:' + C.gris + ';">NÚMERO DE SEGUIMIENTO</div>' +
-      '<div style="font-family:Georgia,serif;font-size:28px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px;">' +
+    '<div class="rc-caja" style="margin:0 0 18px;padding:18px 18px 20px;background:' + C.niebla + ';border:1px solid #d6e0d9;border-radius:10px;">' +
+      '<div class="rc-suave" style="font-size:12px;letter-spacing:.08em;color:' + C.gris + ';">NÚMERO DE SEGUIMIENTO</div>' +
+      '<div class="rc-tit" style="font-family:Georgia,serif;font-size:28px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px;color:' + C.bosque + ';">' +
         htmlEc_(seguimiento) + "</div>" +
       '<table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 16px;">' +
         filaDato("Transportista", transportista) +
@@ -121,39 +123,39 @@ function correoEnCamino_(d) {
         filaDato("Ingresado", ingresado) +
       "</table>" +
       botonEc_(urlSeguimiento, "Seguir mi envío") +
-      '<p style="margin:10px 0 0;font-size:13px;color:' + C.gris + ';">Ingresa tu número de seguimiento en la página de ' +
+      '<p class="rc-suave" style="margin:10px 0 0;font-size:13px;color:' + C.gris + ';">Ingresa tu número de seguimiento en la página de ' +
         htmlEc_(transportista) + ".</p>" +
     "</div>" +
 
     // Por pagar
-    '<div style="margin:0 0 22px;padding:14px 16px;border-left:3px solid ' + C.bronce +
-      ';background:#f7efe2;border-radius:0 10px 10px 0;">' +
+    '<div class="rc-aviso rc-txt" style="margin:0 0 22px;padding:14px 16px;border-left:3px solid ' + C.bronce +
+      ';background:' + C.arena + ';color:' + C.bosque + ';border-radius:0 10px 10px 0;">' +
       "<strong>Envío por pagar.</strong> " + htmlEc_(detallePorPagar) +
     "</div>" +
 
     // Detalle
-    '<h2 style="font-family:Georgia,serif;font-size:18px;font-weight:700;margin:0 0 6px;">Detalle de tu compra</h2>' +
+    '<h2 class="rc-tit" style="font-family:Georgia,serif;font-size:18px;font-weight:700;margin:0 0 6px;color:' + C.bosque + ';">Detalle de tu compra</h2>' +
     '<table role="presentation" style="width:100%;border-collapse:collapse;">' + filasItems +
-      '<tr><td style="padding:12px 0 0;font-size:16px;">Total pagado' +
-        (pago ? '<div style="font-size:13px;color:' + C.gris + ';">' + htmlEc_(pago) + "</div>" : "") +
-      '</td><td style="padding:12px 0 0 12px;text-align:right;font-size:17px;font-weight:700;white-space:nowrap;vertical-align:top;">' +
+      '<tr><td class="rc-txt" style="padding:12px 0 0;font-size:16px;color:' + C.bosque + ';">Total pagado' +
+        (pago ? '<div class="rc-suave" style="font-size:13px;color:' + C.gris + ';">' + htmlEc_(pago) + "</div>" : "") +
+      '</td><td class="rc-txt" style="padding:12px 0 0 12px;color:' + C.bosque + ';text-align:right;font-size:17px;font-weight:700;white-space:nowrap;vertical-align:top;">' +
         htmlEc_(pesosEc_(total)) + "</td></tr>" +
     "</table>" +
 
     // Curado
     (d.llevaMate ?
-      '<div style="margin:24px 0 0;padding:16px 18px;border:1px solid ' + C.linea + ';border-radius:10px;">' +
-        '<div style="font-family:Georgia,serif;font-size:17px;font-weight:700;margin:0 0 4px;">Antes de tu primera ronda 🧉</div>' +
-        '<div>Un mate de calabaza se cura antes de usarlo. <a href="' + htmlEc_(EN_CAMINO_.GUIA_CURADO) +
-          '" style="color:' + C.pampa + ';font-weight:700;">Te dejamos la guía paso a paso</a>.</div>' +
+      '<div class="rc-borde" style="margin:24px 0 0;padding:16px 18px;border:1px solid ' + C.linea + ';border-radius:10px;">' +
+        '<div class="rc-tit" style="font-family:Georgia,serif;font-size:17px;font-weight:700;margin:0 0 4px;color:' + C.bosque + ';">Antes de tu primera ronda 🧉</div>' +
+        '<div class="rc-txt" style="color:' + C.bosque + ';">Un mate de calabaza se cura antes de usarlo. <a href="' + htmlEc_(EN_CAMINO_.GUIA_CURADO) +
+          '" class="rc-link" style="color:' + C.pampa + ';font-weight:700;">Te dejamos la guía paso a paso</a>.</div>' +
       "</div>" : "") +
 
     bloqueRacha +
 
-    '<p style="margin:24px 0 8px;">Cuando llegue, compártelo y etiquétanos en <strong>' + htmlEc_(EN_CAMINO_.INSTAGRAM) +
+    '<p class="rc-txt" style="margin:24px 0 8px;color:' + C.bosque + ';">Cuando llegue, compártelo y etiquétanos en <strong>' + htmlEc_(EN_CAMINO_.INSTAGRAM) +
       "</strong>. Nos encanta ver dónde anda la ronda.</p>" +
-    '<p style="margin:0;">¿Dudas? Responde este correo o <a href="' + htmlEc_(whatsapp) +
-      '" style="color:' + C.pampa + ';font-weight:700;">escríbenos por WhatsApp</a>.</p>';
+    '<p class="rc-txt" style="margin:0;color:' + C.bosque + ';">¿Dudas? Responde este correo o <a href="' + htmlEc_(whatsapp) +
+      '" class="rc-link" style="color:' + C.pampa + ';font-weight:700;">escríbenos por WhatsApp</a>.</p>';
 
   const texto = [
     "Hola" + (nombre ? ", " + nombre : "") + ":", "",
@@ -181,22 +183,25 @@ function correoEnCamino_(d) {
 /* ----------------------------- Racha ----------------------------- */
 
 function rachaHtmlEc_(r) {
+  // Fondo claro y texto oscuro: Gmail en modo oscuro invierte los colores y,
+  // con texto claro sobre fondo oscuro, el bloque quedaba casi ilegible.
   const C = EN_CAMINO_.C;
   const meta = Number(r.meta);
   const casillas = Math.max(0, Math.min(meta, Number(r.casillas) || 0));
   let fila = "";
   for (let n = 1; n <= meta; n++) {
     const llena = n <= casillas;
-    fila += '<td style="padding:0 8px 0 0;"><div style="width:34px;height:34px;line-height:34px;border-radius:50%;text-align:center;font-weight:700;font-size:14px;' +
-      (llena ? "background:" + C.bronce + ";color:" + C.bosque + ";border:2px solid " + C.bronce + ";"
-             : "background:transparent;color:" + C.gris + ";border:2px solid " + C.linea + ";") +
+    fila += '<td style="padding:0 8px 0 0;"><div class="' + (llena ? "rc-llena" : "rc-vacia") +
+      '" style="width:34px;height:34px;line-height:34px;border-radius:50%;text-align:center;font-weight:700;font-size:14px;' +
+      (llena ? "background:" + C.bronce + ";color:" + C.bosque + ";border:2px solid " + C.bosque + ";"
+             : "background:" + C.hueso + ";color:" + C.gris + ";border:2px dashed #b9ab95;") +
       '">' + n + "</div></td>";
   }
-  return '<div style="margin:24px 0 0;padding:18px;background:' + C.bosque + ';color:' + C.crema + ';border-radius:10px;">' +
-    '<div style="font-family:Georgia,serif;font-size:18px;font-weight:700;margin:0 0 4px;color:' + C.crema + ';">Tu racha matera</div>' +
-    '<div style="margin:0 0 12px;color:' + C.crema + ';">' + htmlEc_(rachaFraseEc_(r)) + "</div>" +
+  return '<div class="rc-aviso" style="margin:24px 0 0;padding:18px;background:' + C.arena + ';border:1px solid ' + C.bronce + ';border-radius:10px;">' +
+    '<div class="rc-tit" style="font-family:Georgia,serif;font-size:18px;font-weight:700;margin:0 0 4px;color:' + C.bosque + ';">Tu racha matera</div>' +
+    '<div class="rc-txt" style="margin:0 0 12px;color:' + C.bosque + ';">' + htmlEc_(rachaFraseEc_(r)) + "</div>" +
     '<table role="presentation" style="border-collapse:collapse;margin:0 0 12px;"><tr>' + fila + "</tr></table>" +
-    '<div style="font-size:13px;color:#d9cdb8;">' + htmlEc_(rachaReglaEc_(r)) + "</div>" +
+    '<div class="rc-suave" style="font-size:13px;color:' + C.gris + ';">' + htmlEc_(rachaReglaEc_(r)) + "</div>" +
   "</div>";
 }
 
@@ -294,30 +299,66 @@ function datosDeEjemploEnCamino_() {
 
 /* ----------------------------- Utilidades ----------------------------- */
 
+/*
+ * Modo claro y oscuro:
+ * - Ningún texto claro sobre fondo oscuro: Gmail en iPhone y Android invierte los colores
+ *   a su manera y ese texto quedaba café sobre negro.
+ * - color-scheme "light dark" y una hoja de estilos para modo oscuro, que usan Apple Mail,
+ *   iOS Mail y Outlook.com/Hotmail ([data-ogsc]). Gmail ignora esa hoja y aplica su
+ *   inversión, que con fondos claros y texto oscuro se lee bien.
+ * - El botón lleva borde además del fondo, así se ve aunque el cliente quite el fondo.
+ */
+const EN_CAMINO_OSCURO_ = [
+  ".rc-fondo{background:#121714 !important}",
+  ".rc-card{background:#1b2420 !important}",
+  ".rc-cab{background:#1b2420 !important;border-color:#c49a4a !important}",
+  ".rc-tit{color:#f2e8d9 !important}",
+  ".rc-txt{color:#ece3d4 !important}",
+  ".rc-suave{color:#b9ae9e !important}",
+  ".rc-marca{color:#d4ab5c !important}",
+  ".rc-caja{background:#24302a !important;border-color:#3a463f !important}",
+  ".rc-aviso{background:#2a261d !important}",
+  ".rc-borde{border-color:#3a463f !important}",
+  ".rc-link{color:#a9c79a !important}",
+  ".rc-btn{background:#c49a4a !important;border-color:#c49a4a !important;color:#1b2420 !important}",
+  ".rc-llena{background:#c49a4a !important;border-color:#c49a4a !important;color:#1b2420 !important}",
+  ".rc-vacia{background:transparent !important;border-color:#6b6253 !important;color:#b9ae9e !important}"
+];
+
 function marcoEc_(titulo, cuerpo) {
   const C = EN_CAMINO_.C;
-  return '<div style="margin:0;padding:16px 0;background:' + C.fondo + ';">' +
-    '<div style="max-width:600px;margin:0 auto;background:' + C.hueso + ';border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:' + C.bosque + ';font-size:15px;line-height:1.55;">' +
-      '<div style="background:' + C.bosque + ';color:' + C.crema + ';padding:22px 24px;">' +
+  const oscuroMedia = "@media (prefers-color-scheme: dark){" + EN_CAMINO_OSCURO_.join("") + "}";
+  const oscuroOutlook = EN_CAMINO_OSCURO_.map(function (r) { return "[data-ogsc] " + r; }).join("");
+  return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">' +
+    "<style>:root{color-scheme:light dark;supported-color-schemes:light dark}" + oscuroMedia + oscuroOutlook + "</style>" +
+    "</head><body style=\"margin:0;padding:0;\">" +
+    '<div class="rc-fondo" style="margin:0;padding:16px 0;background:' + C.fondo + ';">' +
+    '<div class="rc-card" style="max-width:600px;margin:0 auto;background:' + C.hueso + ';border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:' + C.bosque + ';font-size:15px;line-height:1.55;">' +
+      '<div class="rc-cab" style="background:' + C.crema + ';padding:20px 24px;border-bottom:3px solid ' + C.bronce + ';">' +
         '<table role="presentation" style="border-collapse:collapse;"><tr>' +
           '<td style="padding:0 14px 0 0;vertical-align:middle;"><img src="' + htmlEc_(EN_CAMINO_.LOGO) + '" width="52" height="52" alt="Rumbo Corcel" style="display:block;border-radius:8px;"></td>' +
-          '<td style="vertical-align:middle;"><div style="letter-spacing:.18em;font-size:11px;color:' + C.bronce + ';font-weight:700;">RUMBO CORCEL</div>' +
-          '<h1 style="font-family:Georgia,serif;margin:6px 0 0;font-size:25px;line-height:1.2;color:' + C.crema + ';font-weight:700;">' + htmlEc_(titulo) + "</h1></td>" +
+          '<td style="vertical-align:middle;"><div class="rc-marca" style="letter-spacing:.18em;font-size:11px;color:' + C.bronceOscuro + ';font-weight:700;">RUMBO CORCEL</div>' +
+          '<h1 class="rc-tit" style="font-family:Georgia,serif;margin:6px 0 0;font-size:25px;line-height:1.2;color:' + C.bosque + ';font-weight:700;">' + htmlEc_(titulo) + "</h1></td>" +
         "</tr></table>" +
       "</div>" +
       '<div style="padding:22px 24px 26px;">' + cuerpo +
-        '<p style="margin:24px 0 0;color:' + C.pampa + ';">Un abrazo matero,<br>El equipo de Rumbo Corcel<br><em style="font-family:Georgia,serif;">Está todo escrito.</em></p>' +
+        '<p class="rc-link" style="margin:24px 0 0;color:' + C.pampa + ';">Un abrazo matero,<br>El equipo de Rumbo Corcel<br><em style="font-family:Georgia,serif;">Está todo escrito.</em></p>' +
       "</div>" +
-      '<div style="padding:14px 24px;border-top:1px solid ' + C.linea + ';font-size:12px;color:' + C.gris + ';text-align:center;">' +
-        '<a href="' + EN_CAMINO_.WEB + '" style="color:' + C.gris + ';">rumbocorcel.cl</a> · Mates y yerba para todo Chile 🇨🇱' +
+      '<div class="rc-borde rc-suave" style="padding:14px 24px;border-top:1px solid ' + C.linea + ';font-size:12px;color:' + C.gris + ';text-align:center;">' +
+        '<a href="' + EN_CAMINO_.WEB + '" class="rc-suave" style="color:' + C.gris + ';">rumbocorcel.cl</a> · Mates y yerba para todo Chile 🇨🇱' +
       "</div>" +
-    "</div></div>";
+    "</div></div></body></html>";
 }
 
 function botonEc_(url, texto) {
+  // Botón dorado con texto verde y borde: se lee con o sin fondo, en modo claro u oscuro.
   const C = EN_CAMINO_.C;
-  return '<a href="' + htmlEc_(url) + '" style="display:inline-block;padding:13px 20px;background:' + C.bosque +
-    ';color:' + C.crema + ';text-decoration:none;border-radius:8px;font-weight:700;">' + htmlEc_(texto) + "</a>";
+  return '<table role="presentation" style="border-collapse:separate;"><tr><td class="rc-btn" bgcolor="' + C.bronce +
+    '" style="background:' + C.bronce + ';border:2px solid ' + C.bosque + ';border-radius:8px;">' +
+    '<a href="' + htmlEc_(url) + '" class="rc-btn" style="display:inline-block;padding:12px 20px;background:' + C.bronce +
+    ';color:' + C.bosque + ';text-decoration:none;border-radius:6px;font-weight:700;">' + htmlEc_(texto) + "</a></td></tr></table>";
 }
 
 function primerNombreEc_(nombre) {

@@ -120,6 +120,10 @@ Propuesta del 15-dic-2026 (pedido de Luis: un correo más formal cuando el pedid
 - Cambia solo el **contenido** del correo de despacho. Cuándo sale no cambia: el código actual ya lo manda cuando se anota el `NumeroOS` y `EstadoEnvio` pasa a "Ingresado en Blue Express" o "Despachado" (`rcEnviarDespachoPorFila_`). No se agrega un activador nuevo, así no sale dos veces.
 - Trae: número de seguimiento destacado, transportista, destino y fecha de ingreso; botón **Seguir mi envío** a la página oficial de seguimiento de Blue Express; el envío por pagar (con el monto si está anotado); detalle de la compra y total pagado; la guía de curado si lleva un mate o un kit; y el avance de la racha (casillas) solo si `Racha.gs` ya está en el proyecto.
 - Solo tres emojis, como pidió Luis: 🧉 🚚 🇨🇱.
+- **Se lee bien en modo claro y oscuro** (ajuste del 15-dic, tras ver el correo de Antonia en Gmail para iPhone en modo oscuro: el título, el botón y la racha quedaban casi ilegibles):
+  - Ningún texto claro sobre fondo oscuro. El encabezado y la racha van en crema y arena con texto verde; Gmail invierte esos colores y quedan legibles.
+  - El botón "Seguir mi envío" es dorado con texto verde y borde, así se ve aunque el cliente le quite el fondo.
+  - `color-scheme: light dark` y una hoja para modo oscuro que usan Apple Mail, Mail de iPhone y Outlook/Hotmail (`[data-ogsc]`), con la paleta de la marca de noche.
 
 ## Cómo aplicarlo (desde el Chrome del PC)
 
