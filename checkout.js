@@ -66,6 +66,190 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   });
 
+  /*
+   * Regiones y comunas tal como aparecen en el formulario "Haz un envío" de
+   * Blue Express (blue.cl, leído el 15-dic-2026), para que Luis las copie igual.
+   * Los días son la referencia de tránsito que ya usaba la web.
+   */
+  const BLUE_EXPRESS_REGIONES = Object.freeze([
+    Object.freeze({
+      region: "Región de Arica y Parinacota",
+      dias: 4,
+      comunas: Object.freeze([
+        "Arica", "General Lagos"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de Tarapacá",
+      dias: 3,
+      comunas: Object.freeze([
+        "Alto Hospicio", "Camiña", "Colchane", "Huara", "Iquique", "Pica",
+        "Pozo Almonte"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de Antofagasta",
+      dias: 3,
+      comunas: Object.freeze([
+        "Antofagasta", "Calama", "María Elena", "Mejillones", "Ollagüe",
+        "San Pedro de Atacama", "Sierra Gorda", "Taltal", "Tocopilla"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de Atacama",
+      dias: 2,
+      comunas: Object.freeze([
+        "Alto del Carmen", "Caldera", "Chañaral", "Copiapó",
+        "Diego de Almagro", "Freirina", "Huasco", "Tierra Amarilla", "Vallenar"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de Coquimbo",
+      dias: 2,
+      comunas: Object.freeze([
+        "Andacollo", "Canela", "Combarbalá", "Coquimbo", "Illapel",
+        "La Higuera", "La Serena", "Los Vilos", "Monte Patria", "Ovalle",
+        "Paiguano", "Punitaqui", "Río Hurtado", "Salamanca", "Vicuña"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de Valparaíso",
+      dias: 2,
+      comunas: Object.freeze([
+        "Algarrobo", "Cabildo", "Calera", "Calle Larga", "Cartagena",
+        "Casablanca", "Catemu", "Concón", "El Quisco", "El Tabo", "Hijuelas",
+        "La Cruz", "La Ligua", "Limache", "Llaillay", "Los Andes", "Nogales",
+        "Olmué", "Panquehue", "Papudo", "Petorca", "Puchuncaví", "Putaendo",
+        "Quillota", "Quilpué", "Quintero", "Rinconada", "San Antonio",
+        "San Esteban", "San Felipe", "Santa María", "Santo Domingo",
+        "Valparaíso", "Villa Alemana", "Viña del Mar", "Zapallar"
+      ])
+    }),
+    Object.freeze({
+      region: "Región Metropolitana de Santiago",
+      dias: 1,
+      comunas: Object.freeze([
+        "Alhué", "Buin", "Calera de Tango", "Cerrillos", "Cerro Navia",
+        "Colina", "Conchalí", "Curacaví", "El Bosque", "El Monte",
+        "Estación Central", "Huechuraba", "Independencia", "Isla de Maipo",
+        "La Cisterna", "La Florida", "La Granja", "La Pintana", "La Reina",
+        "Lampa", "Las Condes", "Lo Barnechea", "Lo Espejo", "Lo Prado",
+        "Macul", "Maipú", "María Pinto", "Melipilla", "Padre Hurtado", "Paine",
+        "Pedro Aguirre Cerda", "Peñaflor", "Peñalolén", "Pirque",
+        "Providencia", "Pudahuel", "Puente Alto", "Quilicura", "Quinta Normal",
+        "Recoleta", "Renca", "San Bernardo", "San Joaquín",
+        "San José de Maipo", "San Miguel", "San Pedro", "San Ramón",
+        "Santiago Centro", "Talagante", "Tiltil", "Vitacura", "Ñuñoa"
+      ])
+    }),
+    Object.freeze({
+      region: "Región del Libertador Gral. Bernardo O'Higgins",
+      dias: 2,
+      comunas: Object.freeze([
+        "Chimbarongo", "Chépica", "Codegua", "Coinco", "Coltauco", "Doñihue",
+        "Graneros", "La Estrella", "Las Cabras", "Litueche", "Lolol",
+        "Machalí", "Malloa", "Marchihue", "Mostazal", "Nancagua", "Navidad",
+        "Olivar", "Palmilla", "Paredones", "Peralillo", "Peumo", "Pichidegua",
+        "Pichilemu", "Placilla", "Pumanque", "Quinta de Tilcoco", "Rancagua",
+        "Rengo", "Requínoa", "San Fernando", "San Vicente", "Santa Cruz"
+      ])
+    }),
+    Object.freeze({
+      region: "Región del Maule",
+      dias: 2,
+      comunas: Object.freeze([
+        "Cauquenes", "Chanco", "Colbún", "Constitución", "Curepto", "Curicó",
+        "Empedrado", "Hualañé", "Licantén", "Linares", "Longaví", "Maule",
+        "Molina", "Parral", "Pelarco", "Pelluhue", "Pencahue", "Rauco",
+        "Retiro", "Romeral", "Río Claro", "Sagrada Familia", "San Clemente",
+        "San Javier", "San Rafael", "Talca", "Teno", "Vichuquén",
+        "Villa Alegre", "Yerbas Buenas"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de Ñuble",
+      dias: 2,
+      comunas: Object.freeze([
+        "Bulnes", "Chillán", "Chillán Viejo", "Cobquecura", "Coelemu",
+        "Coihueco", "El Carmen", "Ninhue", "Pemuco", "Pinto", "Portezuelo",
+        "Quillón", "Quirihue", "Ranquil", "San Carlos", "San Fabián",
+        "San Ignacio", "San Nicolás", "Treguaco", "Yungay", "Ñiquén"
+      ])
+    }),
+    Object.freeze({
+      region: "Región del Biobío",
+      dias: 2,
+      comunas: Object.freeze([
+        "Alto Biobío", "Antuco", "Arauco", "Cabrero", "Cañete", "Chiguayante",
+        "Concepción", "Contulmo", "Coronel", "Curanilahue", "Florida",
+        "Hualpén", "Hualqui", "Laja", "Lebu", "Los Álamos", "Los Ángeles",
+        "Lota", "Mulchén", "Nacimiento", "Negrete", "Penco", "Quilaco",
+        "Quilleco", "San Pedro de la Paz", "San Rosendo", "Santa Bárbara",
+        "Santa Juana", "Talcahuano", "Tomé", "Tucapel", "Yumbel"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de la Araucanía",
+      dias: 2,
+      comunas: Object.freeze([
+        "Angol", "Carahue", "Cholchol", "Collipulli", "Cunco", "Curacautín",
+        "Curarrehue", "Ercilla", "Freire", "Galvarino", "Gorbea", "Lautaro",
+        "Loncoche", "Lonquimay", "Los Sauces", "Lumaco", "Melipeuco",
+        "Nueva Imperial", "Padre Las Casas", "Perquenco", "Pitrufquén",
+        "Pucón", "Purén", "Renaico", "Saavedra", "Temuco", "Teodoro Schmidt",
+        "Toltén", "Traiguén", "Victoria", "Vilcún", "Villarrica"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de los Ríos",
+      dias: 2,
+      comunas: Object.freeze([
+        "Corral", "Futrono", "La Unión", "Lago Ranco", "Lanco", "Los Lagos",
+        "Mariquina", "Máfil", "Paillaco", "Panguipulli", "Río Bueno",
+        "Valdivia"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de los Lagos",
+      dias: 2,
+      comunas: Object.freeze([
+        "Ancud", "Calbuco", "Castro", "Chaitén", "Chonchi", "Cochamó",
+        "Curaco de Vélez", "Dalcahue", "Fresia", "Frutillar", "Futaleufú",
+        "Hualaihué", "Llanquihue", "Los Muermos", "Maullín", "Osorno",
+        "Palena", "Puerto Montt", "Puerto Octay", "Puerto Varas", "Puqueldón",
+        "Purranque", "Puyehue", "Queilén", "Quellón", "Quemchi", "Quinchao",
+        "Río Negro", "San Juan de la Costa", "San Pablo"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de Aysén del Gral. Carlos Ibañez del Campo",
+      dias: 7,
+      comunas: Object.freeze([
+        "Aysén", "Chile Chico", "Cisnes", "Cochrane", "Coyhaique", "Guaitecas",
+        "Lago Verde", "O’higgins", "Río Ibáñez", "Tortel"
+      ])
+    }),
+    Object.freeze({
+      region: "Región de Magallanes y de la Antártica Chilena",
+      dias: 9,
+      comunas: Object.freeze([
+        "Antártica", "Cabo de Hornos", "Laguna Blanca", "Natales", "Porvenir",
+        "Primavera", "Punta Arenas", "Río Verde", "San Gregorio", "Timaukel",
+        "Torres del Paine"
+      ])
+    })
+  ]);
+
+
+  /* Largos máximos de los datos de envío. Sumados caben en los 220
+   * caracteres de dirección que hoy guarda la planilla. */
+  const BLUE_EXPRESS_LARGOS = Object.freeze({
+    calle: 70,
+    numero: 10,
+    depto: 20,
+    referencia: 60
+  });
+
     let requestPending = false;
     let pendingAction = "";
     let requestTimeout = null;
@@ -544,6 +728,18 @@ if (!validacionPersonalizacion.ok) {
 
 const digitosWhatsapp = whatsapp.replace(/\D/g, "");
 
+    // Nombre y apellido van por separado, como los pide Blue Express.
+    // Al Apps Script le sigue llegando "nombre" con los dos juntos.
+    const nombrePila = String(formData.get("nombre") || "").trim();
+    const apellido = String(formData.get("apellido") || "").trim();
+
+    if (!nombrePila || !apellido) {
+      showError("Completa tu nombre y tu apellido.");
+      return;
+    }
+
+    formData.set("nombre", `${nombrePila} ${apellido}`);
+
 const formatoWhatsappValido =
   /^\+?[0-9\s()-]+$/.test(whatsapp);
 
@@ -583,11 +779,33 @@ if (
         ? String(formData.get("deliveryComuna") || "").trim()
         : String(formData.get("comuna") || "").trim();
 
+    const destinatarioBlue = (esRetiro || esDelivery)
+      ? null
+      : leerDestinatarioBlue(formData, {
+          nombre: nombrePila,
+          apellido,
+          whatsapp,
+          region,
+          comuna
+        });
+
+    if (destinatarioBlue && destinatarioBlue.error) {
+      showError(destinatarioBlue.error);
+
+      if (destinatarioBlue.campo) {
+        form
+          .querySelector(`[name="${destinatarioBlue.campo}"]`)
+          ?.focus();
+      }
+
+      return;
+    }
+
     const direccion = esRetiro
       ? CHECKOUT_CONFIG.pickupAddress
       : esDelivery
         ? String(formData.get("deliveryDireccion") || "").trim()
-        : String(formData.get("direccion") || "").trim();
+        : destinatarioBlue.direccionPlanilla;
 
     const tramoId = esDelivery
       ? String(formData.get("deliveryTramo") || "").trim()
@@ -657,6 +875,13 @@ if (
         ? 0
         : estimacionBlue.days
     };
+
+    // Datos por separado, en el orden del formulario de Blue Express.
+    // El Apps Script de hoy no los lee; quedan listos para cuando tenga
+    // columnas propias (ver propuesta en el PR).
+    if (destinatarioBlue) {
+      pendingDeliveryData.destinatario = destinatarioBlue.datos;
+    }
 
     const payload = {
       action: "crearReserva",
@@ -937,20 +1162,34 @@ function handleAppsScriptMessage(event) {
       ${orderSummaryMarkup()}
 
       <p class="checkout-intro">
-        Solo 3 datos y cómo lo recibes. Sin crear cuenta.
+        Tus datos y cómo lo recibes. Sin crear cuenta.
         Te guardamos las unidades por 30 minutos.
       </p>
 
       <form data-checkout-form>
-        <label class="checkout-field">
-          <span>Nombre completo</span>
-          <input
-            type="text"
-            name="nombre"
-            maxlength="120"
-            autocomplete="name"
-            required>
-        </label>
+        <div class="checkout-grid">
+          <label class="checkout-field">
+            <span>Nombre</span>
+            <input
+              type="text"
+              name="nombre"
+              maxlength="60"
+              autocomplete="given-name"
+              placeholder="Ej.: Juan"
+              required>
+          </label>
+
+          <label class="checkout-field">
+            <span>Apellido</span>
+            <input
+              type="text"
+              name="apellido"
+              maxlength="60"
+              autocomplete="family-name"
+              placeholder="Ej.: Pérez"
+              required>
+          </label>
+        </div>
 
         <label class="checkout-field">
           <span>Correo electrónico</span>
@@ -1101,6 +1340,25 @@ function handleAppsScriptMessage(event) {
           data-shipping-panel
           hidden>
 
+          <p class="shipping-fields-intro">
+            Pedimos los mismos datos que Blue Express para crear
+            el envío a tu nombre.
+          </p>
+
+          <label class="checkout-field">
+            <span>RUT de quien recibe</span>
+
+            <input
+              type="text"
+              name="rut"
+              maxlength="12"
+              autocomplete="off"
+              inputmode="text"
+              placeholder="Ej.: 12345678-9"
+              data-shipping-field
+              disabled>
+          </label>
+
           <div class="checkout-grid">
             <label class="checkout-field">
               <span>Región</span>
@@ -1111,50 +1369,90 @@ function handleAppsScriptMessage(event) {
                 data-shipping-field
                 disabled>
                 <option value="">Selecciona una región</option>
-                <option>Región de Arica y Parinacota</option>
-                <option>Región de Tarapacá</option>
-                <option>Región de Antofagasta</option>
-                <option>Región de Atacama</option>
-                <option>Región de Coquimbo</option>
-                <option>Región de Valparaíso</option>
-                <option>Región Metropolitana</option>
-                <option>Región del Libertador General Bernardo O'Higgins</option>
-                <option>Región del Maule</option>
-                <option>Región de Ñuble</option>
-                <option>Región del Biobío</option>
-                <option>Región de La Araucanía</option>
-                <option>Región de Los Ríos</option>
-                <option>Región de Los Lagos</option>
-                <option>Región de Aysén</option>
-                <option>Región de Magallanes</option>
+                ${BLUE_EXPRESS_REGIONES
+                  .map((r) => `<option>${escapeHtml(r.region)}</option>`)
+                  .join("")}
               </select>
             </label>
 
             <label class="checkout-field">
               <span>Comuna</span>
 
+              <select
+                name="comuna"
+                autocomplete="address-level2"
+                data-shipping-field
+                disabled>
+                <option value="">Primero elige la región</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="checkout-field">
+            <span>Calle</span>
+
+            <input
+              type="text"
+              name="calle"
+              maxlength="${BLUE_EXPRESS_LARGOS.calle}"
+              autocomplete="address-line1"
+              placeholder="Ej.: San Martín"
+              data-shipping-field
+              disabled>
+          </label>
+
+          <div class="checkout-grid">
+            <div class="checkout-field">
+              <label for="rc-envio-numero">Número</label>
+
+              <input
+                id="rc-envio-numero"
+                type="text"
+                name="numero"
+                maxlength="${BLUE_EXPRESS_LARGOS.numero}"
+                inputmode="numeric"
+                placeholder="Ej.: 342"
+                data-shipping-field
+                data-shipping-numero
+                disabled>
+
+              <label class="checkout-sin-numero">
+                <input
+                  type="checkbox"
+                  name="sinNumero"
+                  value="si"
+                  data-shipping-optional
+                  data-shipping-sin-numero
+                  disabled>
+                <span>Sin número</span>
+              </label>
+            </div>
+
+            <label class="checkout-field">
+              <span>Departamento / Oficina (opcional)</span>
+
               <input
                 type="text"
-                name="comuna"
-                maxlength="100"
-                autocomplete="address-level2"
-                placeholder="Ej.: Providencia"
-                data-shipping-field
+                name="depto"
+                maxlength="${BLUE_EXPRESS_LARGOS.depto}"
+                autocomplete="address-line2"
+                placeholder="Ej.: 93 A"
+                data-shipping-optional
                 disabled>
             </label>
           </div>
 
           <label class="checkout-field">
-            <span>Dirección de entrega</span>
+            <span>Referencia para encontrar la dirección (opcional)</span>
 
-            <textarea
-              name="direccion"
-              maxlength="220"
-              rows="3"
-              autocomplete="street-address"
-              placeholder="Calle, número, departamento o indicaciones"
-              data-shipping-field
-              disabled></textarea>
+            <input
+              type="text"
+              name="referencia"
+              maxlength="${BLUE_EXPRESS_LARGOS.referencia}"
+              autocomplete="off"
+              placeholder="Ej.: Entre calle Totoral y calle Lautaro"
+              data-shipping-optional
+              disabled>
           </label>
 
           <div class="shipping-note">
@@ -1410,6 +1708,55 @@ function handleAppsScriptMessage(event) {
     const regionField =
       form.querySelector('select[name="region"]');
 
+    const comunaField =
+      form.querySelector('select[name="comuna"]');
+
+    const optionalShippingFields = Array.from(
+      form.querySelectorAll("[data-shipping-optional]")
+    );
+
+    const numeroField =
+      form.querySelector("[data-shipping-numero]");
+
+    const sinNumeroField =
+      form.querySelector("[data-shipping-sin-numero]");
+
+    const updateComunas = () => {
+      if (!comunaField) {
+        return;
+      }
+
+      const comunas = comunasBlueOrdenadas(regionField?.value);
+      const anterior = comunaField.value;
+
+      comunaField.innerHTML = comunas.length
+        ? `<option value="">Selecciona tu comuna</option>` +
+          comunas
+            .map((c) => `<option>${escapeHtml(c)}</option>`)
+            .join("")
+        : `<option value="">Primero elige la región</option>`;
+
+      if (comunas.includes(anterior)) {
+        comunaField.value = anterior;
+      }
+    };
+
+    const updateNumero = () => {
+      if (!numeroField) {
+        return;
+      }
+
+      const envioActivo = !regionField?.disabled;
+      const sinNumero = Boolean(sinNumeroField?.checked);
+
+      numeroField.disabled = !envioActivo || sinNumero;
+      numeroField.required = envioActivo && !sinNumero;
+
+      if (sinNumero) {
+        numeroField.value = "";
+      }
+    };
+
     const estimateBox =
       form.querySelector("[data-shipping-estimate]");
 
@@ -1483,6 +1830,12 @@ function handleAppsScriptMessage(event) {
         field.required = esEnvio;
       });
 
+      optionalShippingFields.forEach((field) => {
+        field.disabled = !esEnvio;
+      });
+
+      updateNumero();
+
       if (esEnvio) {
         updateShippingEstimate();
       } else if (estimateBox) {
@@ -1502,7 +1855,15 @@ function handleAppsScriptMessage(event) {
 
     regionField?.addEventListener(
       "change",
-      updateShippingEstimate
+      () => {
+        updateComunas();
+        updateShippingEstimate();
+      }
+    );
+
+    sinNumeroField?.addEventListener(
+      "change",
+      updateNumero
     );
 
     deliveryTramoField?.addEventListener(
@@ -1661,12 +2022,162 @@ function handleAppsScriptMessage(event) {
     };
   }
 
+  function buscarRegionBlue(region) {
+    const nombre = String(region || "").trim();
+
+    return BLUE_EXPRESS_REGIONES.find(
+      (r) => r.region === nombre
+    ) || null;
+  }
+
+  function comunasBlueOrdenadas(region) {
+    const encontrada = buscarRegionBlue(region);
+
+    if (!encontrada) {
+      return [];
+    }
+
+    return encontrada.comunas
+      .slice()
+      .sort((a, b) => a.localeCompare(b, "es"));
+  }
+
+  /* RUT chileno: acepta puntos, espacios o guion y lo deja como lo pide
+   * Blue Express (12345678-9). Devuelve "" si el dígito verificador no calza. */
+  function normalizarRut(valor) {
+    const limpio = String(valor || "")
+      .replace(/[^0-9kK]/g, "")
+      .toUpperCase();
+
+    if (limpio.length < 8 || limpio.length > 9) {
+      return "";
+    }
+
+    const cuerpo = limpio.slice(0, -1);
+    const dv = limpio.slice(-1);
+
+    if (!/^[0-9]+$/.test(cuerpo)) {
+      return "";
+    }
+
+    let suma = 0;
+    let factor = 2;
+
+    for (let i = cuerpo.length - 1; i >= 0; i -= 1) {
+      suma += Number(cuerpo[i]) * factor;
+      factor = factor === 7 ? 2 : factor + 1;
+    }
+
+    const resto = 11 - (suma % 11);
+    const esperado = resto === 11 ? "0" : resto === 10 ? "K" : String(resto);
+
+    return dv === esperado ? `${Number(cuerpo)}-${dv}` : "";
+  }
+
+  /* Celular como lo pide Blue Express: 9 dígitos que parten con 9. */
+  function normalizarCelularBlue(valor) {
+    let digitos = String(valor || "").replace(/\D/g, "");
+
+    if (digitos.length === 11 && digitos.startsWith("56")) {
+      digitos = digitos.slice(2);
+    }
+
+    return /^9[0-9]{8}$/.test(digitos) ? digitos : "";
+  }
+
+  function leerDestinatarioBlue(formData, base) {
+    const texto = (campo) =>
+      String(formData.get(campo) || "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const rut = normalizarRut(formData.get("rut"));
+
+    if (!rut) {
+      return {
+        error: "Revisa el RUT de quien recibe. Ejemplo: 12345678-9.",
+        campo: "rut"
+      };
+    }
+
+    const celular = normalizarCelularBlue(base.whatsapp);
+
+    if (!celular) {
+      return {
+        error:
+          "Para el envío con Blue Express necesitamos un celular chileno. " +
+          "Ejemplo: +56 9 1234 5678.",
+        campo: "whatsapp"
+      };
+    }
+
+    const regionBlue = buscarRegionBlue(base.region);
+
+    if (!regionBlue) {
+      return { error: "Elige la región de entrega.", campo: "region" };
+    }
+
+    if (!regionBlue.comunas.includes(base.comuna)) {
+      return { error: "Elige la comuna de entrega.", campo: "comuna" };
+    }
+
+    const calle = texto("calle").slice(0, BLUE_EXPRESS_LARGOS.calle);
+    const sinNumero = formData.get("sinNumero") === "si";
+    const numero = sinNumero
+      ? ""
+      : texto("numero").slice(0, BLUE_EXPRESS_LARGOS.numero);
+    const depto = texto("depto").slice(0, BLUE_EXPRESS_LARGOS.depto);
+    const referencia = texto("referencia")
+      .slice(0, BLUE_EXPRESS_LARGOS.referencia);
+
+    if (!calle) {
+      return { error: "Escribe la calle de entrega.", campo: "calle" };
+    }
+
+    if (!sinNumero && !numero) {
+      return {
+        error: "Escribe el número de la dirección o marca \"Sin número\".",
+        campo: "numero"
+      };
+    }
+
+    // Una sola línea para la columna Dirección de la planilla, en el
+    // orden de Blue Express, para copiar sin rehacer.
+    const direccionPlanilla = [
+      `${calle} ${sinNumero ? "S/N" : numero}` +
+        (depto ? `, Depto/Of. ${depto}` : ""),
+      referencia ? `Ref: ${referencia}` : "",
+      `RUT ${rut}`,
+      `Cel ${celular}`
+    ]
+      .filter(Boolean)
+      .join(" · ");
+
+    return {
+      direccionPlanilla,
+      datos: {
+        rut,
+        nombre: base.nombre,
+        apellido: base.apellido,
+        celular,
+        region: regionBlue.region,
+        comuna: base.comuna,
+        calle,
+        numero,
+        sinNumero,
+        depto,
+        referencia
+      }
+    };
+  }
+
   function getBlueExpressTransitEstimate(region) {
     const normalizedRegion = String(
       region || ""
     ).trim();
 
     const days =
+      buscarRegionBlue(normalizedRegion)?.dias ||
       CHECKOUT_CONFIG.blueExpressTransitDays[normalizedRegion] || 2;
 
     return {
@@ -1706,13 +2217,27 @@ function handleAppsScriptMessage(event) {
     }
 
     if (tipoEntrega) {
+      const d = entrega.destinatario;
+
+      // Si tenemos los datos por separado, mostramos la dirección limpia
+      // para que el cliente la revise igual como irá a Blue Express.
+      const calleNumero = d
+        ? `${d.calle} ${d.sinNumero ? "S/N" : d.numero}` +
+          (d.depto ? `, ${d.depto}` : "") +
+          (d.referencia ? ` (Ref: ${d.referencia})` : "")
+        : entrega.direccion;
+
       const destino = [
-        entrega.direccion,
+        calleNumero,
         entrega.comuna,
         entrega.region
       ]
         .filter(Boolean)
         .join(", ");
+
+      const recibe = d
+        ? `Recibe: ${d.nombre} ${d.apellido} · RUT ${d.rut} · Cel ${d.celular}`
+        : "";
 
       return `
         <div class="delivery-summary">
@@ -1723,6 +2248,8 @@ function handleAppsScriptMessage(event) {
           <p>
             ${escapeHtml(destino)}
           </p>
+
+          ${recibe ? `<p>${escapeHtml(recibe)}</p>` : ""}
 
           <p>
             <strong>Tiempo estimado:</strong>
