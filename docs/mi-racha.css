@@ -266,3 +266,20 @@
 .rr [hidden] {
   display: none !important;
 }
+
+/* Casilla de regalo (la primera, una sola vez por cliente) */
+.rr-de-regalo .rr-marca {
+  border-style: solid;
+  border-color: var(--rc-pampa);
+}
+
+.rr-de-regalo.rr-marcada .rr-marca {
+  background: var(--rc-pampa);
+  border-color: var(--rc-pampa);
+  color: var(--rc-crema);
+}
+
+.rr-de-regalo .rr-etiqueta {
+  font-weight: 700;
+  color: var(--rc-pampa);
+}

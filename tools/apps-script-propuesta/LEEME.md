@@ -25,7 +25,7 @@ Propuesta del 15-dic-2026. **Nada de esto está publicado**: el Apps Script y la
    |---|---|---|
    | `racha_monto_minimo` | 10000 | Monto mínimo por compra (solo productos, sin envío) |
    | `racha_dias_minimos` | 0 | Días mínimos entre la primera compra de la racha y el regalo (sin mínimo, decidido por Luis el 15-dic) |
-   | `racha_sello_bienvenida` | FALSO | VERDADERO = la tarjeta parte con una casilla marcada |
+   | `racha_sello_bienvenida` | VERDADERO | Casilla de regalo: la primera compra que cuenta marca dos casillas, una sola vez por cliente (decidido por Luis el 15-dic) |
    | `racha_una_por_dia` | VERDADERO | Dos compras el mismo día cuentan como una (decidido por Luis el 15-dic) |
    `sellos_para_beneficio` (5) ya existe y se reutiliza.
 6. **Probar la página** en el celular con una compra real y con un código equivocado.
@@ -34,7 +34,8 @@ Propuesta del 15-dic-2026. **Nada de esto está publicado**: el Apps Script y la
 ## Decisiones para Luis
 
 - **30 días mínimos:** decidido (15-dic): sin mínimo. La racha nueva no usa `dias_minimos_beneficio` (sigue en 30 en la planilla, del sistema viejo); usa `racha_dias_minimos`, que vale 0 si falta.
-- **Primera casilla de regalo** (`racha_sello_bienvenida`): apagada por ahora; Luis aún no decide. Prenderla hace que la tarjeta parta con una casilla marcada y la primera yerba salga con 4 compras.
+- **Casilla de regalo** (`racha_sello_bienvenida`): decidido (15-dic): prendida. La primera compra desde $10.000 marca dos casillas, así la primera yerba llega con 4 compras; desde la segunda racha son 5. Va ligada a la primera compra real de cada WhatsApp: un número sin compras que cuenten no la ve marcada, y no se repite. Viene prendida aunque la clave no exista; para apagarla, escribir FALSO.
+  Números (yerba 1 kg: costo $7.500, venta $11.990): en el peor caso, 4 compras de justo $10.000 = $40.000 y el regalo es 18,8 % de esas ventas (sin la casilla, 5 × $10.000 = 15 %). Con compras de $30.000, 4 compras = $120.000 y el regalo es 6,3 %. La casilla adelanta la primera yerba una compra; solo pasa una vez por cliente.
 - **Una casilla por día** (`racha_una_por_dia`): decidido (15-dic): prendida. Viene prendida aunque la clave no exista; para apagarla, escribir FALSO.
 - **Monto:** se cuenta el `Subtotal` (productos, sin envío). Si prefieres el total con envío, se cambia en una línea.
 - **Clave repetida:** `origen_comuna` y `origen_region` aparecen dos veces en Configuracion (Rancagua y O'Higgins, y más abajo Quilicura y Región Metropolitana). `racha.gs` no las usa, pero conviene revisar cuál lee el código de envíos y dejar una sola.

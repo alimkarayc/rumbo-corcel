@@ -1,14 +1,14 @@
 ---
 title: "Mi racha"
 pagetitle: "Mi racha de compras"
-description: "Revisa tu racha de compras en Rumbo Corcel: cada compra desde $10.000 suma una casilla y a la quinta te regalamos 1 kg de yerba mate."
+description: "Revisa tu racha de compras en Rumbo Corcel: con tu primera compra te regalamos una casilla, cada compra desde $10.000 suma una y con la quinta te regalamos 1 kg de yerba mate."
 page-layout: full
 title-block-banner: false
 search: false
 include-in-header:
   text: |
     <meta name="robots" content="noindex, nofollow">
-    <link rel="stylesheet" href="mi-racha.css?v=20261215-001">
+    <link rel="stylesheet" href="mi-racha.css?v=20261215-002">
 ---
 
 ```{=html}
@@ -16,7 +16,7 @@ include-in-header:
 
   <header class="guia-hero rr-hero">
     <h1>Tu racha matera</h1>
-    <p>Cada compra desde $10.000 suma una casilla. Con la quinta, te regalamos 1 kg de yerba mate en tu pedido siguiente.</p>
+    <p>Con tu primera compra te regalamos una casilla extra. Cada compra desde $10.000 suma una y, con la quinta casilla, tu pedido siguiente lleva 1 kg de yerba mate de regalo.</p>
   </header>
 
   <div class="guia-container rr-contenedor">
@@ -59,8 +59,9 @@ include-in-header:
       <h2 id="rr-reglas-titulo">Cómo funciona</h2>
       <ol class="rr-pasos">
         <li><strong>Compra desde $10.000.</strong> Cada compra con pago confirmado de $10.000 o más en productos suma una casilla. Las compras de un mismo día cuentan como una.</li>
+        <li><strong>La primera va por nosotros.</strong> Con tu primera compra te regalamos una casilla extra, así tu primera yerba llega con cuatro compras.</li>
         <li><strong>Junta cinco casillas.</strong> Todas tus compras con el mismo WhatsApp suman en la misma tarjeta.</li>
-        <li><strong>Te llevas tu yerba.</strong> Con la quinta, tu pedido siguiente lleva 1 kg de yerba mate de regalo. Después tu tarjeta parte de nuevo.</li>
+        <li><strong>Te llevas tu yerba.</strong> Con la quinta casilla, tu pedido siguiente lleva 1 kg de yerba mate de regalo. Después tu tarjeta parte de nuevo, ahora con cinco compras.</li>
       </ol>
       <p class="rr-nota">Las casillas aparecen cuando confirmamos el pago de tu compra. Si te falta una, escríbenos por WhatsApp con tu código de venta y la revisamos.</p>
     </section>
@@ -68,5 +69,5 @@ include-in-header:
   </div>
 </div>
 
-<script src="mi-racha.js?v=20261215-001" defer></script>
+<script src="mi-racha.js?v=20261215-002" defer></script>
 ```

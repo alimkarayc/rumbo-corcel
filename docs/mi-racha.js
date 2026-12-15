@@ -3,7 +3,8 @@
 /* Mi racha: el cliente escribe su WhatsApp y un código de venta, y ve sus casillas.
    Lee el Apps Script ("consultarRacha", solo lectura). Todo lo que viene del
    servidor se muestra con textContent (nunca como HTML).
-   Prueba sin servidor: mi-racha.html?ejemplo=0 … ?ejemplo=5 o ?ejemplo=espera */
+   Prueba sin servidor: mi-racha.html?ejemplo=0 … ?ejemplo=5 o ?ejemplo=espera
+   (con 2, 3 y 4 la primera casilla es la de regalo; con 1, tarjeta nueva tras una yerba) */
 (function () {
   const API_URL =
     "https://script.google.com/macros/s/AKfycbw4cUPvEGWSCph_NEgPaj9dFhp3WgwmMxH2dMb_aw7aLqYsEkzxxOAD522mOz-iawzd/exec";
@@ -66,18 +67,23 @@
     return f.toLocaleDateString("es-CL", { day: "numeric", month: "long" });
   }
 
-  function dibujarCasillas(marcadas, meta) {
+  function dibujarCasillas(marcadas, meta, conRegalo) {
     casillas.textContent = "";
     for (let i = 1; i <= meta; i += 1) {
       const li = document.createElement("li");
-      li.className = "rr-casilla" + (i <= marcadas ? " rr-marcada" : "") + (i === meta ? " rr-premio" : "");
+      const deRegalo = conRegalo && i === 1;
+      li.className =
+        "rr-casilla" +
+        (i <= marcadas ? " rr-marcada" : "") +
+        (i === meta ? " rr-premio" : "") +
+        (deRegalo ? " rr-de-regalo" : "");
 
       const marca = document.createElement("span");
       marca.className = "rr-marca";
       marca.setAttribute("aria-hidden", "true");
       if (i <= marcadas) {
         const icono = document.createElement("i");
-        icono.className = "bi bi-check-lg";
+        icono.className = deRegalo ? "bi bi-gift" : "bi bi-check-lg";
         marca.appendChild(icono);
       } else {
         marca.textContent = String(i);
@@ -86,7 +92,9 @@
 
       const etiqueta = document.createElement("span");
       etiqueta.className = "rr-etiqueta";
-      etiqueta.textContent = i === meta ? "Yerba de regalo" : "Compra " + i;
+      if (i === meta) etiqueta.textContent = "Yerba de regalo";
+      else if (deRegalo) etiqueta.textContent = "Te la regalamos";
+      else etiqueta.textContent = "Compra " + (conRegalo ? i - 1 : i);
       li.appendChild(etiqueta);
 
       const lector = document.createElement("span");
@@ -110,7 +118,8 @@
       ? "Ejemplo de tarjeta"
       : nombre ? "Hola, " + nombre + "." : "Hola.";
 
-    dibujarCasillas(sellos, meta);
+    const casillaRegalo = datos.casillaRegalo === true;
+    dibujarCasillas(sellos, meta, casillaRegalo);
 
     let textoWsp = "Hola Rumbo Corcel, quiero hacer un pedido";
     if (premio === "listo") {
@@ -122,6 +131,9 @@
       estado.textContent = desde
         ? "Completaste tus compras. Tu yerba de regalo va en los pedidos que hagas desde el " + desde + "."
         : "Completaste tus compras. Escríbenos y te contamos desde cuándo va tu yerba de regalo.";
+    } else if (sellos === 0 && casillaRegalo) {
+      estado.textContent =
+        "Tu tarjeta está lista. Con tu próxima compra desde $10.000 marcas dos casillas: la de tu compra y una que te regalamos.";
     } else if (sellos === 0) {
       estado.textContent =
         "Tu tarjeta está lista para empezar. Con tu próxima compra desde $10.000 marcas la primera casilla.";
@@ -133,7 +145,10 @@
     }
 
     const completas = Number.isInteger(datos.rachasCompletas) ? datos.rachasCompletas : 0;
-    if (completas > 0 && premio === "ninguno") {
+    if (casillaRegalo && premio === "ninguno" && sellos > 0) {
+      detalle.textContent = "La primera casilla te la regalamos nosotros, por ser cliente de Rumbo Corcel.";
+      detalle.hidden = false;
+    } else if (completas > 0 && premio === "ninguno") {
       detalle.textContent =
         completas === 1
           ? "Ya completaste una racha con nosotros. Esta es tu tarjeta nueva."
@@ -229,12 +244,16 @@
   const ejemplo = new URLSearchParams(window.location.search).get("ejemplo");
   if (ejemplo !== null) {
     if (ejemplo === "espera") {
-      mostrarTarjeta({ meta: 5, sellos: 5, premio: "en_espera", premioDesde: "2027-01-14" }, true);
+      mostrarTarjeta({ meta: 5, sellos: 5, premio: "en_espera", premioDesde: "2027-01-14", casillaRegalo: true }, true);
     } else if (ejemplo === "listo" || ejemplo === "5") {
-      mostrarTarjeta({ meta: 5, sellos: 5, premio: "listo" }, true);
+      mostrarTarjeta({ meta: 5, sellos: 5, premio: "listo", casillaRegalo: true }, true);
     } else {
       const n = Math.max(0, Math.min(4, parseInt(ejemplo, 10) || 0));
-      mostrarTarjeta({ meta: 5, sellos: n, premio: "ninguno", rachasCompletas: n === 2 ? 1 : 0 }, true);
+      /* 1 = tarjeta nueva después de una yerba (ya sin casilla de regalo). */
+      mostrarTarjeta(
+        { meta: 5, sellos: n, premio: "ninguno", rachasCompletas: n === 1 ? 1 : 0, casillaRegalo: n !== 1 },
+        true
+      );
     }
   }
 })();

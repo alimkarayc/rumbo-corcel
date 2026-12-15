@@ -20,7 +20,8 @@
  *   sellos_para_beneficio       compras para el regalo (5). Ya existe.
  *   racha_monto_minimo          monto mínimo por compra (10000)
  *   racha_dias_minimos          días mínimos entre la primera compra de la racha y el regalo (0 = sin mínimo)
- *   racha_sello_bienvenida      VERDADERO = la tarjeta parte con una casilla marcada (FALSO)
+ *   racha_sello_bienvenida      VERDADERO = casilla de regalo: la primera compra que cuenta marca dos
+ *                               casillas, una sola vez por cliente (VERDADERO)
  *   racha_una_por_dia           VERDADERO = varias compras el mismo día cuentan como una (VERDADERO)
  *   racha_estados_excluidos     estados que no cuentan, separados por coma
  *                               (vencido, vencida, cancelado, cancelada, anulado, anulada, rechazado, rechazada, devuelto, devuelta)
@@ -128,24 +129,29 @@ function consultarRacha_(datos) {
     sellos: racha.sellos,
     premio: racha.premio,
     premioDesde: racha.premioDesde,
-    rachasCompletas: racha.rachasCompletas
+    rachasCompletas: racha.rachasCompletas,
+    casillaRegalo: racha.casillaRegalo
   };
 }
 
 /**
  * Recorre las compras válidas en orden y arma la tarjeta.
- * Devuelve { sellos, premio: "ninguno" | "listo" | "en_espera", premioDesde, rachasCompletas }.
+ * Casilla de regalo (racha_sello_bienvenida): una sola vez por número de WhatsApp, y solo
+ * cuando llega su primera compra que cuenta (desde el monto mínimo). Esa compra marca dos casillas.
+ * Devuelve { sellos, premio: "ninguno" | "listo" | "en_espera", premioDesde, rachasCompletas, casillaRegalo }.
  */
 function calcularRacha_(pedidos, cfg, ahora) {
   const compras = pedidos
     .filter(function (p) { return p.valido; })
     .sort(function (a, b) { return a.fecha - b.fecha; });
 
-  let sellos = cfg.selloBienvenida ? 1 : 0;
+  let sellos = 0;
   let inicioCiclo = null;
   let ultimoDia = "";
   let rachasCompletas = 0;
-  const premiosPendientes = []; // fechas desde las que vale cada regalo sin entregar
+  let regaloPorDar = cfg.selloBienvenida;
+  let regaloEnCiclo = false;
+  const premiosPendientes = []; // { desde, conRegalo } por cada yerba sin entregar
 
   compras.forEach(function (c) {
     // El pedido que llevó la yerba descuenta el regalo más antiguo.
@@ -157,30 +163,44 @@ function calcularRacha_(pedidos, cfg, ahora) {
 
     if (!inicioCiclo) inicioCiclo = c.fecha;
     sellos += 1;
+    if (regaloPorDar) {
+      sellos += 1;
+      regaloPorDar = false;
+      regaloEnCiclo = true;
+    }
 
     if (sellos >= cfg.meta) {
       const desde = new Date(Math.max(
         c.fecha.getTime(),
         inicioCiclo.getTime() + cfg.diasMinimos * 86400000
       ));
-      premiosPendientes.push(desde);
+      premiosPendientes.push({ desde: desde, conRegalo: regaloEnCiclo });
       rachasCompletas += 1;
       sellos = 0;
       inicioCiclo = null;
+      regaloEnCiclo = false;
     }
   });
 
   if (premiosPendientes.length) {
-    const desde = premiosPendientes[0];
+    const desde = premiosPendientes[0].desde;
     const listo = desde.getTime() <= ahora.getTime();
     return {
       sellos: cfg.meta,
       premio: listo ? "listo" : "en_espera",
       premioDesde: listo ? "" : Utilities.formatDate(desde, cfg.zona, "yyyy-MM-dd"),
-      rachasCompletas: rachasCompletas
+      rachasCompletas: rachasCompletas,
+      casillaRegalo: premiosPendientes[0].conRegalo
     };
   }
-  return { sellos: sellos, premio: "ninguno", premioDesde: "", rachasCompletas: rachasCompletas };
+  return {
+    sellos: sellos,
+    premio: "ninguno",
+    premioDesde: "",
+    rachasCompletas: rachasCompletas,
+    // true si la casilla de regalo está en esta tarjeta o llega con la próxima compra
+    casillaRegalo: regaloEnCiclo || regaloPorDar
+  };
 }
 
 function leerPedidosDelNumero_(whatsapp, cfg) {
@@ -249,7 +269,7 @@ function leerConfigRacha_() {
     meta: entero(mapa.sellos_para_beneficio, 5, 2, 10),
     montoMinimo: entero(mapa.racha_monto_minimo, 10000, 0, 10000000),
     diasMinimos: entero(mapa.racha_dias_minimos, 0, 0, 365),
-    selloBienvenida: sino(mapa.racha_sello_bienvenida, false),
+    selloBienvenida: sino(mapa.racha_sello_bienvenida, true),
     unaPorDia: sino(mapa.racha_una_por_dia, true),
     estadosExcluidos: excluidos,
     zona: Session.getScriptTimeZone() || "America/Santiago"
