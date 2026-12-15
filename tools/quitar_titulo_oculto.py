@@ -24,7 +24,7 @@ print(f"Título oculto quitado en {cambiados} páginas")
 sitemap = docs / "sitemap.xml"
 if sitemap.exists():
     xml = sitemap.read_text(encoding="utf-8")
-    nuevo = re.sub(r"\s*<url>\s*<loc>[^<]*/(?:404|mi-racha)\.html</loc>.*?</url>", "", xml, flags=re.S)
+    nuevo = re.sub(r"\s*<url>\s*<loc>[^<]*/(?:404|mi-racha|baja-novedades)\.html</loc>.*?</url>", "", xml, flags=re.S)
     if nuevo != xml:
         sitemap.write_text(nuevo, encoding="utf-8")
         print("404 y Mi racha fuera del sitemap")

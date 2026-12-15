@@ -39,3 +39,53 @@ Propuesta del 15-dic-2026. **Nada de esto está publicado**: el Apps Script y la
 - **Una casilla por día** (`racha_una_por_dia`): decidido (15-dic): prendida. Viene prendida aunque la clave no exista; para apagarla, escribir FALSO.
 - **Monto:** se cuenta el `Subtotal` (productos, sin envío). Si prefieres el total con envío, se cambia en una línea.
 - **Clave repetida:** `origen_comuna` y `origen_region` aparecen dos veces en Configuracion (Rancagua y O'Higgins, y más abajo Quilicura y Región Metropolitana). `racha.gs` no las usa, pero conviene revisar cuál lee el código de envíos y dejar una sola.
+
+# Correos de la racha (`correos.gs`)
+
+Decidido por Luis el 15-dic ("Las dos"). **Nada de esto está publicado** y los recordatorios no se activan hasta que Luis lo diga.
+
+## Qué hace
+
+1. **Línea de racha en el correo de confirmación** (a todos los que compran): "Llevas 3 de 5 casillas. Te faltan 2 compras desde $10.000 para tu 1 kg de yerba mate de regalo." más el link a Mi racha. Va pegada a una compra, así que es parte del correo del pedido.
+2. **Recordatorios solo a quien acepta.** En el checkout aparece una casilla **sin marcar**: "Quiero recibir por correo novedades y recordatorios de mi racha. Máximo uno al mes y te puedes dar de baja cuando quieras." Si la marca, el permiso queda con fecha en la pestaña nueva **Novedades**. Cada recordatorio trae un link de baja que lleva a `rumbocorcel.cl/baja-novedades.html`; la baja se confirma con un botón y queda con fecha.
+
+## Reglas de los recordatorios
+
+- Solo a quien marcó la casilla, tiene al menos una compra confirmada y no está de baja.
+- Primer recordatorio a los **30 días** sin comprar; entre dos recordatorios, **30 días** como mínimo (máximo uno al mes).
+- Después de **3** recordatorios seguidos sin que vuelva a comprar, se detienen hasta su próxima compra.
+- Uno por WhatsApp aunque haya dejado dos correos. Máximo 40 por día y siempre quedan 30 correos de la cuota diaria de Gmail para las confirmaciones.
+- Si su yerba está lista, el asunto es "Tu yerba de regalo te está esperando"; si le falta una, "Te falta una sola casilla para tu yerba"; si no, "Tu racha matera va en 3 de 5". Sin apuro inventado ni descuentos.
+
+## Orden seguro para aplicarlo (después de los pasos de `racha.gs`)
+
+1. **Agregar `Correos.gs`** con el contenido de `correos.gs` (usa funciones de `Racha.gs`, que tiene que estar antes).
+2. **En `doPost(e)`**, junto a las líneas de la racha:
+   ```js
+   const respuestaNovedades = intentarNovedades_(e);
+   if (respuestaNovedades) return respuestaNovedades;
+   ```
+3. **En `crearReserva`**, después de crear la reserva (con el IDPedido ya asignado):
+   ```js
+   if (cliente && cliente.aceptaNovedades === true) registrarNovedades_(cliente, idPedido);
+   ```
+   (`cliente` es `payload.cliente`; el nombre de la variable puede ser otro en el código actual: revisar antes).
+4. **En el correo de confirmación de pago**, al armar el cuerpo, después de guardar `FechaPagoConfirmado` y `CodigoVenta`:
+   ```js
+   const racha = textoRachaParaCorreo_(whatsappDelPedido);
+   // texto plano: cuerpo += "\n\n" + racha.texto;   HTML: html += racha.html;
+   ```
+   Si algo falla, devuelve textos vacíos y el correo sale igual que hoy.
+5. **Publicar una versión nueva** de la implementación (la URL no cambia) y hacer un pedido de prueba de Luis **marcando la casilla**: revisar que aparece la fila en Novedades con fecha, y que al confirmar el pago el correo trae la línea de la racha.
+6. **Ver un recordatorio de muestra:** en `enviarMuestraRecordatorio` escribir el correo de Luis en `paraMi` y ejecutarla. Solo le llega a ese correo.
+7. **Ver a quién le llegaría hoy, sin enviar nada:** ejecutar `probarRecordatorios` y mirar el registro.
+8. **Publicar la web** (checkout con la casilla, `baja-novedades.html` y la política de privacidad actualizada) solo con "publica el N". Va **después** del paso 5, para que ninguna casilla marcada se pierda.
+9. **Activar los recordatorios, solo cuando Luis lo diga:** en Configuracion agregar `recordatorios_activos` = VERDADERO y ejecutar una vez `instalarRecordatorios` (corre todos los días cerca de las 11:00). Para apagarlos: `recordatorios_activos` = FALSO, o ejecutar `quitarRecordatorios`.
+
+Claves opcionales en Configuracion (si faltan, valen lo que está entre paréntesis): `recordatorios_dias_sin_compra` (30), `recordatorios_dias_entre` (30), `recordatorios_max_sin_compra` (3), `recordatorios_max_por_dia` (40).
+
+## Cuidado de los datos
+
+- La casilla viene **sin marcar** y no condiciona la compra. La política de privacidad dice para qué es, cada cuánto escribimos y cómo darse de baja.
+- La baja se hace con un botón en la web y no al abrir el link, para que el revisor automático de algunos correos no dé de baja a nadie. El link usa `#t=...`, que no viaja a ningún servidor, y la página lo borra de la barra antes de que cargue la medición.
+- La pestaña Novedades guarda solo correo, WhatsApp, fechas y el identificador del link de baja.

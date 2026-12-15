@@ -672,7 +672,9 @@ if (
         region,
         comuna,
         direccion: direccionPedido,
-        tipoEntrega
+        tipoEntrega,
+        // Solo true si la persona marcó la casilla (viene sin marcar).
+        aceptaNovedades: formData.get("aceptaNovedades") === "si"
       },
 
       entrega: pendingDeliveryData,
@@ -1186,6 +1188,19 @@ function handleAppsScriptMessage(event) {
             </p>
           </div>
         </div>
+        <label class="checkout-optin">
+          <input
+            type="checkbox"
+            name="aceptaNovedades"
+            value="si">
+
+          <span>
+            Quiero recibir por correo novedades y recordatorios
+            de mi racha. Máximo uno al mes y te puedes dar de
+            baja cuando quieras.
+          </span>
+        </label>
+
         <div class="turnstile-section">
   <p>
     Verificación de seguridad
