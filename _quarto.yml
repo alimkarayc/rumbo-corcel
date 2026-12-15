@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: docs
+  # Solo las páginas del sitio: las notas internas de tools/ nunca se publican.
+  render:
+    - "*.qmd"
+    - "!tools/"
   post-render: python3 tools/quitar_titulo_oculto.py
 
 resources:
@@ -13,6 +17,9 @@ resources:
   - checkout.css
   - busqueda-productos.js
   - rc-sitio.js
+  - mi-racha.js
+  - mi-racha.css
+  - baja-novedades.js
   - fonts/**
   - llms.txt
   - compartir.html

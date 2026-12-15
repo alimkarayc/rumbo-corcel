@@ -1,0 +1,73 @@
+---
+title: "Mi racha"
+pagetitle: "Mi racha de compras"
+description: "Revisa tu racha de compras en Rumbo Corcel: con tu primera compra te regalamos una casilla, cada compra desde $10.000 suma una y con la quinta te regalamos 1 kg de yerba mate."
+page-layout: full
+title-block-banner: false
+search: false
+include-in-header:
+  text: |
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="mi-racha.css?v=20261215-003">
+---
+
+```{=html}
+<div class="guia-page rr">
+
+  <header class="guia-hero rr-hero">
+    <h1>Tu racha matera</h1>
+    <p>Con tu primera compra te regalamos una casilla extra. Cada compra desde $10.000 suma una y, con la quinta casilla, tu pedido siguiente lleva 1 kg de yerba mate de regalo.</p>
+  </header>
+
+  <div class="guia-container rr-contenedor">
+
+    <section class="rr-consulta" aria-labelledby="rr-consulta-titulo">
+      <h2 id="rr-consulta-titulo">Revisa tus casillas</h2>
+      <p class="guia-lead">Escribe el WhatsApp con el que compraste y el código de venta de cualquiera de tus compras. El código viene en el correo que te llega cuando confirmamos tu pago.</p>
+
+      <form class="rr-form" id="rr-form" novalidate>
+        <div class="rr-campo">
+          <label for="rr-whatsapp">Tu WhatsApp</label>
+          <input id="rr-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="9 1234 5678" maxlength="20" required aria-describedby="rr-whatsapp-ayuda">
+          <small id="rr-whatsapp-ayuda">El mismo número que pusiste al comprar.</small>
+        </div>
+        <div class="rr-campo">
+          <label for="rr-codigo">Código de venta</label>
+          <input id="rr-codigo" name="codigo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RC-…" maxlength="24" required aria-describedby="rr-codigo-ayuda">
+          <small id="rr-codigo-ayuda">Sirve el de cualquier compra con pago confirmado.</small>
+        </div>
+        <button class="button button-primary rr-enviar" type="submit">Ver mi racha</button>
+      </form>
+
+      <p class="rr-mensaje" id="rr-mensaje" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="rr-tarjeta" id="rr-tarjeta" aria-labelledby="rr-tarjeta-titulo" hidden>
+      <p class="rr-saludo" id="rr-saludo"></p>
+      <h2 id="rr-tarjeta-titulo">Tu tarjeta de racha</h2>
+      <ol class="rr-casillas" id="rr-casillas" aria-label="Casillas de tu racha"></ol>
+      <p class="rr-estado" id="rr-estado"></p>
+      <p class="rr-detalle" id="rr-detalle" hidden></p>
+      <div class="guia-cta-acciones rr-acciones">
+        <a class="button button-primary" id="rr-catalogo" href="/catalogo.html">Ver el catálogo</a>
+        <a class="button rr-boton-wsp" id="rr-wsp" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+      <button class="rr-otra" type="button" id="rr-otra">Consultar otro número</button>
+    </section>
+
+    <section class="rr-reglas" aria-labelledby="rr-reglas-titulo">
+      <h2 id="rr-reglas-titulo">Cómo funciona</h2>
+      <ol class="rr-pasos">
+        <li><strong>Compra desde $10.000.</strong> Cada compra con pago confirmado de $10.000 o más en productos suma una casilla. Las compras de un mismo día cuentan como una.</li>
+        <li><strong>La primera va por nosotros.</strong> Con tu primera compra te regalamos una casilla extra, así tu primera yerba llega con cuatro compras.</li>
+        <li><strong>Junta cinco casillas.</strong> Todas tus compras con el mismo WhatsApp suman en la misma tarjeta.</li>
+        <li><strong>Te llevas tu yerba.</strong> Con la quinta casilla, tu pedido siguiente lleva 1 kg de yerba mate de regalo. Después tu tarjeta parte de nuevo, ahora con cinco compras.</li>
+      </ol>
+      <p class="rr-nota">Las casillas aparecen cuando confirmamos el pago de tu compra. Si te falta una, escríbenos por WhatsApp con tu código de venta y la revisamos.</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="mi-racha.js?v=20261215-004" defer></script>
+```

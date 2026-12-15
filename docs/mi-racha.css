@@ -1,0 +1,404 @@
+/* MI RACHA (dic 2026): página a la que lleva el QR del empaque.
+   Solo carga en mi-racha.html. Usa las variables de la paleta Cuero y Bosque (styles.css). */
+
+.rr-hero h1 {
+  max-width: 16ch;
+}
+
+.rr-contenedor {
+  max-width: 720px;
+}
+
+.rr-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Consulta */
+.rr-consulta,
+.rr-tarjeta {
+  background: var(--rc-hueso);
+  border: 1px solid rgb(var(--rc-cuero-rgb) / 0.22);
+  border-radius: 18px;
+  padding: 1.75rem 1.5rem;
+}
+
+.rr-consulta h2,
+.rr-tarjeta h2,
+.rr-reglas h2 {
+  border: 0;
+  color: var(--rc-bosque);
+}
+
+.rr-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.rr-campo {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rr-campo label {
+  font-weight: 700;
+  color: var(--rc-bosque);
+}
+
+.rr-campo input {
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  font-size: 16px; /* evita el zoom de iOS al escribir */
+  font-family: var(--font-body);
+  color: var(--rc-bosque);
+  background: var(--rc-hueso);
+  border: 1px solid rgb(var(--rc-cuero-rgb) / 0.45);
+  border-radius: 0.5rem;
+}
+
+.rr-campo input::placeholder {
+  color: var(--rc-gris-calido);
+}
+
+.rr-campo input[aria-invalid="true"] {
+  border-color: var(--rc-error);
+}
+
+.rr-campo small {
+  color: var(--rc-gris-calido);
+  font-size: 0.88rem;
+}
+
+.rr-enviar {
+  justify-self: start;
+}
+
+.rr-enviar:disabled {
+  opacity: 0.6;
+  transform: none;
+  cursor: progress;
+}
+
+.rr-mensaje {
+  margin: 1.1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--rc-niebla-claro);
+  color: var(--rc-bosque);
+}
+
+.rr-mensaje[data-tipo="error"] {
+  background: var(--rc-error-fondo);
+  color: var(--rc-error-texto);
+}
+
+/* Tarjeta */
+.rr-saludo {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--rc-pampa);
+}
+
+.rr-casillas {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1.4rem 0 1.2rem;
+  padding: 0;
+}
+
+.rr-casilla {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.rr-marca {
+  display: grid;
+  place-items: center;
+  width: min(64px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed rgb(var(--rc-cuero-rgb) / 0.55);
+  background: var(--rc-crema-claro);
+  color: var(--rc-gris-calido);
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.rr-marcada .rr-marca {
+  border: 2px solid var(--rc-bosque);
+  background: var(--rc-bosque);
+  color: var(--rc-crema);
+  font-size: 1.6rem;
+}
+
+.rr-premio .rr-marca {
+  border-color: var(--rc-bronce);
+  border-style: solid;
+  box-shadow: 0 0 0 4px rgb(var(--rc-bronce-rgb) / 0.22);
+}
+
+.rr-premio.rr-marcada .rr-marca {
+  background: var(--rc-bronce);
+  color: var(--rc-bosque-900);
+}
+
+.rr-etiqueta {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--rc-gris-calido);
+}
+
+.rr-premio .rr-etiqueta {
+  font-weight: 700;
+  color: var(--rc-bosque);
+}
+
+.rr-estado {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--rc-bosque);
+  margin: 0 0 0.6rem;
+}
+
+.rr-detalle {
+  color: rgb(var(--rc-bosque-rgb) / 0.8);
+  margin: 0 0 0.6rem;
+}
+
+.rr-acciones {
+  justify-content: flex-start;
+  margin-top: 1.2rem;
+}
+
+.rr-boton-wsp {
+  color: var(--rc-bosque);
+  background-color: transparent;
+  border-color: rgb(var(--rc-bosque-rgb) / 0.55);
+}
+
+.rr-boton-wsp:hover {
+  color: var(--rc-bosque);
+  border-color: var(--rc-bosque);
+  background-color: rgb(var(--rc-bosque-rgb) / 0.06);
+}
+
+.rr-otra {
+  margin-top: 1.1rem;
+  padding: 0.4rem 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--rc-bosque);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--rc-bronce);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Reglas */
+.rr-reglas {
+  margin-top: 2.6rem;
+}
+
+.rr-pasos {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.rr-pasos li {
+  margin-bottom: 0.7rem;
+  color: rgb(var(--rc-bosque-rgb) / 0.88);
+}
+
+.rr-pasos strong {
+  color: var(--rc-bosque);
+}
+
+.rr-nota {
+  margin-top: 1rem;
+  color: rgb(var(--rc-bosque-rgb) / 0.78);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 575.98px) {
+  .rr-consulta,
+  .rr-tarjeta {
+    padding: 1.4rem 1.1rem;
+  }
+
+  .rr-casillas {
+    gap: 0.35rem;
+  }
+
+  .rr-marca {
+    font-size: 1.05rem;
+  }
+
+  .rr-marcada .rr-marca {
+    font-size: 1.3rem;
+  }
+
+  .rr-etiqueta {
+    font-size: 0.72rem;
+  }
+
+  .rr-acciones .button,
+  .rr-enviar {
+    width: 100%;
+  }
+}
+
+.rr [hidden] {
+  display: none !important;
+}
+
+/* Casilla de regalo (la primera, una sola vez por cliente) */
+.rr-de-regalo .rr-marca {
+  border-style: solid;
+  border-color: var(--rc-pampa);
+}
+
+.rr-de-regalo.rr-marcada .rr-marca {
+  background: var(--rc-pampa);
+  border-color: var(--rc-pampa);
+  color: var(--rc-crema);
+}
+
+.rr-de-regalo .rr-etiqueta {
+  font-weight: 700;
+  color: var(--rc-pampa);
+}
+
+/* Emoción (15-dic): las casillas se marcan una tras otra, la de la yerba brilla
+   y, con la racha completa, cae un confeti breve. Nada se mueve con
+   prefers-reduced-motion. */
+.rr-tarjeta {
+  position: relative;
+  overflow: hidden;
+}
+
+.rr-anima .rr-marcada .rr-marca {
+  animation: rr-marcar 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+  animation-delay: calc(var(--i, 0) * 0.16s);
+}
+
+.rr-completa .rr-anima .rr-premio.rr-marcada .rr-marca {
+  animation:
+    rr-marcar 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.35) both,
+    rr-brillo 1.5s ease-out 3;
+  animation-delay: calc(var(--i, 0) * 0.16s), calc(var(--i, 0) * 0.16s + 0.5s);
+}
+
+.rr-casi .rr-premio .rr-marca {
+  animation: rr-brillo 1.8s ease-out 1s 3;
+}
+
+@keyframes rr-marcar {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rr-brillo {
+  0% {
+    box-shadow: 0 0 0 4px rgb(var(--rc-bronce-rgb) / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgb(var(--rc-bronce-rgb) / 0);
+  }
+}
+
+.rr-tarjeta.rr-completa {
+  border: 2px solid var(--rc-bronce);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(var(--rc-bronce-rgb) / 0.16), transparent 70%),
+    var(--rc-hueso);
+}
+
+.rr-completa .rr-saludo {
+  font-size: 1.3rem;
+  color: var(--rc-cuero);
+}
+
+.rr-completa h2 {
+  font-size: clamp(1.9rem, 6vw, 2.4rem);
+}
+
+.rr-completa .rr-estado {
+  font-size: 1.2rem;
+}
+
+.rr-confeti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rr-confeti span {
+  position: absolute;
+  top: -14px;
+  left: var(--x);
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+  animation: rr-caer var(--d) cubic-bezier(0.25, 0.6, 0.4, 1) var(--t) forwards;
+}
+
+.rr-confeti span.rr-redonda {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+@keyframes rr-caer {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), 560px, 0) rotate(var(--r));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-anima .rr-marcada .rr-marca,
+  .rr-completa .rr-anima .rr-premio.rr-marcada .rr-marca,
+  .rr-casi .rr-premio .rr-marca {
+    animation: none;
+  }
+
+  .rr-confeti {
+    display: none;
+  }
+}
