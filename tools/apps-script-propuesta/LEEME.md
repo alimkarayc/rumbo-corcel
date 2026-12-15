@@ -110,3 +110,37 @@ Si se llega al tope del día, agrega "los que faltan salen mañana". Si la revis
 - La casilla viene **sin marcar** y no condiciona la compra. La política de privacidad dice para qué es, cada cuánto escribimos y cómo darse de baja.
 - La baja se hace con un botón en la web y no al abrir el link, para que el revisor automático de algunos correos no dé de baja a nadie. El link usa `#t=...`, que no viaja a ningún servidor, y la página lo borra de la barra antes de que cargue la medición.
 - La pestaña Novedades guarda solo correo, WhatsApp, fechas y el identificador del link de baja.
+
+# Correo "Tu pedido ya va en camino" (`despacho.gs`)
+
+Propuesta del 15-dic-2026 (pedido de Luis: un correo más formal cuando el pedido sale, con el número de seguimiento). **Nada de esto está publicado**: el Apps Script y la planilla siguen igual.
+
+## Qué hace
+
+- Cambia solo el **contenido** del correo de despacho. Cuándo sale no cambia: el código actual ya lo manda cuando se anota el `NumeroOS` y `EstadoEnvio` pasa a "Ingresado en Blue Express" o "Despachado" (`rcEnviarDespachoPorFila_`). No se agrega un activador nuevo, así no sale dos veces.
+- Trae: número de seguimiento destacado, transportista, destino y fecha de ingreso; botón **Seguir mi envío** a la página oficial de seguimiento de Blue Express; el envío por pagar (con el monto si está anotado); detalle de la compra y total pagado; la guía de curado si lleva un mate o un kit; y el avance de la racha (casillas) solo si `Racha.gs` ya está en el proyecto.
+- Solo tres emojis, como pidió Luis: 🧉 🚚 🇨🇱.
+- **Se lee bien en modo claro y oscuro** (ajuste del 15-dic, tras ver el correo de Antonia en Gmail para iPhone en modo oscuro: el título, el botón y la racha quedaban casi ilegibles):
+  - Ningún texto claro sobre fondo oscuro. El encabezado y la racha van en crema y arena con texto verde; Gmail invierte esos colores y quedan legibles.
+  - El botón "Seguir mi envío" es dorado con texto verde y borde, así se ve aunque el cliente le quite el fondo.
+  - `color-scheme: light dark` y una hoja para modo oscuro que usan Apple Mail, Mail de iPhone y Outlook/Hotmail (`[data-ogsc]`), con la paleta de la marca de noche.
+
+## Cómo aplicarlo (desde el Chrome del PC)
+
+1. **Agregar `Despacho.gs`** con el contenido de `despacho.gs`.
+2. **En `rcEnviarDespachoPorFila_`**, cambiar el armado del correo por:
+   ```js
+   const correo = correoEnCamino_(datosEnCaminoDesdePedido_(p, rcItems_(p.idpedido, p.items)));
+   rcSendMail_({ to, subject: correo.subject, body: correo.body, htmlBody: correo.htmlBody, name, replyTo });
+   ```
+   Revisar antes que `p` tenga los encabezados en minúscula (`nombre`, `codigoventa`, `numeroos`, `comuna`, `region`, `fechadespacho`, `totalestimado`, `whatsapp`). Si se llaman distinto, corregir solo `datosEnCaminoDesdePedido_`.
+3. **Opcional:** columna nueva `MontoPorPagar` en Pedidos, para que el correo diga cuánto se le paga a Blue al recibir. Si está vacía, el correo lo dice sin monto.
+4. **Ver una muestra:** en `enviarMuestraEnCamino` escribir el correo de Luis en `paraMi` y ejecutarla. Solo le llega a ese correo, con datos de ejemplo.
+5. **Publicar una versión nueva** de la implementación del panel admin y del checkout (la URL no cambia) y probar con un pedido de prueba de Luis.
+
+## Para revisar con Luis
+
+- El link de seguimiento lleva a la página oficial de Blue Express sin el número cargado; la persona lo copia del correo. No se encontró en el sitio de Blue una dirección confirmada que abra el envío directo.
+- Racha: con la casilla de regalo (`racha_sello_bienvenida`), la primera compra marca dos casillas y el correo dice "Con tu primera compra marcaste 2 casillas: una de regalo y la de esta compra. Llevas 2 de 5." (confirmado por Luis el 15-dic: "2 de 5").
+
+Prueba local sin Apps Script: `node tools/apps-script-propuesta/prueba_despacho.js` escribe `despacho_muestra.html` con datos de ejemplo.
