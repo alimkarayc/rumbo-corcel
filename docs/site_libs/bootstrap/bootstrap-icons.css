@@ -25,6 +25,7 @@
 .bi-caret-down-fill::before { content: "\f229"; }
 .bi-cart3::before { content: "\f244"; }
 .bi-chat-dots::before { content: "\f24a"; }
+.bi-check-lg::before { content: "\f633"; }
 .bi-check2::before { content: "\f272"; }
 .bi-chevron-down::before { content: "\f282"; }
 .bi-chevron-right::before { content: "\f285"; }

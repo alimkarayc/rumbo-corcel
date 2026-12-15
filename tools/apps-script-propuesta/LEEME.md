@@ -1,0 +1,40 @@
+# Racha de compras: lo que falta en el Apps Script y la planilla
+
+Propuesta del 15-dic-2026. **Nada de esto está publicado**: el Apps Script y la planilla siguen igual que hoy. La página `mi-racha.html` funciona en modo ejemplo (`mi-racha.html?ejemplo=3`) y, sin estos pasos, a una consulta real le responde "No pudimos revisar tu racha en este momento".
+
+## Qué hace `racha.gs`
+
+- Agrega una sola acción nueva de **solo lectura**: `consultarRacha`. No escribe en ninguna pestaña.
+- Calcula la racha directo desde **Pedidos** (compras con `FechaPagoConfirmado` y `CodigoVenta`, estado no vencido ni anulado, `Subtotal` desde $10.000). Así la tarjeta siempre cuadra con lo que ya está en la planilla, sin llevar la cuenta dos veces.
+- El regalo entregado se marca escribiendo **"racha"** en la columna `Regalo` del pedido que lleva la yerba (por ejemplo, "Yerba 1 kg racha"). Con eso la tarjeta del cliente parte de nuevo.
+- Pide WhatsApp + código de venta, limita intentos (5 fallidos por número o por código = 15 min; 40 fallidos en total cada 10 min = pausa para todos) y responde solo el nombre de pila y las casillas.
+
+## Orden seguro para aplicarlo (desde el Chrome del PC)
+
+1. **Leer antes de tocar.** En el editor, buscar dónde se usan `descuento_beneficio`, `dias_minimos_beneficio`, `sellos_para_beneficio`, `SelloOtorgado`, `CodigoBeneficioAplicado` y `Descuento` en Código.gs y Admin.gs, y anotar qué hace hoy el programa de sellos (si da descuento solo, si escribe en Clientes y MovimientosSellos).
+2. **Agregar `Racha.gs`** con el contenido de `racha.gs` y poner como primera línea de `doPost(e)`:
+   ```js
+   const respuestaRacha = intentarRacha_(e);
+   if (respuestaRacha) return respuestaRacha;
+   ```
+   Guardar y ejecutar `probarRacha` con un WhatsApp y un código reales de una compra confirmada (mira el resultado en el registro).
+3. **Publicar una versión nueva** de la implementación del checkout (la `AKfycbw4cUPvEG…`, hoy v27): Implementar → Administrar implementaciones → lápiz → Nueva versión. La URL no cambia. Probar después un pedido de prueba de Luis para confirmar que crearReserva e informarTransferencia siguen bien. Si algo falla, volver a la v27.
+4. **Apagar el descuento del programa de sellos** para que no se junte con el regalo. En Configuracion: dejar **una sola** fila `descuento_beneficio` (hoy está dos veces, con 5 y 10) con valor **0**. Va en 0 y no vacía, porque el código espera un número. Hacerlo después del paso 1, para confirmar que 0 no rompe nada.
+5. **Agregar las claves nuevas** en Configuracion (las que no se agreguen usan el valor entre paréntesis):
+   | Clave | Valor sugerido | Qué hace |
+   |---|---|---|
+   | `racha_monto_minimo` | 10000 | Monto mínimo por compra (solo productos, sin envío) |
+   | `racha_dias_minimos` | 0 | Días mínimos entre la primera compra de la racha y el regalo |
+   | `racha_sello_bienvenida` | FALSO | VERDADERO = la tarjeta parte con una casilla marcada |
+   | `racha_una_por_dia` | FALSO | VERDADERO = dos compras el mismo día cuentan como una |
+   `sellos_para_beneficio` (5) ya existe y se reutiliza.
+6. **Probar la página** en el celular con una compra real y con un código equivocado.
+7. **Publicar la web** (este PR) solo con "publica el N".
+
+## Decisiones para Luis
+
+- **30 días mínimos:** el sistema viejo tiene `dias_minimos_beneficio` en 30. La racha nueva no lo usa: tiene su propia clave en 0. Recomendado dejarla en 0, porque castiga al que compra seguido, que es justo el cliente que se quiere premiar.
+- **Primera casilla de regalo** (`racha_sello_bienvenida`): lista para prender. Hace que la primera yerba salga con 4 compras.
+- **Una casilla por día** (`racha_una_por_dia`): evita que alguien parta una compra de $50.000 en cinco de $10.000 el mismo día. Recomendado prenderla.
+- **Monto:** se cuenta el `Subtotal` (productos, sin envío). Si prefieres el total con envío, se cambia en una línea.
+- **Clave repetida:** `origen_comuna` y `origen_region` aparecen dos veces en Configuracion (Rancagua y O'Higgins, y más abajo Quilicura y Región Metropolitana). `racha.gs` no las usa, pero conviene revisar cuál lee el código de envíos y dejar una sola.

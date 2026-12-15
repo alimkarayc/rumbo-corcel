@@ -13,6 +13,8 @@ resources:
   - checkout.css
   - busqueda-productos.js
   - rc-sitio.js
+  - mi-racha.js
+  - mi-racha.css
   - fonts/**
   - llms.txt
   - compartir.html

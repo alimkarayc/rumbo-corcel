@@ -1,0 +1,268 @@
+/* MI RACHA (dic 2026): página a la que lleva el QR del empaque.
+   Solo carga en mi-racha.html. Usa las variables de la paleta Cuero y Bosque (styles.css). */
+
+.rr-hero h1 {
+  max-width: 16ch;
+}
+
+.rr-contenedor {
+  max-width: 720px;
+}
+
+.rr-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Consulta */
+.rr-consulta,
+.rr-tarjeta {
+  background: var(--rc-hueso);
+  border: 1px solid rgb(var(--rc-cuero-rgb) / 0.22);
+  border-radius: 18px;
+  padding: 1.75rem 1.5rem;
+}
+
+.rr-consulta h2,
+.rr-tarjeta h2,
+.rr-reglas h2 {
+  border: 0;
+  color: var(--rc-bosque);
+}
+
+.rr-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.rr-campo {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rr-campo label {
+  font-weight: 700;
+  color: var(--rc-bosque);
+}
+
+.rr-campo input {
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  font-size: 16px; /* evita el zoom de iOS al escribir */
+  font-family: var(--font-body);
+  color: var(--rc-bosque);
+  background: var(--rc-hueso);
+  border: 1px solid rgb(var(--rc-cuero-rgb) / 0.45);
+  border-radius: 0.5rem;
+}
+
+.rr-campo input::placeholder {
+  color: var(--rc-gris-calido);
+}
+
+.rr-campo input[aria-invalid="true"] {
+  border-color: var(--rc-error);
+}
+
+.rr-campo small {
+  color: var(--rc-gris-calido);
+  font-size: 0.88rem;
+}
+
+.rr-enviar {
+  justify-self: start;
+}
+
+.rr-enviar:disabled {
+  opacity: 0.6;
+  transform: none;
+  cursor: progress;
+}
+
+.rr-mensaje {
+  margin: 1.1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--rc-niebla-claro);
+  color: var(--rc-bosque);
+}
+
+.rr-mensaje[data-tipo="error"] {
+  background: var(--rc-error-fondo);
+  color: var(--rc-error-texto);
+}
+
+/* Tarjeta */
+.rr-saludo {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--rc-pampa);
+}
+
+.rr-casillas {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1.4rem 0 1.2rem;
+  padding: 0;
+}
+
+.rr-casilla {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.rr-marca {
+  display: grid;
+  place-items: center;
+  width: min(64px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed rgb(var(--rc-cuero-rgb) / 0.55);
+  background: var(--rc-crema-claro);
+  color: var(--rc-gris-calido);
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.rr-marcada .rr-marca {
+  border: 2px solid var(--rc-bosque);
+  background: var(--rc-bosque);
+  color: var(--rc-crema);
+  font-size: 1.6rem;
+}
+
+.rr-premio .rr-marca {
+  border-color: var(--rc-bronce);
+  border-style: solid;
+  box-shadow: 0 0 0 4px rgb(var(--rc-bronce-rgb) / 0.22);
+}
+
+.rr-premio.rr-marcada .rr-marca {
+  background: var(--rc-bronce);
+  color: var(--rc-bosque-900);
+}
+
+.rr-etiqueta {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--rc-gris-calido);
+}
+
+.rr-premio .rr-etiqueta {
+  font-weight: 700;
+  color: var(--rc-bosque);
+}
+
+.rr-estado {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--rc-bosque);
+  margin: 0 0 0.6rem;
+}
+
+.rr-detalle {
+  color: rgb(var(--rc-bosque-rgb) / 0.8);
+  margin: 0 0 0.6rem;
+}
+
+.rr-acciones {
+  justify-content: flex-start;
+  margin-top: 1.2rem;
+}
+
+.rr-boton-wsp {
+  color: var(--rc-bosque);
+  background-color: transparent;
+  border-color: rgb(var(--rc-bosque-rgb) / 0.55);
+}
+
+.rr-boton-wsp:hover {
+  color: var(--rc-bosque);
+  border-color: var(--rc-bosque);
+  background-color: rgb(var(--rc-bosque-rgb) / 0.06);
+}
+
+.rr-otra {
+  margin-top: 1.1rem;
+  padding: 0.4rem 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--rc-bosque);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--rc-bronce);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Reglas */
+.rr-reglas {
+  margin-top: 2.6rem;
+}
+
+.rr-pasos {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.rr-pasos li {
+  margin-bottom: 0.7rem;
+  color: rgb(var(--rc-bosque-rgb) / 0.88);
+}
+
+.rr-pasos strong {
+  color: var(--rc-bosque);
+}
+
+.rr-nota {
+  margin-top: 1rem;
+  color: rgb(var(--rc-bosque-rgb) / 0.78);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 575.98px) {
+  .rr-consulta,
+  .rr-tarjeta {
+    padding: 1.4rem 1.1rem;
+  }
+
+  .rr-casillas {
+    gap: 0.35rem;
+  }
+
+  .rr-marca {
+    font-size: 1.05rem;
+  }
+
+  .rr-marcada .rr-marca {
+    font-size: 1.3rem;
+  }
+
+  .rr-etiqueta {
+    font-size: 0.72rem;
+  }
+
+  .rr-acciones .button,
+  .rr-enviar {
+    width: 100%;
+  }
+}
+
+.rr [hidden] {
+  display: none !important;
+}

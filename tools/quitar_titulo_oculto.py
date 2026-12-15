@@ -20,14 +20,14 @@ for html in docs.rglob("*.html"):
         cambiados += 1
 print(f"Título oculto quitado en {cambiados} páginas")
 
-# La página 404 no va en el sitemap (lleva noindex).
+# La 404 y Mi racha no van en el sitemap (llevan noindex).
 sitemap = docs / "sitemap.xml"
 if sitemap.exists():
     xml = sitemap.read_text(encoding="utf-8")
-    nuevo = re.sub(r"\s*<url>\s*<loc>[^<]*/404\.html</loc>.*?</url>", "", xml, flags=re.S)
+    nuevo = re.sub(r"\s*<url>\s*<loc>[^<]*/(?:404|mi-racha)\.html</loc>.*?</url>", "", xml, flags=re.S)
     if nuevo != xml:
         sitemap.write_text(nuevo, encoding="utf-8")
-        print("404 fuera del sitemap")
+        print("404 y Mi racha fuera del sitemap")
 
 # Quarto a veces no vuelve a copiar styles.css a docs/: se copia aquí si cambió.
 import shutil
