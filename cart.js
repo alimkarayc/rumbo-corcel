@@ -36,6 +36,16 @@ document.addEventListener(
       }
     );
 
+    /* checkout.js devuelve al carrito los productos de una reserva
+       vencida: se vuelve a leer lo guardado. */
+    window.addEventListener(
+      "rumbo:carrito-recargar",
+      () => {
+        cart = loadCart();
+        renderCart();
+      }
+    );
+
 
     /* =====================================================
        AGREGAR PRODUCTOS
@@ -248,6 +258,17 @@ document.addEventListener(
         )
         ?.addEventListener(
         "input",
+          handlePersonalizationInput_
+        );
+
+      /* Teclados con texto predictivo (Android): se limpia al
+         terminar de escribir la palabra para no duplicar letras. */
+      document
+        .querySelector(
+          "[data-cart-content]"
+        )
+        ?.addEventListener(
+          "compositionend",
           handlePersonalizationInput_
         );
 
@@ -900,6 +921,9 @@ function renderPersonalizacion_(item) {
                             : ""
                         }
                         placeholder="Ej.: CYL"
+                        autocapitalize="characters"
+                        autocorrect="off"
+                        spellcheck="false"
                         autocomplete="off">
 
                       <small>
@@ -932,6 +956,10 @@ function handlePersonalizationInput_(event) {
     );
 
   if (!input) {
+    return;
+  }
+
+  if (event.isComposing) {
     return;
   }
 

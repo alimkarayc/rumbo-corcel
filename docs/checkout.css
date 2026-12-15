@@ -962,3 +962,61 @@
 .checkout-field input:disabled {
   opacity: 0.55;
 }
+
+/* =========================================================
+   Trabas de compra (15-dic-2026)
+   ========================================================= */
+
+/* Ayuda por WhatsApp bajo el botón de reservar */
+.checkout-ayuda-wsp {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--forest-dark);
+}
+
+.checkout-ayuda-wsp a {
+  font-weight: 750;
+  text-decoration: underline;
+}
+
+/* Campo de grabado en el carrito (antes sin estilo propio) */
+.cart-personalization {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.cart-personalization-help,
+.cart-personalization-field small {
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.cart-personalization-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.cart-personalization-field input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  color: var(--forest-dark);
+  background: var(--rc-hueso);
+  border: 1px solid rgb(var(--rc-bosque-rgb) / 0.22);
+  border-radius: 0.42rem;
+  font: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+/* iPhone acerca la pantalla al tocar campos con letra menor a 16 px
+   y descuadra el formulario: en celular los campos van a 16 px. */
+@media (max-width: 991.98px) {
+  .checkout-field input,
+  .checkout-field select,
+  .checkout-field textarea,
+  .cart-personalization-field input {
+    font-size: 16px;
+  }
+}
