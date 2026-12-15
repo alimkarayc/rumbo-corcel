@@ -21,7 +21,7 @@
  *   racha_monto_minimo          monto mínimo por compra (10000)
  *   racha_dias_minimos          días mínimos entre la primera compra de la racha y el regalo (0 = sin mínimo)
  *   racha_sello_bienvenida      VERDADERO = la tarjeta parte con una casilla marcada (FALSO)
- *   racha_una_por_dia           VERDADERO = varias compras el mismo día cuentan como una (FALSO)
+ *   racha_una_por_dia           VERDADERO = varias compras el mismo día cuentan como una (VERDADERO)
  *   racha_estados_excluidos     estados que no cuentan, separados por coma
  *                               (vencido, vencida, cancelado, cancelada, anulado, anulada, rechazado, rechazada, devuelto, devuelta)
  *
@@ -236,7 +236,8 @@ function leerConfigRacha_() {
     const n = Math.floor(aNumero_(v));
     return Number.isFinite(n) && n >= min && n <= max ? n : porDefecto;
   };
-  const sino = function (v) {
+  const sino = function (v, porDefecto) {
+    if (v === undefined || v === null || String(v).trim() === "") return Boolean(porDefecto);
     const t = String(v === undefined ? "" : v).trim().toLowerCase();
     return v === true || t === "verdadero" || t === "true" || t === "si" || t === "sí";
   };
@@ -248,8 +249,8 @@ function leerConfigRacha_() {
     meta: entero(mapa.sellos_para_beneficio, 5, 2, 10),
     montoMinimo: entero(mapa.racha_monto_minimo, 10000, 0, 10000000),
     diasMinimos: entero(mapa.racha_dias_minimos, 0, 0, 365),
-    selloBienvenida: sino(mapa.racha_sello_bienvenida),
-    unaPorDia: sino(mapa.racha_una_por_dia),
+    selloBienvenida: sino(mapa.racha_sello_bienvenida, false),
+    unaPorDia: sino(mapa.racha_una_por_dia, true),
     estadosExcluidos: excluidos,
     zona: Session.getScriptTimeZone() || "America/Santiago"
   };

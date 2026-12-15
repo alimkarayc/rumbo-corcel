@@ -24,17 +24,17 @@ Propuesta del 15-dic-2026. **Nada de esto está publicado**: el Apps Script y la
    | Clave | Valor sugerido | Qué hace |
    |---|---|---|
    | `racha_monto_minimo` | 10000 | Monto mínimo por compra (solo productos, sin envío) |
-   | `racha_dias_minimos` | 0 | Días mínimos entre la primera compra de la racha y el regalo |
+   | `racha_dias_minimos` | 0 | Días mínimos entre la primera compra de la racha y el regalo (sin mínimo, decidido por Luis el 15-dic) |
    | `racha_sello_bienvenida` | FALSO | VERDADERO = la tarjeta parte con una casilla marcada |
-   | `racha_una_por_dia` | FALSO | VERDADERO = dos compras el mismo día cuentan como una |
+   | `racha_una_por_dia` | VERDADERO | Dos compras el mismo día cuentan como una (decidido por Luis el 15-dic) |
    `sellos_para_beneficio` (5) ya existe y se reutiliza.
 6. **Probar la página** en el celular con una compra real y con un código equivocado.
 7. **Publicar la web** (este PR) solo con "publica el N".
 
 ## Decisiones para Luis
 
-- **30 días mínimos:** el sistema viejo tiene `dias_minimos_beneficio` en 30. La racha nueva no lo usa: tiene su propia clave en 0. Recomendado dejarla en 0, porque castiga al que compra seguido, que es justo el cliente que se quiere premiar.
-- **Primera casilla de regalo** (`racha_sello_bienvenida`): lista para prender. Hace que la primera yerba salga con 4 compras.
-- **Una casilla por día** (`racha_una_por_dia`): evita que alguien parta una compra de $50.000 en cinco de $10.000 el mismo día. Recomendado prenderla.
+- **30 días mínimos:** decidido (15-dic): sin mínimo. La racha nueva no usa `dias_minimos_beneficio` (sigue en 30 en la planilla, del sistema viejo); usa `racha_dias_minimos`, que vale 0 si falta.
+- **Primera casilla de regalo** (`racha_sello_bienvenida`): apagada por ahora; Luis aún no decide. Prenderla hace que la tarjeta parta con una casilla marcada y la primera yerba salga con 4 compras.
+- **Una casilla por día** (`racha_una_por_dia`): decidido (15-dic): prendida. Viene prendida aunque la clave no exista; para apagarla, escribir FALSO.
 - **Monto:** se cuenta el `Subtotal` (productos, sin envío). Si prefieres el total con envío, se cambia en una línea.
 - **Clave repetida:** `origen_comuna` y `origen_region` aparecen dos veces en Configuracion (Rancagua y O'Higgins, y más abajo Quilicura y Región Metropolitana). `racha.gs` no las usa, pero conviene revisar cuál lee el código de envíos y dejar una sola.
