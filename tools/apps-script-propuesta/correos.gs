@@ -29,6 +29,8 @@
  *   recordatorios_max_sin_compra       recordatorios seguidos sin que vuelva a comprar; después
  *                                      se detienen hasta su próxima compra (3)
  *   recordatorios_max_por_dia          tope de correos por ejecución (40)
+ *   recordatorios_aviso_telegram       VERDADERO = al terminar cada día, aviso por Telegram con
+ *                                      enviados, fallidos y bajas, solo conteos (VERDADERO)
  *   Además: nunca se ocupa la cuota de Gmail que queda para las confirmaciones (se reservan 30),
  *   solo a personas con al menos una compra confirmada, uno por WhatsApp aunque tenga
  *   varios correos, y nunca si la persona está de baja.
@@ -56,7 +58,11 @@ const NOVEDADES_ = Object.freeze({
   MAX_FALLOS_GLOBAL: 30,
   VENTANA_GLOBAL_SEG: 600,
   CUOTA_RESERVADA: 30,
-  REMITENTE: "Rumbo Corcel"
+  REMITENTE: "Rumbo Corcel",
+  // Nombres de las Propiedades del script donde AvisoTelegram.gs ya guarda el bot.
+  // Revisar en AvisoTelegram.gs que sean estos y corregir aquí si se llaman distinto.
+  PROP_TOKEN: "TELEGRAM_TOKEN",
+  PROP_CHAT: "TELEGRAM_CHAT_ID"
 });
 
 /* ======================= 1) Línea en el correo de confirmación ======================= */
@@ -229,6 +235,7 @@ function enviarRecordatoriosRacha(modoPrueba) {
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return;
+  const resumen = { enviados: 0, fallidos: 0, bajas: 0, cortado: false, error: false };
   try {
     const cfg = leerConfigRacha_();
     const hoja = hojaNovedades_();
@@ -236,12 +243,14 @@ function enviarRecordatoriosRacha(modoPrueba) {
     const ahora = new Date();
     const dia = 86400000;
     const yaEnviados = {};
-    let enviados = 0;
+
+    // Bajas de las últimas 24 horas (solo se cuentan, para el aviso).
+    for (let f = 1; f < valores.length; f += 1) {
+      const fechaBaja = aFecha_(valores[f][6]);
+      if (String(valores[f][2]) === "Baja" && fechaBaja && ahora - fechaBaja <= dia) resumen.bajas += 1;
+    }
 
     for (let f = 1; f < valores.length; f += 1) {
-      if (enviados >= cfgNov.maxPorDia) break;
-      if (!prueba && MailApp.getRemainingDailyQuota() <= NOVEDADES_.CUOTA_RESERVADA) break;
-
       const fila = valores[f];
       const correo = normalizarCorreo_(fila[0]);
       const whatsapp = normalizarWspRacha_(fila[1]);
@@ -264,25 +273,93 @@ function enviarRecordatoriosRacha(modoPrueba) {
       const racha = calcularRacha_(pedidos, cfg, ahora);
       if (racha.premio === "en_espera") continue;
 
+      // Le corresponde uno: si ya no hay cupo hoy, queda para mañana.
+      if (resumen.enviados + resumen.fallidos >= cfgNov.maxPorDia ||
+          (!prueba && MailApp.getRemainingDailyQuota() <= NOVEDADES_.CUOTA_RESERVADA)) {
+        resumen.cortado = true;
+        break;
+      }
+
       const correoArmado = armarRecordatorio_(nombreDePila_(pedidos), racha, cfg, String(fila[5]));
       yaEnviados[whatsapp] = true;
       if (prueba) {
         console.log("[prueba] " + correo + " | " + correoArmado.asunto + "\n" + correoArmado.texto);
+        resumen.enviados += 1;
         continue;
       }
-      MailApp.sendEmail({
-        to: correo,
-        subject: correoArmado.asunto,
-        body: correoArmado.texto,
-        htmlBody: correoArmado.html,
-        name: NOVEDADES_.REMITENTE
-      });
-      hoja.getRange(f + 1, 8, 1, 2).setValues([[ahora, sinCompra + 1]]);
-      enviados += 1;
+      try {
+        MailApp.sendEmail({
+          to: correo,
+          subject: correoArmado.asunto,
+          body: correoArmado.texto,
+          htmlBody: correoArmado.html,
+          name: NOVEDADES_.REMITENTE
+        });
+        hoja.getRange(f + 1, 8, 1, 2).setValues([[ahora, sinCompra + 1]]);
+        resumen.enviados += 1;
+      } catch (err) {
+        // No se anota el envío: se vuelve a intentar mañana.
+        console.error("Recordatorio fila " + (f + 1) + ": " + (err && err.message));
+        resumen.fallidos += 1;
+      }
     }
-    console.log((prueba ? "[prueba] " : "") + "Recordatorios enviados: " + enviados);
+  } catch (err) {
+    console.error("enviarRecordatoriosRacha: " + (err && err.message));
+    resumen.error = true;
   } finally {
     lock.releaseLock();
+  }
+
+  console.log((prueba ? "[prueba] " : "") + JSON.stringify(resumen));
+  if (prueba) {
+    console.log("[prueba] Aviso de Telegram que saldría:\n" + textoAvisoTelegram_(resumen, new Date()));
+  } else if (cfgNov.avisoTelegram) {
+    avisarTelegram_(textoAvisoTelegram_(resumen, new Date()));
+  }
+}
+
+/* ======================= Aviso diario por Telegram ======================= */
+
+/** Solo conteos: nunca nombres, correos ni teléfonos de clientes. */
+function textoAvisoTelegram_(resumen, fecha) {
+  const hoy = Utilities.formatDate(fecha, Session.getScriptTimeZone() || "America/Santiago", "dd-MM");
+  const lineas = ["Recordatorios de la racha (" + hoy + ")"];
+  if (resumen.error) {
+    lineas.push("La revisión de hoy falló antes de terminar. Revisa las ejecuciones del Apps Script.");
+  }
+  lineas.push("Enviados: " + resumen.enviados);
+  lineas.push("Fallidos: " + resumen.fallidos + (resumen.fallidos ? " (se reintentan mañana)" : ""));
+  lineas.push("Bajas en las últimas 24 horas: " + resumen.bajas);
+  if (resumen.cortado) lineas.push("Se llegó al tope del día; los que faltan salen mañana.");
+  return lineas.join("\n");
+}
+
+/**
+ * Envía el aviso por el mismo bot que ya avisa las reservas. El token y el chat se leen
+ * de las Propiedades del script (los mismos que usa AvisoTelegram.gs); aquí no se escribe
+ * ninguna clave. Si el envío falla, solo queda en el registro (sin el token).
+ */
+function avisarTelegram_(texto) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const token = props.getProperty(NOVEDADES_.PROP_TOKEN);
+    const chat = props.getProperty(NOVEDADES_.PROP_CHAT);
+    if (!token || !chat) {
+      console.error("Aviso Telegram: faltan las propiedades " + NOVEDADES_.PROP_TOKEN + " o " + NOVEDADES_.PROP_CHAT);
+      return false;
+    }
+    const respuesta = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+      method: "post",
+      contentType: "application/json",
+      payload: JSON.stringify({ chat_id: chat, text: texto, disable_web_page_preview: true }),
+      muteHttpExceptions: true
+    });
+    const codigo = respuesta.getResponseCode();
+    if (codigo !== 200) console.error("Aviso Telegram: respuesta " + codigo);
+    return codigo === 200;
+  } catch (err) {
+    console.error("Aviso Telegram: no se pudo enviar");
+    return false;
   }
 }
 
@@ -416,7 +493,9 @@ function leerConfigNovedades_() {
     diasSinCompra: entero(mapa.recordatorios_dias_sin_compra, 30, 7, 365),
     diasEntre: entero(mapa.recordatorios_dias_entre, 30, 14, 365),
     maxSinCompra: entero(mapa.recordatorios_max_sin_compra, 3, 1, 12),
-    maxPorDia: entero(mapa.recordatorios_max_por_dia, 40, 1, 80)
+    maxPorDia: entero(mapa.recordatorios_max_por_dia, 40, 1, 80),
+    avisoTelegram: !/^(falso|false|no)$/i.test(String(mapa.recordatorios_aviso_telegram === undefined || mapa.recordatorios_aviso_telegram === null ? "" : mapa.recordatorios_aviso_telegram).trim()) &&
+      mapa.recordatorios_aviso_telegram !== false
   };
 }
 

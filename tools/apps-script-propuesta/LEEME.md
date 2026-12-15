@@ -82,7 +82,28 @@ Decidido por Luis el 15-dic ("Las dos"). **Nada de esto está publicado** y los 
 8. **Publicar la web** (checkout con la casilla, `baja-novedades.html` y la política de privacidad actualizada) solo con "publica el N". Va **después** del paso 5, para que ninguna casilla marcada se pierda.
 9. **Activar los recordatorios, solo cuando Luis lo diga:** en Configuracion agregar `recordatorios_activos` = VERDADERO y ejecutar una vez `instalarRecordatorios` (corre todos los días cerca de las 11:00). Para apagarlos: `recordatorios_activos` = FALSO, o ejecutar `quitarRecordatorios`.
 
-Claves opcionales en Configuracion (si faltan, valen lo que está entre paréntesis): `recordatorios_dias_sin_compra` (30), `recordatorios_dias_entre` (30), `recordatorios_max_sin_compra` (3), `recordatorios_max_por_dia` (40).
+Claves opcionales en Configuracion (si faltan, valen lo que está entre paréntesis): `recordatorios_dias_sin_compra` (30), `recordatorios_dias_entre` (30), `recordatorios_max_sin_compra` (3), `recordatorios_max_por_dia` (40), `recordatorios_aviso_telegram` (VERDADERO).
+
+## Aviso diario por Telegram (Luis, 15-dic: "Sí, aviso por Telegram")
+
+Cada día, al terminar la revisión de recordatorios, llega un mensaje por **el mismo bot que avisa las reservas** (AvisoTelegram.gs, desde el 4-dic). Solo conteos, sin nombres, correos ni teléfonos:
+
+```
+Recordatorios de la racha (15-12)
+Enviados: 3
+Fallidos: 0
+Bajas en las últimas 24 horas: 1
+```
+
+Si se llega al tope del día, agrega "los que faltan salen mañana". Si la revisión falla, lo dice. Llega todos los días mientras los recordatorios estén activos, aunque ese día no salga ninguno. Para apagar solo el aviso: `recordatorios_aviso_telegram` = FALSO.
+
+**El token no va en el código.** `correos.gs` lee el token y el chat de las **Propiedades del script**, igual que AvisoTelegram.gs:
+
+- Antes del paso 1 de arriba, abrir AvisoTelegram.gs y anotar cómo se llaman esas dos propiedades. `correos.gs` usa `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID`; si se llaman distinto, cambiar solo `PROP_TOKEN` y `PROP_CHAT` al inicio de `correos.gs`.
+- **Token pendiente de renovar:** cuando Luis lo renueve en @BotFather (/revoke), basta con pegar el token nuevo en esa misma propiedad (Configuración del proyecto → Propiedades del script). Los avisos de reservas y el de recordatorios siguen funcionando sin tocar código. Conviene renovarlo antes de activar los recordatorios.
+- Si faltan las propiedades o Telegram no responde, los correos salen igual y el problema queda solo en el registro de ejecuciones (sin el token).
+- `probarRecordatorios` muestra en el registro el aviso que saldría, sin enviarlo.
+- Al aplicar `correos.gs`, el editor puede pedir un permiso nuevo para "conectarse a un servicio externo" (Telegram). Es el mismo que ya usa AvisoTelegram.gs.
 
 ## Cuidado de los datos
 
