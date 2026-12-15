@@ -922,3 +922,43 @@
   font-size: 0.82rem;
   line-height: 1.45;
 }
+
+/* Datos de envío en el orden de Blue Express (15-dic). */
+.shipping-fields-intro {
+  margin: 0 0 0.8rem;
+
+  color: rgb(var(--rc-bosque-rgb) / 0.75);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.checkout-field > label:first-child {
+  color: var(--forest-dark);
+
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.checkout-field .checkout-sin-numero {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  color: var(--forest-dark);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.checkout-field .checkout-sin-numero input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+
+  accent-color: var(--rc-bosque);
+}
+
+.checkout-field input:disabled {
+  opacity: 0.55;
+}
