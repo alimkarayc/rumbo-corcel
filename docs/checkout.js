@@ -1,6 +1,10 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+  /* Casilla de novedades: false hasta que el Apps Script guarde el permiso
+     (Correos.gs). Con false, el checkout es igual al de antes. */
+  const NOVEDADES_ACTIVAS = false;
+
   const CHECKOUT_CONFIG = Object.freeze({
     apiUrl: "https://script.google.com/macros/s/AKfycbw4cUPvEGWSCph_NEgPaj9dFhp3WgwmMxH2dMb_aw7aLqYsEkzxxOAD522mOz-iawzd/exec",
     turnstileSiteKey: "0x4AAAAAAEEIY8C7n9zxx6Bt",
@@ -673,8 +677,10 @@ if (
         comuna,
         direccion: direccionPedido,
         tipoEntrega,
-        // Solo true si la persona marcó la casilla (viene sin marcar).
-        aceptaNovedades: formData.get("aceptaNovedades") === "si"
+        // Solo con la casilla activa: true si la persona la marcó (viene sin marcar).
+        ...(NOVEDADES_ACTIVAS
+          ? { aceptaNovedades: formData.get("aceptaNovedades") === "si" }
+          : {})
       },
 
       entrega: pendingDeliveryData,
@@ -1188,7 +1194,7 @@ function handleAppsScriptMessage(event) {
             </p>
           </div>
         </div>
-        <label class="checkout-optin">
+        ${NOVEDADES_ACTIVAS ? `<label class="checkout-optin">
           <input
             type="checkbox"
             name="aceptaNovedades"
@@ -1199,7 +1205,7 @@ function handleAppsScriptMessage(event) {
             de mi racha. Máximo uno al mes y te puedes dar de
             baja cuando quieras.
           </span>
-        </label>
+        </label>` : ""}
 
         <div class="turnstile-section">
   <p>

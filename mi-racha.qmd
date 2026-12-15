@@ -69,5 +69,5 @@ include-in-header:
   </div>
 </div>
 
-<script src="mi-racha.js?v=20261215-003" defer></script>
+<script src="mi-racha.js?v=20261215-004" defer></script>
 ```

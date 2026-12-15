@@ -28,8 +28,8 @@ Propuesta del 15-dic-2026. **Nada de esto está publicado**: el Apps Script y la
    | `racha_sello_bienvenida` | VERDADERO | Casilla de regalo: la primera compra que cuenta marca dos casillas, una sola vez por cliente (decidido por Luis el 15-dic) |
    | `racha_una_por_dia` | VERDADERO | Dos compras el mismo día cuentan como una (decidido por Luis el 15-dic) |
    `sellos_para_beneficio` (5) ya existe y se reutiliza.
-6. **Probar la página** en el celular con una compra real y con un código equivocado.
-7. **Publicar la web** (este PR) solo con "publica el N".
+6. **Encender la página:** la web se publicó (15-dic) con `RACHA_ACTIVA = false` en `mi-racha.js`, así muestra "Muy pronto vas a poder revisar tu racha aquí" y no llama al Apps Script. Después de los pasos 2 y 3, cambiarlo a `true` en un PR chico y publicarlo con "publica el N".
+7. **Probar la página** en el celular con una compra real y con un código equivocado.
 
 ## Decisiones para Luis
 
@@ -79,7 +79,7 @@ Decidido por Luis el 15-dic ("Las dos"). **Nada de esto está publicado** y los 
 5. **Publicar una versión nueva** de la implementación (la URL no cambia) y hacer un pedido de prueba de Luis **marcando la casilla**: revisar que aparece la fila en Novedades con fecha, y que al confirmar el pago el correo trae la línea de la racha.
 6. **Ver un recordatorio de muestra:** en `enviarMuestraRecordatorio` escribir el correo de Luis en `paraMi` y ejecutarla. Solo le llega a ese correo.
 7. **Ver a quién le llegaría hoy, sin enviar nada:** ejecutar `probarRecordatorios` y mirar el registro.
-8. **Publicar la web** (checkout con la casilla, `baja-novedades.html` y la política de privacidad actualizada) solo con "publica el N". Va **después** del paso 5, para que ninguna casilla marcada se pierda.
+8. **Encender la casilla del checkout:** la web se publicó (15-dic) con `NOVEDADES_ACTIVAS = false` en `checkout.js`, así el checkout es igual al de antes y no manda nada nuevo. Después del paso 5, cambiarlo a `true` en un PR chico y publicarlo con "publica el N", para que ninguna casilla marcada se pierda.
 9. **Activar los recordatorios, solo cuando Luis lo diga:** en Configuracion agregar `recordatorios_activos` = VERDADERO y ejecutar una vez `instalarRecordatorios` (corre todos los días cerca de las 11:00). Para apagarlos: `recordatorios_activos` = FALSO, o ejecutar `quitarRecordatorios`.
 
 Claves opcionales en Configuracion (si faltan, valen lo que está entre paréntesis): `recordatorios_dias_sin_compra` (30), `recordatorios_dias_entre` (30), `recordatorios_max_sin_compra` (3), `recordatorios_max_por_dia` (40), `recordatorios_aviso_telegram` (VERDADERO).

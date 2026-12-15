@@ -11,6 +11,9 @@
   const WSP_NUMERO = "56920861795";
   const META_POR_DEFECTO = 5;
   const TIEMPO_MAXIMO_MS = 25000;
+  /* false hasta que el Apps Script tenga la acción consultarRacha (Racha.gs).
+     Mientras tanto la página muestra un aviso amable y no llama al servidor. */
+  const RACHA_ACTIVA = false;
 
   const form = document.getElementById("rr-form");
   if (!form) return;
@@ -39,7 +42,9 @@
       "No encontramos una compra con ese WhatsApp y ese código. Revisa los dos datos o escríbenos por WhatsApp y te ayudamos.",
     espera: "Hiciste varios intentos seguidos. Espera unos minutos y vuelve a probar.",
     error:
-      "No pudimos revisar tu racha en este momento. Prueba de nuevo en un rato o escríbenos por WhatsApp."
+      "No pudimos revisar tu racha en este momento. Prueba de nuevo en un rato o escríbenos por WhatsApp.",
+    pronto:
+      "Muy pronto vas a poder revisar tu racha aquí. Si quieres saber cuántas casillas llevas, escríbenos por WhatsApp y te contamos."
   };
 
   /* Deja solo los 9 dígitos de un celular chileno (acepta +56, espacios y guiones). */
@@ -299,6 +304,12 @@
 
   /* Vista de ejemplo para revisar el diseño sin tocar el servidor. */
   const ejemplo = new URLSearchParams(window.location.search).get("ejemplo");
+  if (!RACHA_ACTIVA && ejemplo === null) {
+    form.hidden = true;
+    const guia = consulta.querySelector(".guia-lead");
+    if (guia) guia.hidden = true;
+    mostrarMensaje(TEXTOS.pronto, "info");
+  }
   if (ejemplo !== null) {
     if (ejemplo === "espera") {
       mostrarTarjeta({ meta: 5, sellos: 5, premio: "en_espera", premioDesde: "2027-01-14", casillaRegalo: true }, true);
