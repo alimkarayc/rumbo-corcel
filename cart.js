@@ -808,24 +808,17 @@ function renderPersonalizacion_(item) {
   return `
     <div class="cart-personalization">
       <strong class="cart-personalization-title">
-        Personalización
+        Personalización (opcional)
       </strong>
 
-      ${
-        item.esKitVirtual &&
-        campos.length > 1
-          ? `
-            <small class="cart-personalization-help">
-              Personaliza al menos uno de los
-              productos de cuero.
-            </small>
-          `
-          : `
-            <small class="cart-personalization-help">
-              Personalización obligatoria.
-            </small>
-          `
-      }
+      <small class="cart-personalization-help">
+        ${
+          item.esKitVirtual &&
+          campos.length > 1
+            ? "Si quieres, escribe un nombre o iniciales para grabar en los productos de cuero que elijas. Puedes dejarlo en blanco."
+            : "Si quieres, escribe un nombre o iniciales para grabarlo. Puedes dejarlo en blanco."
+        }
+      </small>
 
       ${Array.from(
         { length: item.quantity },
@@ -910,7 +903,7 @@ function renderPersonalizacion_(item) {
                         autocomplete="off">
 
                       <small>
-                        Mínimo ${min} caracteres
+                        Si lo escribes: mínimo ${min} caracteres
                         · A-Z · 0-9
                         · sin Ñ, tildes ni símbolos
                         ${
@@ -990,6 +983,48 @@ function handlePersonalizationInput_(event) {
   ] = limpio;
 
   saveCart();
+  actualizarAvisoPersonalizacion_();
+}
+
+
+/*
+ * La personalización es opcional.
+ * Un producto cuenta como personalizado
+ * solo si la persona escribió algo.
+ */
+function tienePersonalizacionEscrita_(item) {
+  if (
+    !item?.personalizacion ||
+    !Array.isArray(item.personalizaciones)
+  ) {
+    return false;
+  }
+
+  return item.personalizaciones.some(
+    (unidad) =>
+      Object.values(unidad || {}).some(
+        (valor) =>
+          String(valor || "").trim() !== ""
+      )
+  );
+}
+
+
+/*
+ * El aviso "sin derecho a retracto"
+ * aparece solo cuando hay un grabado escrito.
+ */
+function actualizarAvisoPersonalizacion_(
+  aviso = document.querySelector(
+    "[data-cart-personalization-notice]"
+  )
+) {
+  if (!aviso) {
+    return;
+  }
+
+  aviso.hidden =
+    !cart.some(tienePersonalizacionEscrita_);
 }
 
 
@@ -1028,15 +1063,9 @@ function handlePersonalizationInput_(event) {
           "[data-cart-personalization-notice]"
         );
         
-        const hasPersonalizedProducts =
-  cart.some(
-    (item) => item.personalizacion
-  );
-
-if (personalizationNotice) {
-  personalizationNotice.hidden =
-    !hasPersonalizedProducts;
-}
+      actualizarAvisoPersonalizacion_(
+        personalizationNotice
+      );
 
       if (
         !content ||
