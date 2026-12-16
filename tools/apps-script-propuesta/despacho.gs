@@ -35,6 +35,8 @@
 const EN_CAMINO_ = Object.freeze({
   WEB: "https://rumbocorcel.cl",
   LOGO: "https://rumbocorcel.cl/images/logo.png",
+  // Encabezado, botón y casillas llenas de la racha van como imagen (ver Utilidades).
+  IMG: "https://rumbocorcel.cl/images/correo/",
   GUIA_CURADO: "https://rumbocorcel.cl/curar-y-cuidar-mate.html",
   INSTAGRAM: "@rumbocorcel.mate",
   WHATSAPP: "https://wa.me/56920861795",
@@ -185,12 +187,18 @@ function correoEnCamino_(d) {
 function rachaHtmlEc_(r) {
   // Fondo claro y texto oscuro: Gmail en modo oscuro invierte los colores y,
   // con texto claro sobre fondo oscuro, el bloque quedaba casi ilegible.
+  // Las casillas llenas (1 a 9) van como imagen para que el dorado no se apague.
   const C = EN_CAMINO_.C;
   const meta = Number(r.meta);
   const casillas = Math.max(0, Math.min(meta, Number(r.casillas) || 0));
   let fila = "";
   for (let n = 1; n <= meta; n++) {
     const llena = n <= casillas;
+    if (llena && n <= 9) {
+      fila += '<td style="padding:0 8px 0 0;"><img src="' + htmlEc_(EN_CAMINO_.IMG + "racha-llena-" + n + ".png") +
+        '" width="38" height="38" alt="' + n + ' (lista)" style="display:block;width:38px;height:38px;border:0;"></td>';
+      continue;
+    }
     fila += '<td style="padding:0 8px 0 0;"><div class="' + (llena ? "rc-llena" : "rc-vacia") +
       '" style="width:34px;height:34px;line-height:34px;border-radius:50%;text-align:center;font-weight:700;font-size:14px;' +
       (llena ? "background:" + C.bronce + ";color:" + C.bosque + ";border:2px solid " + C.bosque + ";"
@@ -306,12 +314,14 @@ function datosDeEjemploEnCamino_() {
  * - color-scheme "light dark" y una hoja de estilos para modo oscuro, que usan Apple Mail,
  *   iOS Mail y Outlook.com/Hotmail ([data-ogsc]). Gmail ignora esa hoja y aplica su
  *   inversión, que con fondos claros y texto oscuro se lee bien.
- * - El botón lleva borde además del fondo, así se ve aunque el cliente quite el fondo.
+ * - Gmail igual apagaba el crema del encabezado y el dorado del botón y de la racha
+ *   (16-dic, pantallazo de Luis en iPhone). Esas tres piezas van ahora como imagen
+ *   (docs/images/correo/, se generan con imagenes-correo.py), que Gmail no toca.
+ *   Las imágenes tienen que estar publicadas en rumbocorcel.cl antes de usar este código.
  */
 const EN_CAMINO_OSCURO_ = [
   ".rc-fondo{background:#121714 !important}",
   ".rc-card{background:#1b2420 !important}",
-  ".rc-cab{background:#1b2420 !important;border-color:#c49a4a !important}",
   ".rc-tit{color:#f2e8d9 !important}",
   ".rc-txt{color:#ece3d4 !important}",
   ".rc-suave{color:#b9ae9e !important}",
@@ -320,7 +330,6 @@ const EN_CAMINO_OSCURO_ = [
   ".rc-aviso{background:#2a261d !important}",
   ".rc-borde{border-color:#3a463f !important}",
   ".rc-link{color:#a9c79a !important}",
-  ".rc-btn{background:#c49a4a !important;border-color:#c49a4a !important;color:#1b2420 !important}",
   ".rc-llena{background:#c49a4a !important;border-color:#c49a4a !important;color:#1b2420 !important}",
   ".rc-vacia{background:transparent !important;border-color:#6b6253 !important;color:#b9ae9e !important}"
 ];
@@ -336,13 +345,8 @@ function marcoEc_(titulo, cuerpo) {
     "</head><body style=\"margin:0;padding:0;\">" +
     '<div class="rc-fondo" style="margin:0;padding:16px 0;background:' + C.fondo + ';">' +
     '<div class="rc-card" style="max-width:600px;margin:0 auto;background:' + C.hueso + ';border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:' + C.bosque + ';font-size:15px;line-height:1.55;">' +
-      '<div class="rc-cab" style="background:' + C.crema + ';padding:20px 24px;border-bottom:3px solid ' + C.bronce + ';">' +
-        '<table role="presentation" style="border-collapse:collapse;"><tr>' +
-          '<td style="padding:0 14px 0 0;vertical-align:middle;"><img src="' + htmlEc_(EN_CAMINO_.LOGO) + '" width="52" height="52" alt="Rumbo Corcel" style="display:block;border-radius:8px;"></td>' +
-          '<td style="vertical-align:middle;"><div class="rc-marca" style="letter-spacing:.18em;font-size:11px;color:' + C.bronceOscuro + ';font-weight:700;">RUMBO CORCEL</div>' +
-          '<h1 class="rc-tit" style="font-family:Georgia,serif;margin:6px 0 0;font-size:25px;line-height:1.2;color:' + C.bosque + ';font-weight:700;">' + htmlEc_(titulo) + "</h1></td>" +
-        "</tr></table>" +
-      "</div>" +
+      '<img src="' + htmlEc_(EN_CAMINO_.IMG + "en-camino-cabecera.png") + '" width="600" alt="Rumbo Corcel · ' + htmlEc_(titulo) +
+        '" style="display:block;width:100%;max-width:600px;height:auto;border:0;">' +
       '<div style="padding:22px 24px 26px;">' + cuerpo +
         '<p class="rc-link" style="margin:24px 0 0;color:' + C.pampa + ';">Un abrazo matero,<br>El equipo de Rumbo Corcel<br><em style="font-family:Georgia,serif;">Está todo escrito.</em></p>' +
       "</div>" +
@@ -353,12 +357,11 @@ function marcoEc_(titulo, cuerpo) {
 }
 
 function botonEc_(url, texto) {
-  // Botón dorado con texto verde y borde: se lee con o sin fondo, en modo claro u oscuro.
-  const C = EN_CAMINO_.C;
-  return '<table role="presentation" style="border-collapse:separate;"><tr><td class="rc-btn" bgcolor="' + C.bronce +
-    '" style="background:' + C.bronce + ';border:2px solid ' + C.bosque + ';border-radius:8px;">' +
-    '<a href="' + htmlEc_(url) + '" class="rc-btn" style="display:inline-block;padding:12px 20px;background:' + C.bronce +
-    ';color:' + C.bosque + ';text-decoration:none;border-radius:6px;font-weight:700;">' + htmlEc_(texto) + "</a></td></tr></table>";
+  // Imagen con enlace: Gmail no cambia los colores de una imagen en modo oscuro.
+  // Si el correo se abre sin imágenes, queda el texto del botón como enlace.
+  return '<a href="' + htmlEc_(url) + '" style="display:inline-block;text-decoration:none;">' +
+    '<img src="' + htmlEc_(EN_CAMINO_.IMG + "en-camino-boton.png") + '" width="220" height="50" alt="' + htmlEc_(texto) +
+    '" style="display:block;width:220px;height:50px;border:0;color:' + EN_CAMINO_.C.pampa + ';font-weight:700;font-size:16px;"></a>';
 }
 
 function primerNombreEc_(nombre) {
