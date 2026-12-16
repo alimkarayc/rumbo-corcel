@@ -28,6 +28,16 @@
  *
  * La racha muestra la casilla de regalo de la primera compra (Luis, 15-dic: "2 de 5").
  *
+ * Diseño de la muestra 4 (elegido por Luis el 16-dic): la caja de seguimiento y la racha
+ * van como imagen, para que Gmail en modo oscuro no las deje opacas.
+ *   - Racha: imágenes fijas en docs/images/correo/racha-5-*.png (imagenes-correo.py).
+ *   - Caja de seguimiento: la dibuja el Worker de Cloudflare "rumbo-corcel-correo"
+ *     (tools/worker-correo, PR aparte) con una URL firmada. Necesita dos propiedades
+ *     del script: RC_CORREO_CAJA_URL y RC_CORREO_SECRETO (crearSecretoCorreo).
+ *     Si falta alguna, la caja sale en HTML como antes, así que este archivo se puede
+ *     pegar antes de que el Worker exista.
+ *   - El número de seguimiento va también en texto, debajo de la imagen, para copiarlo.
+ *
  * Para mirarlo antes de activarlo: en enviarMuestraEnCamino escribir el correo de Luis
  * en paraMi y ejecutarla. Solo le llega a ese correo, con datos de ejemplo.
  */
@@ -43,6 +53,9 @@ const EN_CAMINO_ = Object.freeze({
   // Página oficial de seguimiento de Blue Express (la persona ingresa su número ahí).
   SEGUIMIENTO_BLUE: "https://www.blue.cl/enviar/seguimiento",
   REMITENTE: "Rumbo Corcel",
+  // Propiedades del script para la caja de seguimiento como imagen (Worker de Cloudflare).
+  PROP_CAJA_URL: "RC_CORREO_CAJA_URL",
+  PROP_SECRETO: "RC_CORREO_SECRETO",
   C: {
     bosque: "#22302a",
     crema: "#f2e8d9",
@@ -115,19 +128,8 @@ function correoEnCamino_(d) {
     '<p class="rc-txt" style="margin:0 0 18px;color:' + C.bosque + ';">' + fraseIngreso + "</p>" +
 
     // Seguimiento
-    '<div class="rc-caja" style="margin:0 0 18px;padding:18px 18px 20px;background:' + C.niebla + ';border:1px solid #d6e0d9;border-radius:10px;">' +
-      '<div class="rc-suave" style="font-size:12px;letter-spacing:.08em;color:' + C.gris + ';">NÚMERO DE SEGUIMIENTO</div>' +
-      '<div class="rc-tit" style="font-family:Georgia,serif;font-size:28px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px;color:' + C.bosque + ';">' +
-        htmlEc_(seguimiento) + "</div>" +
-      '<table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 16px;">' +
-        filaDato("Transportista", transportista) +
-        filaDato("Destino", destino) +
-        filaDato("Ingresado", ingresado) +
-      "</table>" +
-      botonEc_(urlSeguimiento, "Seguir mi envío") +
-      '<p class="rc-suave" style="margin:10px 0 0;font-size:13px;color:' + C.gris + ';">Ingresa tu número de seguimiento en la página de ' +
-        htmlEc_(transportista) + ".</p>" +
-    "</div>" +
+    cajaSeguimientoEc_({ seguimiento: seguimiento, transportista: transportista, destino: destino,
+      ingresado: ingresado, url: urlSeguimiento, filaDato: filaDato }) +
 
     // Por pagar
     '<div class="rc-aviso rc-txt" style="margin:0 0 22px;padding:14px 16px;border-left:3px solid ' + C.bronce +
@@ -182,9 +184,89 @@ function correoEnCamino_(d) {
   return { subject: subject, body: texto, htmlBody: marcoEc_("Tu pedido ya va en camino", cuerpo) };
 }
 
+/* ----------------------- Caja de seguimiento ----------------------- */
+
+function cajaSeguimientoEc_(o) {
+  const C = EN_CAMINO_.C;
+  const ayuda = '<p class="rc-suave" style="margin:10px 0 0;font-size:13px;color:' + C.gris + ';">Ingresa tu número de seguimiento en la página de ' +
+    htmlEc_(o.transportista) + ".</p>";
+  const img = urlCajaSeguimientoEc_(o.seguimiento, o.transportista, o.destino, o.ingresado);
+  if (img) {
+    // Muestra 4: la caja es una imagen (Gmail no le cambia los colores) y el número va también en texto.
+    const alt = "Número de seguimiento " + o.seguimiento + ", " + o.transportista +
+      (o.destino ? ", destino " + o.destino : "") + (o.ingresado ? ", ingresado el " + o.ingresado : "");
+    return '<div style="margin:0 0 18px;">' +
+      '<img src="' + htmlEc_(img) + '" width="552" alt="' + htmlEc_(alt) +
+        '" style="display:block;width:100%;max-width:552px;height:auto;border:0;">' +
+      '<p class="rc-txt" style="margin:12px 0 14px;color:' + C.bosque + ';">Número para copiar: <strong>' + htmlEc_(o.seguimiento) + "</strong></p>" +
+      botonEc_(o.url, "Seguir mi envío") + ayuda +
+    "</div>";
+  }
+  // Sin el Worker configurado: la caja en HTML (muestra 2).
+  return '<div class="rc-caja" style="margin:0 0 18px;padding:18px 18px 20px;background:' + C.niebla + ';border:1px solid #d6e0d9;border-radius:10px;">' +
+    '<div class="rc-suave" style="font-size:12px;letter-spacing:.08em;color:' + C.gris + ';">NÚMERO DE SEGUIMIENTO</div>' +
+    '<div class="rc-tit" style="font-family:Georgia,serif;font-size:28px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px;color:' + C.bosque + ';">' +
+      htmlEc_(o.seguimiento) + "</div>" +
+    '<table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 16px;">' +
+      o.filaDato("Transportista", o.transportista) +
+      o.filaDato("Destino", o.destino) +
+      o.filaDato("Ingresado", o.ingresado) +
+    "</table>" +
+    botonEc_(o.url, "Seguir mi envío") + ayuda +
+  "</div>";
+}
+
+/**
+ * URL firmada de la imagen de la caja (Worker "rumbo-corcel-correo", tools/worker-correo).
+ * Firma: HMAC-SHA256 de "v1\n" + s + "\n" + t + "\n" + d + "\n" + i con RC_CORREO_SECRETO.
+ * Devuelve "" si falta la URL o el secreto, o si un dato es más largo de lo que acepta el Worker.
+ */
+function urlCajaSeguimientoEc_(s, t, d, i) {
+  try {
+    if (!s || typeof PropertiesService === "undefined") return "";
+    if (s.length > 40 || t.length > 40 || d.length > 120 || i.length > 80) return "";
+    const props = PropertiesService.getScriptProperties();
+    const base = txtEc_(props.getProperty(EN_CAMINO_.PROP_CAJA_URL));
+    const secreto = txtEc_(props.getProperty(EN_CAMINO_.PROP_SECRETO));
+    if (!base || !secreto) return "";
+    const firma = Utilities.computeHmacSha256Signature(["v1", s, t, d, i].join("\n"), secreto, Utilities.Charset.UTF_8)
+      .map(function (b) { return ("0" + ((b + 256) % 256).toString(16)).slice(-2); }).join("");
+    return base + "?" + [["s", s], ["t", t], ["d", d], ["i", i], ["k", firma]]
+      .map(function (p) { return p[0] + "=" + encodeURIComponent(p[1]); }).join("&");
+  } catch (err) {
+    console.error("urlCajaSeguimientoEc_: " + (err && err.message));
+    return "";
+  }
+}
+
+/**
+ * Ejecutar UNA vez al activar el Worker: crea el secreto (si no existe), lo guarda en las
+ * propiedades del script y lo muestra en el registro para copiarlo en Cloudflare (CORREO_SECRETO).
+ */
+function crearSecretoCorreo() {
+  const props = PropertiesService.getScriptProperties();
+  let secreto = props.getProperty(EN_CAMINO_.PROP_SECRETO);
+  if (!secreto) {
+    secreto = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, "");
+    props.setProperty(EN_CAMINO_.PROP_SECRETO, secreto);
+  }
+  console.log("Copia este valor en Cloudflare como secreto CORREO_SECRETO del Worker rumbo-corcel-correo: " + secreto);
+}
+
 /* ----------------------------- Racha ----------------------------- */
 
 function rachaHtmlEc_(r) {
+  // Muestra 4: con la meta y el monto de hoy (5 casillas, $10.000) la racha va como una imagen fija
+  // (docs/images/correo/racha-5-N.png, imagenes-correo.py, con estos mismos textos).
+  const meta5 = Number(r.meta) === 5 && Number(r.minimo || 10000) === 10000;
+  if (meta5) {
+    const c = Math.max(0, Math.min(5, Number(r.casillas) || 0));
+    const archivo = "racha-5-" + c + (r.bienvenida && c === 2 ? "-bienvenida" : "") + ".png";
+    return '<div style="margin:24px 0 0;"><img src="' + htmlEc_(EN_CAMINO_.IMG + archivo) + '" width="552" alt="' +
+      htmlEc_("Tu racha matera. " + rachaFraseEc_(r) + " " + rachaReglaEc_(r)) +
+      '" style="display:block;width:100%;max-width:552px;height:auto;border:0;"></div>';
+  }
+  // Otra meta u otro monto: el bloque en HTML.
   // Fondo claro y texto oscuro: Gmail en modo oscuro invierte los colores y,
   // con texto claro sobre fondo oscuro, el bloque quedaba casi ilegible.
   // Las casillas llenas (1 a 9) van como imagen para que el dorado no se apague.
