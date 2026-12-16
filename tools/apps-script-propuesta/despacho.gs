@@ -28,6 +28,16 @@
  *
  * La racha muestra la casilla de regalo de la primera compra (Luis, 15-dic: "2 de 5").
  *
+ * Diseño de la muestra 4 (elegido por Luis el 16-dic): la caja de seguimiento y la racha
+ * van como imagen, para que Gmail en modo oscuro no las deje opacas.
+ *   - Racha: imágenes fijas en docs/images/correo/racha-5-*.png (imagenes-correo.py).
+ *   - Caja de seguimiento: la dibuja el Worker de Cloudflare "rumbo-corcel-correo"
+ *     (tools/worker-correo, PR aparte) con una URL firmada. Necesita dos propiedades
+ *     del script: RC_CORREO_CAJA_URL y RC_CORREO_SECRETO (crearSecretoCorreo).
+ *     Si falta alguna, la caja sale en HTML como antes, así que este archivo se puede
+ *     pegar antes de que el Worker exista.
+ *   - El número de seguimiento va también en texto, debajo de la imagen, para copiarlo.
+ *
  * Para mirarlo antes de activarlo: en enviarMuestraEnCamino escribir el correo de Luis
  * en paraMi y ejecutarla. Solo le llega a ese correo, con datos de ejemplo.
  */
@@ -35,12 +45,17 @@
 const EN_CAMINO_ = Object.freeze({
   WEB: "https://rumbocorcel.cl",
   LOGO: "https://rumbocorcel.cl/images/logo.png",
+  // Encabezado, botón y casillas llenas de la racha van como imagen (ver Utilidades).
+  IMG: "https://rumbocorcel.cl/images/correo/",
   GUIA_CURADO: "https://rumbocorcel.cl/curar-y-cuidar-mate.html",
   INSTAGRAM: "@rumbocorcel.mate",
   WHATSAPP: "https://wa.me/56920861795",
   // Página oficial de seguimiento de Blue Express (la persona ingresa su número ahí).
   SEGUIMIENTO_BLUE: "https://www.blue.cl/enviar/seguimiento",
   REMITENTE: "Rumbo Corcel",
+  // Propiedades del script para la caja de seguimiento como imagen (Worker de Cloudflare).
+  PROP_CAJA_URL: "RC_CORREO_CAJA_URL",
+  PROP_SECRETO: "RC_CORREO_SECRETO",
   C: {
     bosque: "#22302a",
     crema: "#f2e8d9",
@@ -113,19 +128,8 @@ function correoEnCamino_(d) {
     '<p class="rc-txt" style="margin:0 0 18px;color:' + C.bosque + ';">' + fraseIngreso + "</p>" +
 
     // Seguimiento
-    '<div class="rc-caja" style="margin:0 0 18px;padding:18px 18px 20px;background:' + C.niebla + ';border:1px solid #d6e0d9;border-radius:10px;">' +
-      '<div class="rc-suave" style="font-size:12px;letter-spacing:.08em;color:' + C.gris + ';">NÚMERO DE SEGUIMIENTO</div>' +
-      '<div class="rc-tit" style="font-family:Georgia,serif;font-size:28px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px;color:' + C.bosque + ';">' +
-        htmlEc_(seguimiento) + "</div>" +
-      '<table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 16px;">' +
-        filaDato("Transportista", transportista) +
-        filaDato("Destino", destino) +
-        filaDato("Ingresado", ingresado) +
-      "</table>" +
-      botonEc_(urlSeguimiento, "Seguir mi envío") +
-      '<p class="rc-suave" style="margin:10px 0 0;font-size:13px;color:' + C.gris + ';">Ingresa tu número de seguimiento en la página de ' +
-        htmlEc_(transportista) + ".</p>" +
-    "</div>" +
+    cajaSeguimientoEc_({ seguimiento: seguimiento, transportista: transportista, destino: destino,
+      ingresado: ingresado, url: urlSeguimiento, filaDato: filaDato }) +
 
     // Por pagar
     '<div class="rc-aviso rc-txt" style="margin:0 0 22px;padding:14px 16px;border-left:3px solid ' + C.bronce +
@@ -180,17 +184,103 @@ function correoEnCamino_(d) {
   return { subject: subject, body: texto, htmlBody: marcoEc_("Tu pedido ya va en camino", cuerpo) };
 }
 
+/* ----------------------- Caja de seguimiento ----------------------- */
+
+function cajaSeguimientoEc_(o) {
+  const C = EN_CAMINO_.C;
+  const ayuda = '<p class="rc-suave" style="margin:10px 0 0;font-size:13px;color:' + C.gris + ';">Ingresa tu número de seguimiento en la página de ' +
+    htmlEc_(o.transportista) + ".</p>";
+  const img = urlCajaSeguimientoEc_(o.seguimiento, o.transportista, o.destino, o.ingresado);
+  if (img) {
+    // Muestra 4: la caja es una imagen (Gmail no le cambia los colores) y el número va también en texto.
+    const alt = "Número de seguimiento " + o.seguimiento + ", " + o.transportista +
+      (o.destino ? ", destino " + o.destino : "") + (o.ingresado ? ", ingresado el " + o.ingresado : "");
+    return '<div style="margin:0 0 18px;">' +
+      '<img src="' + htmlEc_(img) + '" width="552" alt="' + htmlEc_(alt) +
+        '" style="display:block;width:100%;max-width:552px;height:auto;border:0;">' +
+      '<p class="rc-txt" style="margin:12px 0 14px;color:' + C.bosque + ';">Número para copiar: <strong>' + htmlEc_(o.seguimiento) + "</strong></p>" +
+      botonEc_(o.url, "Seguir mi envío") + ayuda +
+    "</div>";
+  }
+  // Sin el Worker configurado: la caja en HTML (muestra 2).
+  return '<div class="rc-caja" style="margin:0 0 18px;padding:18px 18px 20px;background:' + C.niebla + ';border:1px solid #d6e0d9;border-radius:10px;">' +
+    '<div class="rc-suave" style="font-size:12px;letter-spacing:.08em;color:' + C.gris + ';">NÚMERO DE SEGUIMIENTO</div>' +
+    '<div class="rc-tit" style="font-family:Georgia,serif;font-size:28px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px;color:' + C.bosque + ';">' +
+      htmlEc_(o.seguimiento) + "</div>" +
+    '<table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 16px;">' +
+      o.filaDato("Transportista", o.transportista) +
+      o.filaDato("Destino", o.destino) +
+      o.filaDato("Ingresado", o.ingresado) +
+    "</table>" +
+    botonEc_(o.url, "Seguir mi envío") + ayuda +
+  "</div>";
+}
+
+/**
+ * URL firmada de la imagen de la caja (Worker "rumbo-corcel-correo", tools/worker-correo).
+ * Firma: HMAC-SHA256 de "v1\n" + s + "\n" + t + "\n" + d + "\n" + i con RC_CORREO_SECRETO.
+ * Devuelve "" si falta la URL o el secreto, o si un dato es más largo de lo que acepta el Worker.
+ */
+function urlCajaSeguimientoEc_(s, t, d, i) {
+  try {
+    if (!s || typeof PropertiesService === "undefined") return "";
+    if (s.length > 40 || t.length > 40 || d.length > 120 || i.length > 80) return "";
+    const props = PropertiesService.getScriptProperties();
+    const base = txtEc_(props.getProperty(EN_CAMINO_.PROP_CAJA_URL));
+    const secreto = txtEc_(props.getProperty(EN_CAMINO_.PROP_SECRETO));
+    if (!base || !secreto) return "";
+    const firma = Utilities.computeHmacSha256Signature(["v1", s, t, d, i].join("\n"), secreto, Utilities.Charset.UTF_8)
+      .map(function (b) { return ("0" + ((b + 256) % 256).toString(16)).slice(-2); }).join("");
+    return base + "?" + [["s", s], ["t", t], ["d", d], ["i", i], ["k", firma]]
+      .map(function (p) { return p[0] + "=" + encodeURIComponent(p[1]); }).join("&");
+  } catch (err) {
+    console.error("urlCajaSeguimientoEc_: " + (err && err.message));
+    return "";
+  }
+}
+
+/**
+ * Ejecutar UNA vez al activar el Worker: crea el secreto (si no existe), lo guarda en las
+ * propiedades del script y lo muestra en el registro para copiarlo en Cloudflare (CORREO_SECRETO).
+ */
+function crearSecretoCorreo() {
+  const props = PropertiesService.getScriptProperties();
+  let secreto = props.getProperty(EN_CAMINO_.PROP_SECRETO);
+  if (!secreto) {
+    secreto = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, "");
+    props.setProperty(EN_CAMINO_.PROP_SECRETO, secreto);
+  }
+  console.log("Copia este valor en Cloudflare como secreto CORREO_SECRETO del Worker rumbo-corcel-correo: " + secreto);
+}
+
 /* ----------------------------- Racha ----------------------------- */
 
 function rachaHtmlEc_(r) {
+  // Muestra 4: con la meta y el monto de hoy (5 casillas, $10.000) la racha va como una imagen fija
+  // (docs/images/correo/racha-5-N.png, imagenes-correo.py, con estos mismos textos).
+  const meta5 = Number(r.meta) === 5 && Number(r.minimo || 10000) === 10000;
+  if (meta5) {
+    const c = Math.max(0, Math.min(5, Number(r.casillas) || 0));
+    const archivo = "racha-5-" + c + (r.bienvenida && c === 2 ? "-bienvenida" : "") + ".png";
+    return '<div style="margin:24px 0 0;"><img src="' + htmlEc_(EN_CAMINO_.IMG + archivo) + '" width="552" alt="' +
+      htmlEc_("Tu racha matera. " + rachaFraseEc_(r) + " " + rachaReglaEc_(r)) +
+      '" style="display:block;width:100%;max-width:552px;height:auto;border:0;"></div>';
+  }
+  // Otra meta u otro monto: el bloque en HTML.
   // Fondo claro y texto oscuro: Gmail en modo oscuro invierte los colores y,
   // con texto claro sobre fondo oscuro, el bloque quedaba casi ilegible.
+  // Las casillas llenas (1 a 9) van como imagen para que el dorado no se apague.
   const C = EN_CAMINO_.C;
   const meta = Number(r.meta);
   const casillas = Math.max(0, Math.min(meta, Number(r.casillas) || 0));
   let fila = "";
   for (let n = 1; n <= meta; n++) {
     const llena = n <= casillas;
+    if (llena && n <= 9) {
+      fila += '<td style="padding:0 8px 0 0;"><img src="' + htmlEc_(EN_CAMINO_.IMG + "racha-llena-" + n + ".png") +
+        '" width="38" height="38" alt="' + n + ' (lista)" style="display:block;width:38px;height:38px;border:0;"></td>';
+      continue;
+    }
     fila += '<td style="padding:0 8px 0 0;"><div class="' + (llena ? "rc-llena" : "rc-vacia") +
       '" style="width:34px;height:34px;line-height:34px;border-radius:50%;text-align:center;font-weight:700;font-size:14px;' +
       (llena ? "background:" + C.bronce + ";color:" + C.bosque + ";border:2px solid " + C.bosque + ";"
@@ -306,12 +396,14 @@ function datosDeEjemploEnCamino_() {
  * - color-scheme "light dark" y una hoja de estilos para modo oscuro, que usan Apple Mail,
  *   iOS Mail y Outlook.com/Hotmail ([data-ogsc]). Gmail ignora esa hoja y aplica su
  *   inversión, que con fondos claros y texto oscuro se lee bien.
- * - El botón lleva borde además del fondo, así se ve aunque el cliente quite el fondo.
+ * - Gmail igual apagaba el crema del encabezado y el dorado del botón y de la racha
+ *   (16-dic, pantallazo de Luis en iPhone). Esas tres piezas van ahora como imagen
+ *   (docs/images/correo/, se generan con imagenes-correo.py), que Gmail no toca.
+ *   Las imágenes tienen que estar publicadas en rumbocorcel.cl antes de usar este código.
  */
 const EN_CAMINO_OSCURO_ = [
   ".rc-fondo{background:#121714 !important}",
   ".rc-card{background:#1b2420 !important}",
-  ".rc-cab{background:#1b2420 !important;border-color:#c49a4a !important}",
   ".rc-tit{color:#f2e8d9 !important}",
   ".rc-txt{color:#ece3d4 !important}",
   ".rc-suave{color:#b9ae9e !important}",
@@ -320,7 +412,6 @@ const EN_CAMINO_OSCURO_ = [
   ".rc-aviso{background:#2a261d !important}",
   ".rc-borde{border-color:#3a463f !important}",
   ".rc-link{color:#a9c79a !important}",
-  ".rc-btn{background:#c49a4a !important;border-color:#c49a4a !important;color:#1b2420 !important}",
   ".rc-llena{background:#c49a4a !important;border-color:#c49a4a !important;color:#1b2420 !important}",
   ".rc-vacia{background:transparent !important;border-color:#6b6253 !important;color:#b9ae9e !important}"
 ];
@@ -336,13 +427,8 @@ function marcoEc_(titulo, cuerpo) {
     "</head><body style=\"margin:0;padding:0;\">" +
     '<div class="rc-fondo" style="margin:0;padding:16px 0;background:' + C.fondo + ';">' +
     '<div class="rc-card" style="max-width:600px;margin:0 auto;background:' + C.hueso + ';border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:' + C.bosque + ';font-size:15px;line-height:1.55;">' +
-      '<div class="rc-cab" style="background:' + C.crema + ';padding:20px 24px;border-bottom:3px solid ' + C.bronce + ';">' +
-        '<table role="presentation" style="border-collapse:collapse;"><tr>' +
-          '<td style="padding:0 14px 0 0;vertical-align:middle;"><img src="' + htmlEc_(EN_CAMINO_.LOGO) + '" width="52" height="52" alt="Rumbo Corcel" style="display:block;border-radius:8px;"></td>' +
-          '<td style="vertical-align:middle;"><div class="rc-marca" style="letter-spacing:.18em;font-size:11px;color:' + C.bronceOscuro + ';font-weight:700;">RUMBO CORCEL</div>' +
-          '<h1 class="rc-tit" style="font-family:Georgia,serif;margin:6px 0 0;font-size:25px;line-height:1.2;color:' + C.bosque + ';font-weight:700;">' + htmlEc_(titulo) + "</h1></td>" +
-        "</tr></table>" +
-      "</div>" +
+      '<img src="' + htmlEc_(EN_CAMINO_.IMG + "en-camino-cabecera.png") + '" width="600" alt="Rumbo Corcel · ' + htmlEc_(titulo) +
+        '" style="display:block;width:100%;max-width:600px;height:auto;border:0;">' +
       '<div style="padding:22px 24px 26px;">' + cuerpo +
         '<p class="rc-link" style="margin:24px 0 0;color:' + C.pampa + ';">Un abrazo matero,<br>El equipo de Rumbo Corcel<br><em style="font-family:Georgia,serif;">Está todo escrito.</em></p>' +
       "</div>" +
@@ -353,12 +439,11 @@ function marcoEc_(titulo, cuerpo) {
 }
 
 function botonEc_(url, texto) {
-  // Botón dorado con texto verde y borde: se lee con o sin fondo, en modo claro u oscuro.
-  const C = EN_CAMINO_.C;
-  return '<table role="presentation" style="border-collapse:separate;"><tr><td class="rc-btn" bgcolor="' + C.bronce +
-    '" style="background:' + C.bronce + ';border:2px solid ' + C.bosque + ';border-radius:8px;">' +
-    '<a href="' + htmlEc_(url) + '" class="rc-btn" style="display:inline-block;padding:12px 20px;background:' + C.bronce +
-    ';color:' + C.bosque + ';text-decoration:none;border-radius:6px;font-weight:700;">' + htmlEc_(texto) + "</a></td></tr></table>";
+  // Imagen con enlace: Gmail no cambia los colores de una imagen en modo oscuro.
+  // Si el correo se abre sin imágenes, queda el texto del botón como enlace.
+  return '<a href="' + htmlEc_(url) + '" style="display:inline-block;text-decoration:none;">' +
+    '<img src="' + htmlEc_(EN_CAMINO_.IMG + "en-camino-boton.png") + '" width="220" height="50" alt="' + htmlEc_(texto) +
+    '" style="display:block;width:220px;height:50px;border:0;color:' + EN_CAMINO_.C.pampa + ';font-weight:700;font-size:16px;"></a>';
 }
 
 function primerNombreEc_(nombre) {
