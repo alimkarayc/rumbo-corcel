@@ -125,6 +125,12 @@ Propuesta del 15-dic-2026 (pedido de Luis: un correo más formal cuando el pedid
   - El botón "Seguir mi envío" es dorado con texto verde y borde, así se ve aunque el cliente le quite el fondo.
   - `color-scheme: light dark` y una hoja para modo oscuro que usan Apple Mail, Mail de iPhone y Outlook/Hotmail (`[data-ogsc]`), con la paleta de la marca de noche.
 
+- **Diseño de la muestra 4** (elegido por Luis el 16-dic, tras ver en Gmail de iPhone en modo oscuro que el cuerpo del correo igual queda opaco): el encabezado, el botón, la caja de seguimiento y la racha van como imagen, porque Gmail no les cambia los colores.
+  - Racha: imágenes fijas `docs/images/correo/racha-5-0.png` a `racha-5-5.png` y `racha-5-2-bienvenida.png` (meta de 5 casillas, compras desde $10.000). Con otra meta u otro monto, la racha sale en HTML.
+  - Caja de seguimiento: la dibuja con los datos de cada pedido el Worker de Cloudflare `rumbo-corcel-correo` (`tools/worker-correo`, PR aparte), con una URL firmada. Debajo va el número en texto, para copiarlo.
+  - Mientras no estén las propiedades `RC_CORREO_CAJA_URL` y `RC_CORREO_SECRETO`, la caja sale en HTML (como la muestra 2). Así `despacho.gs` se puede pegar antes de que el Worker exista.
+  - Lo que se pierde: si el teléfono del cliente bloquea las imágenes, ve el texto alternativo de la caja y de la racha (con todos los datos), más el número en texto y el enlace del botón.
+
 ## Cómo aplicarlo (desde el Chrome del PC)
 
 1. **Agregar `Despacho.gs`** con el contenido de `despacho.gs`.
@@ -137,10 +143,11 @@ Propuesta del 15-dic-2026 (pedido de Luis: un correo más formal cuando el pedid
 3. **Opcional:** columna nueva `MontoPorPagar` en Pedidos, para que el correo diga cuánto se le paga a Blue al recibir. Si está vacía, el correo lo dice sin monto.
 4. **Ver una muestra:** en `enviarMuestraEnCamino` escribir el correo de Luis en `paraMi` y ejecutarla. Solo le llega a ese correo, con datos de ejemplo.
 5. **Publicar una versión nueva** de la implementación del panel admin y del checkout (la URL no cambia) y probar con un pedido de prueba de Luis.
+6. **Caja de seguimiento como imagen** (cuando el Worker esté publicado, ver `tools/worker-correo/LEEME.md`): ejecutar `crearSecretoCorreo` una vez, copiar el secreto en Cloudflare y agregar la propiedad `RC_CORREO_CAJA_URL`. No hace falta publicar otra versión: el correo la toma al enviarse.
 
 ## Para revisar con Luis
 
 - El link de seguimiento lleva a la página oficial de Blue Express sin el número cargado; la persona lo copia del correo. No se encontró en el sitio de Blue una dirección confirmada que abra el envío directo.
 - Racha: con la casilla de regalo (`racha_sello_bienvenida`), la primera compra marca dos casillas y el correo dice "Con tu primera compra marcaste 2 casillas: una de regalo y la de esta compra. Llevas 2 de 5." (confirmado por Luis el 15-dic: "2 de 5").
 
-Prueba local sin Apps Script: `node tools/apps-script-propuesta/prueba_despacho.js` escribe `despacho_muestra.html` con datos de ejemplo.
+Prueba local sin Apps Script: `node tools/apps-script-propuesta/prueba_despacho.js` escribe `despacho_muestra.html` (caja como imagen, con URL firmada) y `despacho_muestra_sin_worker.html` (caja en HTML), con datos de ejemplo.
