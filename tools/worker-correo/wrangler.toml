@@ -1,0 +1,5 @@
+# Para quien publique con wrangler (opcional; también se puede pegar worker.js en el panel de Cloudflare).
+name = "rumbo-corcel-correo"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# El secreto no va aquí: wrangler secret put CORREO_SECRETO
