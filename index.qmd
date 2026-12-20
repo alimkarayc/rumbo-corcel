@@ -752,18 +752,18 @@ include-in-header:
 
 
 
-        <!-- MATE-005 -->
+        <!-- MATE-009 -->
 
         <article
           class="featured-card"
-          data-product-sku="MATE-005"
+          data-product-sku="MATE-009"
         >
 
           <div class="featured-media">
 
             <img
-              src="images/productos/nuevas/MATE-005 (0).jpg"
-              alt="Mate Imperial Uruguayo Alpaca Cincelada"
+              src="images/productos/agosto/mates/MATE-009 (0).jpg"
+              alt="Mate Imperial de calabaza forrado en cuero croco, con virola de alpaca"
               loading="lazy"
             >
 
@@ -791,13 +791,13 @@ include-in-header:
 
 
             <h3>
-              Mate Imperial de calabaza, cuero café y virola de alpaca cincelada
+              Mate Imperial de calabaza, cuero grabado croco y virola de alpaca
             </h3>
 
 
             <p>
-              Calabaza forrada en cuero,
-              con virola de alpaca cincelada.
+              Calabaza forrada en cuero croco,
+              con fleje y virola de alpaca.
             </p>
 
 
