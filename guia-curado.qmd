@@ -1,0 +1,134 @@
+---
+title: "Guía de curado"
+pagetitle: "Cómo curar tu mate: guía ilustrada paso a paso"
+description: "Guía ilustrada para curar tu mate de calabaza (3 días) o de algarrobo (1 a 2 días), con los cuidados de todos los días. Descárgala en PDF o escríbenos por WhatsApp si tienes dudas."
+page-layout: full
+title-block-banner: false
+image: images/guia-curado/compartir.jpg
+include-in-header:
+  text: |
+    <link rel="stylesheet" href="guia-curado.css?v=20261221-002">
+---
+
+```{=html}
+<div class="guia-page gc">
+
+  <header class="guia-hero gc-hero">
+    <nav class="rc-migas" aria-label="Estás en">
+      <ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Guía de curado</li></ol>
+    </nav>
+    <h1>Cómo curar tu mate</h1>
+    <p>Antes del primer mate, un ritual. Elige el material de tu mate y sigue las láminas, o descarga la guía para tenerla a mano.</p>
+    <div class="guia-cta-acciones gc-hero-acciones">
+      <a class="button button-primary" href="documentos/guia-curado/guia-curado-completa.pdf" download>Descargar la guía (PDF)</a>
+      <a class="button button-secondary" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%20%F0%9F%A7%89%20Tengo%20una%20duda%20sobre%20el%20curado%20de%20mi%20mate%3A" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    </div>
+  </header>
+
+  <div class="guia-container gc-contenedor">
+
+    <nav class="gc-elige" aria-labelledby="gc-elige-titulo">
+      <h2 id="gc-elige-titulo">¿De qué es tu mate?</h2>
+      <ul>
+        <li><a href="#calabaza"><strong>Calabaza</strong><span>Se cura en 3 días</span></a></li>
+        <li><a href="#algarrobo"><strong>Algarrobo</strong><span>Se cura en 1 a 2 días</span></a></li>
+        <li><span class="gc-elige-acero"><strong>Acero inoxidable</strong><span>No necesita curado: enjuágalo con agua tibia y estrénalo</span></span></li>
+      </ul>
+    </nav>
+
+    <section class="gc-seccion" id="antes" aria-labelledby="gc-antes-titulo">
+      <h2 id="gc-antes-titulo">Antes de empezar</h2>
+      <div class="gc-laminas">
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/portada.webp" width="895" height="1120" decoding="async" alt="Portada de la guía de Rumbo Corcel: Cómo curar tu mate. Antes del primer mate, un ritual. Está todo escrito. Ilustración de un mate de calabaza con bombilla junto a un termo verde.">
+        </figure>
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/necesita-curado.webp" width="895" height="1120" loading="lazy" decoding="async" alt="¿Tu mate necesita curado? Mira por dentro. Calabaza: sí, 3 días. Algarrobo: sí, 1 a 2 días. Acero inoxidable: no necesita.">
+        </figure>
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/que-necesitas.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Qué necesitas. Yerba húmeda: de un mate que ya tomaste; si no tienes, usa yerba nueva bien mojada. Agua caliente, sin hervir: 70 a 80 °C. Una cuchara.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="gc-seccion" id="calabaza" aria-labelledby="gc-calabaza-titulo">
+      <div class="gc-seccion-cabeza">
+        <p class="gc-etiqueta">3 días</p>
+        <h2 id="gc-calabaza-titulo">Mate de calabaza</h2>
+        <a class="gc-descarga" href="documentos/guia-curado/guia-curado-calabaza.pdf" download>Descargar solo calabaza (PDF)</a>
+      </div>
+      <div class="gc-laminas">
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/calabaza-paso-1.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Paso 1, mate de calabaza: llénalo con la yerba húmeda y agua caliente, sin hervir. Hasta abajo de la virola: el cuero no se moja.">
+        </figure>
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/calabaza-paso-2.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Paso 2, mate de calabaza: déjalo reposar 24 horas. A la sombra, en un lugar fresco y ventilado. Lejos del sol directo y del calefactor. Sobre un plato, por si suelta humedad. Si el agua baja, rellena hasta abajo de la virola.">
+        </figure>
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/calabaza-paso-3.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Paso 3, mate de calabaza: vacíalo y raspa suave con una cuchara los restos de calabaza que se sueltan por dentro.">
+        </figure>
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/calabaza-paso-4.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Paso 4, mate de calabaza: repite los pasos 1 a 3 durante 3 días. Está listo cuando ya no se sueltan restos y por dentro se ve oscuro y parejo.">
+        </figure>
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/calabaza-cuidados.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Cuidados de todos los días. Vacía la yerba después de cada ronda. Enjuaga solo con agua, sin detergente. Sécalo con papel y déjalo boca arriba, a la sombra. Limpia el cuero con un paño seco.">
+        </figure>
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/calabaza-que-evitar.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Qué evitar. Agua hirviendo: puede trizar el mate. Yerba de un día para otro: le salen hongos. Raspar con cuchillo: daña la calabaza. Sol directo o calefactor: reseca el cuero y la madera.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="gc-seccion" id="algarrobo" aria-labelledby="gc-algarrobo-titulo">
+      <div class="gc-seccion-cabeza">
+        <p class="gc-etiqueta">1 a 2 días</p>
+        <h2 id="gc-algarrobo-titulo">Mate de algarrobo</h2>
+        <a class="gc-descarga" href="documentos/guia-curado/guia-curado-algarrobo.pdf" download>Descargar solo algarrobo (PDF)</a>
+      </div>
+      <div class="gc-laminas">
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/algarrobo-curado.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Mate de algarrobo: 1 a 2 días, sin raspar. 1. Unta el interior con un poco de mantequilla y déjalo unas horas. 2. Llénalo con yerba húmeda y agua caliente, sin hervir. Reposa 24 horas. 3. Vacíalo y enjuágalo con agua. No se raspa. Si aún sabe a madera, repite un día más.">
+        </figure>
+        <!-- Cuidados y Qué evitar de algarrobo: se reemplazan con tools/guia_curado.py (ver el PR). -->
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/algarrobo-cuidados.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Cuidados de todos los días. Vacía la yerba después de cada ronda. Enjuaga solo con agua, sin detergente. Sécalo con papel y déjalo boca arriba, a la sombra. Limpia el cuero con un paño seco.">
+        </figure>
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/algarrobo-que-evitar.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Qué evitar. Agua hirviendo: puede trizar el mate. Yerba de un día para otro: le salen hongos. Raspar con cuchillo: daña la calabaza. Sol directo o calefactor: reseca el cuero y la madera.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="gc-seccion gc-cierre" id="listo" aria-labelledby="gc-cierre-titulo">
+      <h2 id="gc-cierre-titulo" class="gc-oculto">Listo para la ronda</h2>
+      <div class="gc-laminas gc-laminas-una">
+        <figure class="gc-lamina">
+          <img src="images/guia-curado/cierre.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Ahora sí: a la ronda. ¿Ves manchas, mal olor o tienes dudas? Escríbenos antes de usarlo. WhatsApp +56 9 2086 1795. Instagram @rumbocorcel.mate. Está todo escrito.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="guia-cta gc-cta" aria-labelledby="gc-cta-titulo">
+      <h2 id="gc-cta-titulo">¿Te quedó una duda?</h2>
+      <p>Si ves manchas, sientes mal olor o no sabes si tu mate quedó listo, escríbenos antes de usarlo. Te ayudamos a revisarlo.</p>
+      <div class="guia-cta-acciones">
+        <a class="button button-primary" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%20%F0%9F%A7%89%20Tengo%20una%20duda%20sobre%20el%20curado%20de%20mi%20mate%3A" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <a class="button button-secondary" href="documentos/guia-curado/guia-curado-completa.pdf" download>Descargar la guía (PDF)</a>
+      </div>
+      <p class="gc-cta-pdfs">También puedes descargar solo la de <a href="documentos/guia-curado/guia-curado-calabaza.pdf" download>calabaza</a> o la de <a href="documentos/guia-curado/guia-curado-algarrobo.pdf" download>algarrobo</a>.</p>
+    </section>
+
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://rumbocorcel.cl/index.html"},
+  {"@type": "ListItem", "position": 2, "name": "Guía de curado", "item": "https://rumbocorcel.cl/guia-curado.html"}
+ ]
+}
+</script>
+```
