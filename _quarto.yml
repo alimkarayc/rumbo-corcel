@@ -19,6 +19,7 @@ resources:
   - rc-sitio.js
   - mi-racha.js
   - mi-racha.css
+  - guia-curado.css
   - baja-novedades.js
   - fonts/**
   - llms.txt

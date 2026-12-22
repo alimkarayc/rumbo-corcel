@@ -1,0 +1,210 @@
+/* GUÍA DE CURADO (dic 2026): página a la que lleva el QR del empaque (/guia-curado).
+   Solo carga en guia-curado.html. Usa las variables de la paleta Cuero y Bosque (styles.css).
+   Prefijo gc- para no chocar con .guia-curado (etiqueta usada en otras guías). */
+
+.gc .gc-hero h1 {
+  max-width: 14ch;
+}
+
+.gc .gc-hero-acciones {
+  margin-top: 1.6rem;
+}
+
+.gc .gc-contenedor {
+  max-width: 980px;
+}
+
+.gc .gc-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Elige tu mate */
+.gc .gc-elige {
+  background: var(--rc-hueso);
+  border: 1px solid rgb(var(--rc-cuero-rgb) / 0.22);
+  border-radius: 18px;
+  padding: 1.4rem 1.25rem;
+}
+
+.gc .gc-elige h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.35rem;
+  text-align: center;
+  border: 0;
+}
+
+.gc .gc-elige ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gc .gc-elige a,
+.gc .gc-elige-acero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.gc .gc-elige a {
+  background: var(--rc-bosque);
+  color: var(--rc-crema);
+  border: 1px solid var(--rc-bosque);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.gc .gc-elige a:hover,
+.gc .gc-elige a:focus-visible {
+  color: var(--rc-crema);
+  border-color: var(--rc-bronce);
+  transform: translateY(-2px);
+}
+
+.gc .gc-elige a strong {
+  color: var(--rc-crema);
+  font-size: 1.05rem;
+}
+
+.gc .gc-elige a span {
+  color: var(--rc-bronce-palido);
+  font-size: 0.9rem;
+}
+
+.gc .gc-elige-acero {
+  border: 1px dashed rgb(var(--rc-cuero-rgb) / 0.45);
+  color: rgb(var(--rc-bosque-rgb) / 0.85);
+}
+
+.gc .gc-elige-acero strong {
+  font-size: 1.05rem;
+  color: var(--rc-bosque);
+}
+
+.gc .gc-elige-acero span {
+  font-size: 0.9rem;
+}
+
+/* Secciones */
+.gc .gc-seccion {
+  margin-top: 2.8rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.gc .gc-seccion-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.gc .gc-seccion-cabeza h2,
+.gc .gc-seccion > h2 {
+  margin: 0;
+}
+
+.gc .gc-seccion > h2 {
+  margin-bottom: 1.1rem;
+}
+
+.gc .gc-etiqueta {
+  order: -1;
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--rc-cuero);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gc .gc-descarga {
+  margin-left: auto;
+  color: var(--rc-bosque);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--rc-bronce-rgb) / 0.8);
+  text-underline-offset: 3px;
+}
+
+.gc .gc-descarga:hover {
+  color: var(--rc-cuero-oscuro);
+}
+
+/* Láminas */
+.gc .gc-laminas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.gc .gc-laminas-una {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 470px;
+  margin: 0 auto;
+}
+
+.gc .gc-lamina {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--rc-bosque);
+  box-shadow: 0 10px 28px rgb(var(--rc-tinta-rgb) / 0.14);
+  aspect-ratio: 895 / 1120;
+}
+
+.gc .gc-lamina img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Cierre */
+.gc .gc-cta-pdfs {
+  margin: 1.1rem auto 0 !important;
+  font-size: 0.92rem;
+}
+
+.gc .gc-cta-pdfs a {
+  color: var(--rc-crema);
+  text-decoration-color: rgb(var(--rc-bronce-rgb) / 0.8);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+  .gc .gc-elige ul,
+  .gc .gc-laminas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gc .gc-laminas {
+    max-width: 480px;
+    margin: 0 auto;
+    gap: 1rem;
+  }
+
+  .gc .gc-descarga {
+    margin-left: 0;
+  }
+
+  .gc .gc-hero-acciones .button {
+    width: 100%;
+    max-width: 340px;
+  }
+}
