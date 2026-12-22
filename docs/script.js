@@ -119,6 +119,90 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
+  /* Puntos bajo el carrusel: en el celular se ve una tarjeta
+     entera a la vez y los puntos avisan que hay más al lado.
+     En pantallas grandes quedan ocultos (ahí están las flechas). */
+
+  document
+    .querySelectorAll("[data-carousel]")
+    .forEach((carousel) => {
+
+      const track = carousel.querySelector(".product-track");
+      const cards = track
+        ? Array.from(track.querySelectorAll(".featured-card"))
+        : [];
+
+      if (cards.length < 2) {
+        return;
+      }
+
+      const dots = document.createElement("div");
+      dots.className = "carousel-puntos";
+
+      const buttons = cards.map((card, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute(
+          "aria-label",
+          `Ver producto ${index + 1} de ${cards.length}`
+        );
+        button.addEventListener("click", () => {
+          track.scrollTo({
+            left: card.offsetLeft - track.offsetLeft,
+            behavior: "smooth"
+          });
+        });
+        dots.appendChild(button);
+        return button;
+      });
+
+      let current = -1;
+
+      const markCurrent = () => {
+        const middle = track.scrollLeft + track.clientWidth / 2;
+        let closest = 0;
+        let distance = Infinity;
+
+        cards.forEach((card, index) => {
+          const center =
+            card.offsetLeft - track.offsetLeft + card.offsetWidth / 2;
+          const gap = Math.abs(center - middle);
+
+          if (gap < distance) {
+            distance = gap;
+            closest = index;
+          }
+        });
+
+        if (closest === current) {
+          return;
+        }
+
+        current = closest;
+        buttons.forEach((button, index) => {
+          button.setAttribute(
+            "aria-current",
+            index === closest ? "true" : "false"
+          );
+        });
+      };
+
+      let frame = 0;
+      track.addEventListener(
+        "scroll",
+        () => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(markCurrent);
+        },
+        { passive: true }
+      );
+      window.addEventListener("resize", markCurrent);
+
+      track.after(dots);
+      markCurrent();
+    });
+
+
   /* =======================================================
      IMÁGENES FALTANTES
      ======================================================= */
