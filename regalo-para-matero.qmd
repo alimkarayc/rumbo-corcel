@@ -28,12 +28,12 @@ title-block-banner: false
     <h2>Hasta $40.000</h2>
     <div class="art-productos">
       <a class="art-producto" href="catalogo.html#regalos-presupuesto">
-        <img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo" loading="lazy">
+        <img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo" loading="lazy" width="700" height="700">
         <strong>Kit El Primer Rumbo</strong>
         <span>$37.990<br>mate camionero de algarrobo, bombilla de acero y 1 kg de yerba Baldo</span>
       </a>
       <a class="art-producto" href="catalogo.html#regalos-presupuesto">
-        <img src="images/productos/nuevas/MATE-001 (1).jpg" alt="Mate Camionero de algarrobo" loading="lazy">
+        <img src="images/productos/nuevas/MATE-001 (1).jpg" alt="Mate Camionero de algarrobo" loading="lazy" width="700" height="700">
         <strong>Mate Camionero + Yerba Baldo 1 kg</strong>
         <span>$19.990 + $11.990 = $31.980<br>ideal para quien recién parte</span>
       </a>
@@ -42,22 +42,22 @@ title-block-banner: false
     <h2>Entre $40.000 y $70.000</h2>
     <div class="art-productos">
       <a class="art-producto" href="catalogo.html#regalos-presupuesto">
-        <img src="images/productos/nuevas/KIT-004.jpg" alt="Kit Matera Lista" loading="lazy">
+        <img src="images/productos/nuevas/KIT-004.jpg" alt="Kit Matera Lista" loading="lazy" width="700" height="700">
         <strong>Kit Matera Lista</strong>
         <span>$55.990<br>matera, mate, bombilla y yerba</span>
       </a>
       <a class="art-producto" href="catalogo.html#regalos-presupuesto">
-        <img src="images/productos/nuevas/KIT-002.jpg" alt="Kit El Virola" loading="lazy">
+        <img src="images/productos/nuevas/KIT-002.jpg" alt="Kit El Virola" loading="lazy" width="700" height="700">
         <strong>Kit El Virola</strong>
         <span>$51.990</span>
       </a>
       <a class="art-producto" href="catalogo.html#regalos-presupuesto">
-        <img src="images/productos/nuevas/KIT-013.jpg" alt="Kit Imperial Borravino" loading="lazy">
+        <img src="images/productos/nuevas/KIT-013.jpg" alt="Kit Imperial Borravino" loading="lazy" width="700" height="700">
         <strong>Kits Imperiales</strong>
         <span>Desde $61.990<br>mate imperial de calabaza y bombillón de alpaca a elección</span>
       </a>
       <a class="art-producto" href="catalogo.html#regalos-presupuesto">
-        <img src="images/productos/nuevas/KIT-012.jpg" alt="Kit Dúo Premium" loading="lazy">
+        <img src="images/productos/nuevas/KIT-012.jpg" alt="Kit Dúo Premium" loading="lazy" width="700" height="700">
         <strong>Dúo Premium</strong>
         <span>$63.990<br>mate y bombillón a elección</span>
       </a>
@@ -66,12 +66,12 @@ title-block-banner: false
     <h2>Más de $70.000</h2>
     <div class="art-productos">
       <a class="art-producto" href="catalogo.html#regalos-presupuesto">
-        <img src="images/productos/nuevas/KIT-003.jpg" alt="Kit El Compañero" loading="lazy">
+        <img src="images/productos/nuevas/KIT-003.jpg" alt="Kit El Compañero" loading="lazy" width="700" height="700">
         <strong>Kit El Compañero</strong>
         <span>$74.990<br>con bombillón a elección</span>
       </a>
       <a class="art-producto" href="catalogo.html#regalos-presupuesto">
-        <img src="images/productos/nuevas/KIT-005.jpg" alt="Kit El Maestro" loading="lazy">
+        <img src="images/productos/nuevas/KIT-005.jpg" alt="Kit El Maestro" loading="lazy" width="700" height="700">
         <strong>Kit El Maestro</strong>
         <span>$114.990<br>mate imperial cincelado café, bombillón de alpaca curvo, matera de cuero negra y 1 kg de yerba Baldo</span>
       </a>

@@ -35,7 +35,7 @@ title-block-banner: false
           <span>El recipiente donde va la yerba.</span>
         </li>
         <li>
-          <img src="images/productos/nuevas/BOMB-001 (1).png" alt="" width="700" height="700" loading="lazy" decoding="async">
+          <img src="images/productos/nuevas/BOMB-001 (1).webp" alt="" width="700" height="700" loading="lazy" decoding="async">
           <strong>La bombilla</strong>
           <span>Un tubo de metal con filtro en la punta, para tomar sin tragar la yerba.</span>
         </li>

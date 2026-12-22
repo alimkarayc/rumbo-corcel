@@ -18,7 +18,7 @@ page-layout: full
   <section class="novedades-grid" aria-label="Publicaciones disponibles">
     <article class="novedad-card">
       <a class="novedad-card-media" href="regalo-para-matero.html">
-        <img src="images/productos/nuevas/KIT-004.jpg" alt="Kit Matera Lista" fetchpriority="high" decoding="async">
+        <img src="images/productos/nuevas/KIT-004.jpg" alt="Kit Matera Lista" fetchpriority="high" decoding="async" width="700" height="700">
       </a>
       <div class="novedad-card-body">
         <span class="novedad-card-label">Guía de regalos</span>
@@ -30,7 +30,7 @@ page-layout: full
 
     <article class="novedad-card">
       <a class="novedad-card-media" href="primer-mate-que-material-elegir.html">
-        <img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo" loading="lazy">
+        <img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo" loading="lazy" width="700" height="700">
       </a>
       <div class="novedad-card-body">
         <span class="novedad-card-label">Tu primer mate</span>
@@ -42,7 +42,7 @@ page-layout: full
 
     <article class="novedad-card">
       <a class="novedad-card-media" href="curar-y-cuidar-mate.html">
-        <img src="images/productos/nuevas/MATE-005 (1).jpg" alt="Mate imperial de calabaza" loading="lazy">
+        <img src="images/productos/nuevas/MATE-005 (1).jpg" alt="Mate imperial de calabaza" loading="lazy" width="700" height="700">
       </a>
       <div class="novedad-card-body">
         <span class="novedad-card-label">Curado y cuidado</span>
@@ -55,8 +55,8 @@ page-layout: full
 
     <article class="novedad-card">
       <a class="novedad-card-media" href="novedad-calabaza-acero.html">
-        <img src="images/novedades/calabaza-acero/portada.jpg"
-             alt="Portada Calabaza o Acero Inoxidable">
+        <img src="images/novedades/calabaza-acero/portada-480.webp"
+             alt="Portada Calabaza o Acero Inoxidable" srcset="images/novedades/calabaza-acero/portada-480.webp 480w, images/novedades/calabaza-acero/portada-760.webp 760w" sizes="(max-width: 40rem) 100vw, 360px" width="480" height="480">
       </a>
       <div class="novedad-card-body">
         <span class="novedad-card-label">Guía matera</span>
@@ -73,8 +73,8 @@ page-layout: full
 
     <article class="novedad-card">
       <a class="novedad-card-media" href="novedad-mate-costumbre.html">
-        <img src="images/novedades/mate-costumbre/portada.jpg"
-             alt="Portada Sigues tomando mate por costumbre">
+        <img src="images/novedades/mate-costumbre/portada-480.webp"
+             alt="Portada Sigues tomando mate por costumbre" srcset="images/novedades/mate-costumbre/portada-480.webp 480w, images/novedades/mate-costumbre/portada-760.webp 760w" sizes="(max-width: 40rem) 100vw, 360px" width="480" height="600">
       </a>
       <div class="novedad-card-body">
         <span class="novedad-card-label">Ritual matero</span>

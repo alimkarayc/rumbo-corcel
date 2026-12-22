@@ -293,7 +293,7 @@ include-in-header:
             <img
               src="images/productos/nuevas/YERB-001.jpg"
               alt="Yerba Baldo de un kilogramo"
-              loading="lazy">
+              loading="lazy" width="700" height="700">
             <div class="image-placeholder">
               <strong>Rumbo Corcel</strong>
               <small>Foto próximamente</small>
@@ -349,7 +349,7 @@ include-in-header:
             <img
               src="images/productos/agosto/bombillones/curva (0).jpg"
               alt="Bombillón curvo con filtro de cuchara y boquilla dorada"
-              loading="lazy"
+              loading="lazy" width="700" height="700"
             >
 
             <div class="image-placeholder">
@@ -420,7 +420,7 @@ include-in-header:
               src="images/productos/agosto/mates/MATE-007_CAFE (0).jpg"
               alt="Mate Imperial de cuero rojizo y virola de acero"
               loading="lazy"
-              data-featured-variant-image
+              data-featured-variant-image width="700" height="700"
             >
 
             <div class="image-placeholder">
@@ -602,7 +602,7 @@ include-in-header:
               src="images/productos/agosto/mates/MATE-008_CAF (0).jpg"
               alt="Mate imperial de cuero café con virola cincelada"
               loading="lazy"
-              data-featured-variant-image
+              data-featured-variant-image width="700" height="700"
             >
 
             <div class="image-placeholder">
@@ -764,7 +764,7 @@ include-in-header:
             <img
               src="images/productos/agosto/mates/MATE-009 (0).jpg"
               alt="Mate Imperial de calabaza forrado en cuero croco, con virola de alpaca"
-              loading="lazy"
+              loading="lazy" width="700" height="700"
             >
 
             <div class="image-placeholder">
@@ -874,7 +874,7 @@ include-in-header:
       </li>
       <li>
         <a href="novedad-calabaza-acero.html" class="h-fila" data-novedad-open data-home-slide-index="2">
-          <img loading="lazy" decoding="async" src="images/novedades/calabaza-acero/portada.jpg" alt="" width="700" height="700">
+          <img loading="lazy" decoding="async" src="images/novedades/calabaza-acero/portada-240.webp" alt="" width="240" height="240" srcset="images/novedades/calabaza-acero/portada-240.webp 240w, images/novedades/calabaza-acero/portada-480.webp 480w" sizes="(max-width: 40rem) 80px, 120px">
           <span class="h-fila-texto">
             <span class="h-fila-titulo">¿Calabaza o acero inoxidable?</span>
             <span>Tradición, sabor, practicidad y limpieza. Compara ambos materiales y descubre cuál se adapta mejor a tu forma de tomar mate.</span>
@@ -884,7 +884,7 @@ include-in-header:
       </li>
       <li>
         <a href="novedad-mate-costumbre.html" class="h-fila" data-novedad-open data-home-slide-index="3">
-          <img loading="lazy" decoding="async" src="images/novedades/mate-costumbre/portada.jpg" alt="" width="700" height="875">
+          <img loading="lazy" decoding="async" src="images/novedades/mate-costumbre/portada-240.webp" alt="" width="240" height="300" srcset="images/novedades/mate-costumbre/portada-240.webp 240w, images/novedades/mate-costumbre/portada-480.webp 480w" sizes="(max-width: 40rem) 80px, 120px">
           <span class="h-fila-texto">
             <span class="h-fila-titulo">¿Sigues tomando mate por costumbre?</span>
             <span>Hay rituales que permanecen porque se sienten bien. Descubre algunas razones para seguir haciendo una pausa con tu mate.</span>
