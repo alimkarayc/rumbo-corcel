@@ -89,12 +89,11 @@ include-in-header:
         <figure class="gc-lamina">
           <img src="images/guia-curado/algarrobo-curado.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Mate de algarrobo: 1 a 2 días, sin raspar. 1. Unta el interior con un poco de mantequilla y déjalo unas horas. 2. Llénalo con yerba húmeda y agua caliente, sin hervir. Reposa 24 horas. 3. Vacíalo y enjuágalo con agua. No se raspa. Si aún sabe a madera, repite un día más.">
         </figure>
-        <!-- Cuidados y Qué evitar de algarrobo: se reemplazan con tools/guia_curado.py (ver el PR). -->
         <figure class="gc-lamina">
-          <img src="images/guia-curado/algarrobo-cuidados.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Cuidados de todos los días. Vacía la yerba después de cada ronda. Enjuaga solo con agua, sin detergente. Sécalo con papel y déjalo boca arriba, a la sombra. Limpia el cuero con un paño seco.">
+          <img src="images/guia-curado/algarrobo-cuidados.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Cuidados de todos los días, mate de algarrobo. Vacía la yerba después de cada ronda. Enjuaga solo con agua, sin detergente. Sécalo con papel y déjalo secar a la sombra. Si la madera se ve seca, úntala con un poco de mantequilla.">
         </figure>
         <figure class="gc-lamina">
-          <img src="images/guia-curado/algarrobo-que-evitar.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Qué evitar. Agua hirviendo: puede trizar el mate. Yerba de un día para otro: le salen hongos. Raspar con cuchillo: daña la calabaza. Sol directo o calefactor: reseca el cuero y la madera.">
+          <img src="images/guia-curado/algarrobo-que-evitar.webp" width="895" height="1120" loading="lazy" decoding="async" alt="Qué evitar, mate de algarrobo. Agua hirviendo: puede rajar la madera. Yerba de un día para otro: le salen hongos. Detergente o esponja: la madera absorbe el sabor. Sol directo o calefactor: reseca y raja la madera.">
         </figure>
       </div>
     </section>

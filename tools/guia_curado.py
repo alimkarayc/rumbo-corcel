@@ -32,8 +32,7 @@ CALIDAD_WEBP = 80
 URL_GUIA = "https://rumbocorcel.cl/guia-curado"
 
 # Nombre fijo de cada lámina publicada → archivo original (01..11) del que sale.
-# algarrobo-cuidados y algarrobo-que-evitar parten como copia de las comunes (09 y 10)
-# hasta que lleguen las versiones propias de algarrobo.
+# calabaza-cuidados y calabaza-que-evitar son las comunes (09 y 10); algarrobo tiene las suyas (09b y 10b).
 ORIGINALES = {
     "portada": "01-portada.png",
     "necesita-curado": "02-necesita-curado.png",
@@ -45,18 +44,20 @@ ORIGINALES = {
     "calabaza-cuidados": "09-cuidados.png",
     "calabaza-que-evitar": "10-que-evitar.png",
     "algarrobo-curado": "08-algarrobo.png",
-    "algarrobo-cuidados": "09-cuidados.png",
-    "algarrobo-que-evitar": "10-que-evitar.png",
+    "algarrobo-cuidados": "09b-cuidados-algarrobo.png",
+    "algarrobo-que-evitar": "10b-que-evitar-algarrobo.png",
     "cierre": "11-cierre.png",
 }
 
-# Páginas de cada PDF (mismo orden que los PDF originales de la guía).
+# Páginas de cada PDF. Calabaza y algarrobo siguen el orden de los PDF originales; la completa
+# sigue el orden de la página web (cada material con sus propios cuidados y qué evitar).
 PDFS = {
     "guia-curado-completa.pdf": (
         "Cómo curar tu mate: guía completa",
         ["portada", "necesita-curado", "que-necesitas",
          "calabaza-paso-1", "calabaza-paso-2", "calabaza-paso-3", "calabaza-paso-4",
-         "algarrobo-curado", "calabaza-cuidados", "calabaza-que-evitar", "cierre"],
+         "calabaza-cuidados", "calabaza-que-evitar",
+         "algarrobo-curado", "algarrobo-cuidados", "algarrobo-que-evitar", "cierre"],
     ),
     "guia-curado-calabaza.pdf": (
         "Cómo curar tu mate de calabaza",
