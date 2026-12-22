@@ -193,6 +193,7 @@
 
   <div class="acciones">
     <button type="button" class="principal" id="compartir" hidden>Compartir foto y texto</button>
+    <button type="button" class="secundario" id="fotosola" hidden>Fotos aquí, texto copiado</button>
     <button type="button" class="secundario" id="principal" hidden>Solo la principal</button>
     <div class="venta" id="venta" hidden>
       <button type="button" class="secundario" id="copiartitulo" hidden>Copiar título</button>
@@ -274,10 +275,11 @@
   var $ = function (id) { return document.getElementById(id); };
   var elNombre = $("nombre"), elFotos = $("fotos"), elAyudaFotos = $("ayudafotos"), elTexto = $("texto");
   var elEstado = $("estado"), elAyuda = $("ayuda");
-  var bCompartir = $("compartir"), bPrincipal = $("principal"), bCopiar = $("copiar"), bGuardar = $("guardar");
+  var bCompartir = $("compartir"), bFotoSola = $("fotosola"), bPrincipal = $("principal"), bCopiar = $("copiar"), bGuardar = $("guardar");
   var elVenta = $("venta"), bTitulo = $("copiartitulo"), bPrecio = $("copiarprecio"), aGrupo = $("abrirgrupo"), elPasos = $("pasos");
   var esFb = false;        /* #red=fb: modo Facebook */
   var titulo = "", precio = "";
+  var saltos = "n";        /* #saltos=crlf|br|ls: prueba de cómo pasar los saltos de línea a WhatsApp */
 
   var texto = "";
   var sku = "";
@@ -292,7 +294,7 @@
   /* Lee #sku=KIT-014&t=texto: todo se muestra como texto, nunca como HTML. */
   function leerEnlace() {
     var h = (location.hash || "").replace(/^#/, "");
-    var s = "", t = "", red = "", g = "", ti = "", pr = "";
+    var s = "", t = "", red = "", g = "", ti = "", pr = "", sa = "";
     try {
       var p = new URLSearchParams(h);
       s = (p.get("sku") || "").trim().toUpperCase();
@@ -301,11 +303,23 @@
       g = (p.get("g") || "").trim();
       ti = (p.get("titulo") || "").replace(/\s+/g, " ").trim().slice(0, 100);
       pr = (p.get("precio") || "").replace(/[^0-9]/g, "").replace(/^0+/, "").slice(0, 9);
+      sa = (p.get("saltos") || "").trim().toLowerCase();
     } catch (e) { /* enlace mal formado */ }
     t = t.replace(/\r\n?/g, "\n").slice(0, MAX_TEXTO);
     /* ID o nombre del grupo: solo letras, números, puntos y guiones. */
     if (!/^[A-Za-z0-9.-]{1,100}$/.test(g) || !/[A-Za-z0-9]/.test(g)) { g = ""; }
-    return { sku: s, texto: t, red: red, grupo: g, titulo: ti, precio: pr };
+    if (!/^(crlf|br|ls)$/.test(sa)) { sa = "n"; }
+    return { sku: s, texto: t, red: red, grupo: g, titulo: ti, precio: pr, saltos: sa };
+  }
+
+  /* WhatsApp en iPhone puede juntar la leyenda de la foto en un solo párrafo.
+     #saltos= permite probar otras formas de escribir el salto sin cambiar el texto que se ve
+     ni el que se copia (ese siempre va con saltos normales). */
+  function textoParaCompartir() {
+    if (saltos === "crlf") { return texto.replace(/\n/g, "\r\n"); }
+    if (saltos === "br") { return texto.replace(/\n/g, "<br>\n"); }
+    if (saltos === "ls") { return texto.replace(/\n/g, "\u2028"); }
+    return texto;
   }
 
   function nombreDeArchivo(i) {
@@ -369,6 +383,10 @@
     var compartible = !!navigator.share && hayAlgo && (n === 0 || puedeArchivos);
     bCompartir.hidden = !compartible;
     bCompartir.textContent = n === 0 ? "Compartir solo el texto" : (n === 1 ? "Compartir foto y texto" : "Compartir " + n + " fotos y texto");
+    /* "Fotos aquí, texto copiado": las fotos van sin leyenda y el texto queda copiado con sus
+       saltos, para pegarlo una vez en la pantalla de WhatsApp (sirve para varios grupos). */
+    bFotoSola.hidden = !(compartible && n > 0 && texto);
+    bFotoSola.textContent = n > 1 ? "Fotos aquí, texto copiado" : "Foto aquí, texto copiado";
     /* "Solo la principal": por si WhatsApp separa el texto cuando van varias fotos. */
     bPrincipal.hidden = !(compartible && items.length > 1 && items[0].file && n > 1);
     var respaldo = !compartible;
@@ -377,7 +395,7 @@
     if (respaldo && hayAlgo) {
       elAyuda.textContent = "Este teléfono no comparte archivos desde aquí: guarda las fotos, copia el texto y súbelos al grupo.";
     } else {
-      elAyuda.textContent = "Si en WhatsApp falta el texto, usa Copiar texto y pégalo.";
+      elAyuda.textContent = texto ? "El texto queda copiado al compartir. Si en WhatsApp sale todo junto, borra la leyenda y pega." : "";
     }
     elAyuda.hidden = !hayAlgo;
   }
@@ -413,6 +431,7 @@
     var n = elegidas().length;
     var hayShare = !!navigator.share && n > 0 && puedeArchivos;
     bPrincipal.hidden = true;
+    bFotoSola.hidden = true;
     bCompartir.hidden = !(texto || n);
     bCompartir.textContent = texto && n ? (n > 1 ? "Copiar texto y guardar fotos" : "Copiar texto y guardar foto")
       : (texto ? "Copiar texto" : (n > 1 ? "Guardar fotos" : "Guardar foto"));
@@ -507,27 +526,33 @@
     }, lista.length * 500 + 300);
   }
 
-  function compartir(soloPrincipal) {
-    var files = soloPrincipal ? (items[0] && items[0].file ? [items[0].file] : []) : elegidas().map(function (it) { return it.file; });
-    var datos = { text: texto };
+  /* modo: "todo" (fotos y texto), "principal" (primera foto y texto), "fotos" (fotos sin texto).
+     En los tres el texto se copia en el mismo toque, con sus saltos, como respaldo. */
+  function compartir(modo) {
+    var files = modo === "principal" ? (items[0] && items[0].file ? [items[0].file] : []) : elegidas().map(function (it) { return it.file; });
+    var copiado = texto ? copiarSincrono(texto) : false;
+    var datos = {};
+    if (modo !== "fotos" || !files.length) { datos.text = textoParaCompartir(); }
     var aviso2 = "";
     if (files.length > 1 && !probarArchivos(files)) {
       files = [files[0]];
       aviso2 = "Este teléfono pasó solo la primera foto.";
     }
     if (files.length) { datos.files = files; }
-    bCompartir.disabled = true; bPrincipal.disabled = true;
-    aviso("Preparando…");
+    var listo = !copiado ? "Listo." : (datos.text ? "Listo. El texto también quedó copiado: si sale todo junto, borra la leyenda y pega."
+      : "Texto copiado: pégalo en WhatsApp, en Añade un comentario.");
+    bCompartir.disabled = true; bPrincipal.disabled = true; bFotoSola.disabled = true;
+    aviso(datos.text ? "Preparando…" : (copiado ? "Texto copiado. Elige los grupos y pega el texto." : "Preparando…"));
     var paso;
     try { paso = navigator.share(datos); } catch (e) { paso = Promise.reject(e); }
     paso.then(function () {
-      aviso(aviso2 || "Listo. Elige el grupo en WhatsApp Business.");
+      aviso(aviso2 ? aviso2 + " " + listo : listo);
     }).catch(function (e) {
-      if (e && e.name === "AbortError") { aviso(""); return; }
+      if (e && e.name === "AbortError") { aviso(copiado ? "Texto copiado." : ""); return; }
       aviso("No pude abrir el menú de compartir. Usa Copiar texto y Guardar fotos.", true);
       puedeArchivos = false;
       actualizarBotones();
-    }).then(function () { bCompartir.disabled = false; bPrincipal.disabled = false; });
+    }).then(function () { bCompartir.disabled = false; bPrincipal.disabled = false; bFotoSola.disabled = false; });
   }
 
   function iniciar() {
@@ -536,6 +561,7 @@
     texto = e.texto;
     sku = e.sku.replace(/[^A-Z0-9_-]/g, "").slice(0, 20);
     esFb = e.red === "fb";
+    saltos = e.saltos;
     if (esFb) {
       titulo = e.titulo;
       precio = e.precio;
@@ -575,10 +601,11 @@
     });
   }
 
-  bCompartir.addEventListener("click", function () { if (esFb) { accionFb(); } else { compartir(false); } });
+  bCompartir.addEventListener("click", function () { if (esFb) { accionFb(); } else { compartir("todo"); } });
+  bFotoSola.addEventListener("click", function () { compartir("fotos"); });
   bTitulo.addEventListener("click", function () { copiarDato(titulo, "Título"); });
   bPrecio.addEventListener("click", function () { copiarDato(precio, "Precio"); });
-  bPrincipal.addEventListener("click", function () { compartir(true); });
+  bPrincipal.addEventListener("click", function () { compartir("principal"); });
   bCopiar.addEventListener("click", copiarTexto);
   bGuardar.addEventListener("click", guardarFotos);
   window.addEventListener("hashchange", function () { location.reload(); });
