@@ -55,22 +55,22 @@ title-block-banner: false
 
     <div class="art-productos">
       <a class="art-producto" href="catalogo.html#productos-catalogo">
-        <img src="images/productos/nuevas/MATE-001 (1).jpg" alt="Mate Camionero de algarrobo y virola de acero" loading="lazy">
+        <img src="images/productos/nuevas/MATE-001 (1).jpg" alt="Mate Camionero de algarrobo y virola de acero" loading="lazy" width="700" height="700">
         <strong>Mate Camionero de algarrobo</strong>
         <span>$19.990<br>curado de 1 a 2 días</span>
       </a>
       <a class="art-producto" href="catalogo.html#productos-catalogo">
-        <img src="images/productos/nuevas/MATE-002 (1).jpg" alt="Mate Imperial de algarrobo y virola de alpaca" loading="lazy">
+        <img src="images/productos/nuevas/MATE-002 (1).jpg" alt="Mate Imperial de algarrobo y virola de alpaca" loading="lazy" width="700" height="700">
         <strong>Mate Imperial de algarrobo</strong>
         <span>$32.990<br>curado de 1 a 2 días</span>
       </a>
       <a class="art-producto" href="catalogo.html#productos-catalogo">
-        <img src="images/productos/nuevas/MATE-003 (1).jpg" alt="Mate Imperial de acero inoxidable con cuero negro" loading="lazy">
+        <img src="images/productos/nuevas/MATE-003 (1).jpg" alt="Mate Imperial de acero inoxidable con cuero negro" loading="lazy" width="700" height="700">
         <strong>Mate Imperial de acero inoxidable</strong>
         <span>$34.990<br>sin curado</span>
       </a>
       <a class="art-producto" href="catalogo.html#productos-catalogo">
-        <img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo" loading="lazy">
+        <img src="images/productos/nuevas/KIT-001.jpg" alt="Kit El Primer Rumbo" loading="lazy" width="700" height="700">
         <strong>Kit El Primer Rumbo</strong>
         <span>$37.990<br>mate camionero de algarrobo, bombilla de acero y 1 kg de yerba Baldo</span>
       </a>
