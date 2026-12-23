@@ -17,6 +17,7 @@ resources:
   - checkout.css
   - busqueda-productos.js
   - rc-sitio.js
+  - asistente.js
   - mi-racha.js
   - mi-racha.css
   - guia-curado.css

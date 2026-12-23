@@ -4949,54 +4949,337 @@ body.cart-is-open > .cart-drawer {
   text-underline-offset: 3px;
 }
 
-/* WhatsApp fijo: solo en celular, donde la barra de arriba se esconde al bajar */
-.rc-wsp-flotante {
+/* =========================================================
+   ASISTENTE DE AYUDA (asistente.js)
+   Botón fijo abajo a la derecha, en todas las pantallas, y un
+   panel con temas. Reemplaza al botón de WhatsApp fijo: WhatsApp
+   queda dentro del panel ("Hablar con una persona").
+   ========================================================= */
+
+.rc-ayuda-boton {
+  position: fixed;
+  z-index: 1800;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.1rem 0.7rem 0.95rem;
+  color: var(--rc-crema);
+  background: var(--rc-bosque);
+  border: 1px solid rgb(var(--rc-bronce-rgb) / 0.6);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgb(var(--rc-noche-rgb) / 0.35);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.rc-ayuda-boton[hidden] {
   display: none;
 }
 
+.rc-ayuda-boton:hover {
+  background: var(--rc-bosque-700);
+}
+
+.rc-ayuda-boton:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 3px;
+}
+
+.rc-ayuda-icono {
+  flex: none;
+  color: var(--rc-bronce-claro);
+}
+
+/* No tapar el carrito, el checkout, el buscador ni el aviso de permiso */
+body.cart-is-open .rc-ayuda-boton,
+body.checkout-is-open .rc-ayuda-boton,
+body.aa-Detached .rc-ayuda-boton,
+body:has(.rc-permiso) .rc-ayuda-boton,
+body.cart-is-open .rc-ayuda,
+body.checkout-is-open .rc-ayuda {
+  display: none;
+}
+
+/* Panel */
+.rc-ayuda {
+  position: fixed;
+  z-index: 1850;
+  right: 1rem;
+  bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 2rem));
+  max-height: min(600px, calc(100dvh - 7rem));
+  overflow: hidden;
+  color: var(--rc-bosque);
+  background: var(--rc-hueso);
+  border: 1px solid rgb(var(--rc-bronce-rgb) / 0.4);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgb(var(--rc-tinta-rgb) / 0.32);
+  font-family: var(--font-body);
+}
+
+.rc-ayuda[hidden] {
+  display: none;
+}
+
+.rc-ayuda-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1rem 0.95rem 1.15rem;
+  color: var(--rc-crema);
+  background: var(--rc-bosque);
+  border-bottom: 2px solid var(--rc-bronce);
+}
+
+.rc-ayuda-marca {
+  margin: 0;
+  color: var(--rc-bronce-claro);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rc-ayuda-titulo {
+  margin: 0.1rem 0 0;
+  color: var(--rc-crema);
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rc-ayuda-cerrar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--rc-crema);
+  background: transparent;
+  border: 1px solid rgb(var(--rc-crema-rgb) / 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.rc-ayuda-cerrar:hover {
+  background: rgb(var(--rc-crema-rgb) / 0.1);
+}
+
+.rc-ayuda-cerrar:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 2px;
+}
+
+.rc-ayuda-cuerpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1rem 1rem 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rc-ayuda-burbuja,
+.rc-ayuda-respuesta {
+  max-width: 88%;
+  margin: 0 0 0.85rem;
+  padding: 0.8rem 0.95rem;
+  color: var(--rc-bosque);
+  background: var(--rc-crema);
+  border-radius: 4px 16px 16px 16px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.rc-ayuda-burbuja-tu {
+  width: fit-content;
+  max-width: 80%;
+  margin-left: auto;
+  color: var(--rc-crema);
+  background: var(--rc-bosque);
+  border-radius: 16px 4px 16px 16px;
+  font-weight: 700;
+}
+
+.rc-ayuda-respuesta:focus {
+  outline: none;
+}
+
+.rc-ayuda-respuesta:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 2px;
+}
+
+.rc-ayuda-respuesta p,
+.rc-ayuda-respuesta ul {
+  margin: 0 0 0.6rem;
+}
+
+.rc-ayuda-respuesta ul {
+  padding-left: 1.1rem;
+}
+
+.rc-ayuda-respuesta li + li {
+  margin-top: 0.3rem;
+}
+
+.rc-ayuda-respuesta > :last-child {
+  margin-bottom: 0;
+}
+
+.rc-ayuda-temas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rc-ayuda-temas button,
+.rc-ayuda-volver,
+.rc-ayuda-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  color: var(--rc-bosque);
+  background: var(--rc-hueso);
+  border: 1px solid rgb(var(--rc-bosque-rgb) / 0.35);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.rc-ayuda-temas button:hover,
+.rc-ayuda-volver:hover,
+.rc-ayuda-enlace:hover {
+  color: var(--rc-bosque);
+  background: rgb(var(--rc-bronce-rgb) / 0.14);
+  border-color: var(--rc-bronce);
+}
+
+.rc-ayuda-temas button:focus-visible,
+.rc-ayuda-volver:focus-visible,
+.rc-ayuda-enlace:focus-visible,
+.rc-ayuda-wsp:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 2px;
+}
+
+.rc-ayuda-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem !important;
+}
+
+.rc-ayuda-enlace {
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  background: var(--rc-hueso);
+  font-size: 0.85rem;
+}
+
+.rc-ayuda-volver {
+  margin-top: 0.15rem;
+  color: var(--rc-gris-calido);
+}
+
+.rc-ayuda-pie {
+  flex: none;
+  padding: 0.75rem 1rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  background: var(--rc-crema-claro);
+  border-top: 1px solid rgb(var(--rc-bronce-rgb) / 0.3);
+}
+
+.rc-ayuda-wsp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  color: var(--rc-crema);
+  background: var(--rc-bosque);
+  border: 1px solid var(--rc-bronce);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.rc-ayuda-wsp:hover {
+  color: var(--rc-crema);
+  background: var(--rc-bosque-700);
+}
+
+.rc-ayuda-wsp i {
+  color: var(--rc-bronce-claro);
+  font-size: 1.1rem;
+}
+
+.rc-ayuda-nota {
+  margin: 0.45rem 0 0;
+  color: var(--rc-gris-calido);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
 @media (max-width: 768px) {
-  .rc-wsp-flotante {
-    position: fixed;
-    z-index: 1800;
-    right: 1rem;
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 48px;
-    padding: 0.7rem 1rem;
-    color: var(--rc-crema);
-    background: var(--rc-bosque);
-    border: 1px solid rgb(var(--rc-bronce-rgb) / 0.6);
-    border-radius: 999px;
-    box-shadow: 0 8px 22px rgb(var(--rc-noche-rgb) / 0.35);
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-  }
-
-  .rc-wsp-flotante i {
-    font-size: 1.15rem;
-  }
-
-  .rc-wsp-flotante:focus-visible {
-    outline: 2px solid var(--rc-bronce);
-    outline-offset: 2px;
-  }
-
-  /* No tapar el carrito, la compra ni el aviso de permiso */
   /* Que el botón no tape lo último de la página */
   body {
     padding-bottom: 4.5rem;
   }
+}
 
-  body.cart-is-open .rc-wsp-flotante,
-  body.checkout-is-open .rc-wsp-flotante,
-  body:has(.rc-permiso) .rc-wsp-flotante {
+/* Celular: el panel sube desde abajo, casi a lo ancho, y el botón se
+   esconde mientras está abierto (el panel tiene su X). */
+@media (max-width: 600px) {
+  .rc-ayuda {
+    right: 0.5rem;
+    left: 0.5rem;
+    bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: calc(100dvh - 4.5rem);
+  }
+
+  body.rc-ayuda-abierta .rc-ayuda-boton {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rc-ayuda:not([hidden]) {
+    animation: rc-ayuda-entra 180ms ease-out;
+  }
+
+  @keyframes rc-ayuda-entra {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
   }
 }
 
@@ -5246,10 +5529,6 @@ body .aa-DetachedContainer .search-result-crumbs {
   body .aa-DetachedContainer .search-result-text-container {
     padding-left: 0;
   }
-}
-
-body.aa-Detached .rc-wsp-flotante {
-  display: none;
 }
 
 /* Buscador: anula los colores por defecto de Quarto (azul y blanco). */
@@ -6325,13 +6604,14 @@ body.nav-fixed {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23f2e8d9' stroke-linecap='round' stroke-width='2' d='M8 8l14 14M22 8L8 22'/%3e%3c/svg%3e");
   }
 
-  /* Con el menú abierto: la página no se mueve y el botón de WhatsApp se esconde */
+  /* Con el menú abierto: la página no se mueve y la ayuda se esconde */
   html:has(#navbarCollapse.show),
   body:has(#navbarCollapse.show) {
     overflow: hidden;
   }
 
-  body:has(#navbarCollapse.show) .rc-wsp-flotante {
+  body:has(#navbarCollapse.show) .rc-ayuda-boton,
+  body:has(#navbarCollapse.show) .rc-ayuda {
     display: none;
   }
 }

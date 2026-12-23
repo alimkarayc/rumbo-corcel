@@ -596,11 +596,117 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="busqueda-productos.js?v=20261206-030" defer="">
 </script>
-<!-- Botón de WhatsApp fijo (solo en celular) -->
-<a class="rc-wsp-flotante" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  <i class="bi bi-whatsapp" aria-hidden="true"></i>
-  <span>Escríbenos</span>
-</a>
+<!-- Asistente de ayuda: botón fijo y panel con temas (asistente.js).
+     Respuestas fijas, sacadas de los Datos oficiales y de lo que ya dice la web.
+     Sin IA. "Hablar con una persona" abre WhatsApp con el mensaje escrito. -->
+<button class="rc-ayuda-boton" id="rc-ayuda-boton" type="button" aria-expanded="false" aria-controls="rc-ayuda" hidden="">
+  <svg class="rc-ayuda-icono" viewbox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="8.5" cy="9.5" r="1.1" fill="currentColor"></circle><circle cx="12" cy="9.5" r="1.1" fill="currentColor"></circle><circle cx="15.5" cy="9.5" r="1.1" fill="currentColor"></circle></svg>
+  <span>Ayuda</span>
+</button>
+
+<template id="rc-ayuda-plantilla">
+  <section class="rc-ayuda" id="rc-ayuda" role="dialog" aria-modal="false" aria-labelledby="rc-ayuda-titulo">
+    <header class="rc-ayuda-cabecera">
+      <div>
+        <p class="rc-ayuda-marca">Rumbo Corcel</p>
+        <h2 class="rc-ayuda-titulo" id="rc-ayuda-titulo">¿En qué te ayudamos?</h2>
+      </div>
+      <button class="rc-ayuda-cerrar" type="button" data-ayuda-cerrar="" aria-label="Cerrar la ayuda">
+        <svg viewbox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      </button>
+    </header>
+
+    <div class="rc-ayuda-cuerpo" data-ayuda-cuerpo="">
+      <div class="rc-ayuda-inicio" data-ayuda-inicio="">
+        <p class="rc-ayuda-burbuja">¡Hola! Elige un tema y te contamos lo principal. Si prefieres, escríbenos por WhatsApp.</p>
+        <ul class="rc-ayuda-temas" aria-label="Temas de ayuda">
+          <li><button type="button" data-ayuda-tema="despachos">Despachos y plazos</button></li>
+          <li><button type="button" data-ayuda-tema="retiro">Retiro y delivery en Rancagua</button></li>
+          <li><button type="button" data-ayuda-tema="elegir">Ayúdame a elegir un mate</button></li>
+          <li><button type="button" data-ayuda-tema="curado">Curado y cuidado</button></li>
+          <li><button type="button" data-ayuda-tema="regalos">Regalos y kits</button></li>
+          <li><button type="button" data-ayuda-tema="pagos">Cómo pagar</button></li>
+          <li><button type="button" data-ayuda-tema="cambios">Cambios y devoluciones</button></li>
+        </ul>
+      </div>
+
+      <div class="rc-ayuda-conversacion" data-ayuda-conversacion="" hidden="">
+        <p class="rc-ayuda-burbuja rc-ayuda-burbuja-tu" data-ayuda-pregunta=""></p>
+
+        <div class="rc-ayuda-respuesta" data-ayuda-respuesta="despachos" data-ayuda-wsp-texto="los despachos" hidden="">
+          <p>Despachamos dentro de 24 horas desde que confirmamos tu pago.</p>
+          <p>A cualquier parte de Chile lo mandamos por Blue Express, y el envío lo pagas al recibir. Lo que tarda en llegar depende de Blue Express y de tu comuna.</p>
+          <p>Si estás en Rancagua o cerca, también puedes retirar o pedir delivery.</p>
+          <p class="rc-ayuda-acciones"><button type="button" class="rc-ayuda-enlace" data-ayuda-tema="retiro">Retiro y delivery en Rancagua</button></p>
+        </div>
+
+        <div class="rc-ayuda-respuesta" data-ayuda-respuesta="retiro" data-ayuda-wsp-texto="el retiro o delivery en Rancagua" hidden="">
+          <p>Puedes retirar sin costo en Rancagua. La dirección te la damos cuando tu pedido está confirmado.</p>
+          <p>También hacemos delivery en Rancagua y alrededores desde $2.000, según la distancia. En el checkout eliges la distancia y ahí ves el valor.</p>
+          <p>El día y la hora los coordinamos contigo por WhatsApp.</p>
+        </div>
+
+        <div class="rc-ayuda-respuesta" data-ayuda-respuesta="elegir" data-ayuda-wsp-texto="qué mate elegir" hidden="">
+          <p>Depende de cómo lo quieras usar:</p>
+          <ul>
+            <li><strong>Acero inoxidable:</strong> lo estrenas apenas llega, no necesita curado.</li>
+            <li><strong>Calabaza:</strong> el mate de siempre, el de la ronda. Se cura en 3 días.</li>
+            <li><strong>Algarrobo:</strong> madera firme para todos los días. Se cura en 1 a 2 días.</li>
+          </ul>
+          <p>Si es tu primer mate, el kit El Primer Rumbo trae mate, bombilla y yerba.</p>
+          <p class="rc-ayuda-acciones">
+            <a class="rc-ayuda-enlace" href="/primer-mate-que-material-elegir.html">Leer la guía para elegir</a>
+            <a class="rc-ayuda-enlace" href="/catalogo.html#categoria-mates">Ver los mates</a>
+          </p>
+        </div>
+
+        <div class="rc-ayuda-respuesta" data-ayuda-respuesta="curado" data-ayuda-wsp-texto="el curado y cuidado del mate" hidden="">
+          <p>Los mates de calabaza se curan en 3 días y los de algarrobo, en 1 a 2 días. Los de acero inoxidable no lo necesitan.</p>
+          <p>Entre una ronda y otra, déjalo vacío, enjuagado solo con agua y secándose boca arriba, a la sombra.</p>
+          <p class="rc-ayuda-acciones">
+            <a class="rc-ayuda-enlace" href="/guia-curado.html">Ver la guía de curado</a>
+            <a class="rc-ayuda-enlace" href="/curar-y-cuidar-mate.html">Curar y cuidar tu mate</a>
+          </p>
+        </div>
+
+        <div class="rc-ayuda-respuesta" data-ayuda-respuesta="regalos" data-ayuda-wsp-texto="regalos y kits" hidden="">
+          <p>Si no conoces bien sus gustos, un kit es la apuesta segura: junta mate y bombilla, y algunos suman yerba o matera, todo pensado para que combine.</p>
+          <p class="rc-ayuda-acciones">
+            <a class="rc-ayuda-enlace" href="/regalo-para-matero.html">Ideas de regalo</a>
+            <a class="rc-ayuda-enlace" href="/catalogo.html#categoria-kits">Ver los kits</a>
+          </p>
+        </div>
+
+        <div class="rc-ayuda-respuesta" data-ayuda-respuesta="pagos" data-ayuda-wsp-texto="cómo pagar" hidden="">
+          <p>En la web pagas por transferencia. Al confirmar tu compra te guardamos los productos por 30 minutos y ahí mismo ves los datos para transferir.</p>
+          <p>Si retiras o pides delivery en Rancagua, también puedes pagar en efectivo.</p>
+        </div>
+
+        <div class="rc-ayuda-respuesta" data-ayuda-respuesta="cambios" data-ayuda-wsp-texto="cambios y devoluciones" hidden="">
+          <p>Revisa tu pedido apenas lo recibas. Si llega con algún daño o falla, escríbenos ese mismo día con una foto.</p>
+          <p>Las condiciones de cambios, retracto y garantía están completas en la página de Cambios y devoluciones.</p>
+          <p class="rc-ayuda-acciones"><a class="rc-ayuda-enlace" href="/cambios-devoluciones.html">Ver Cambios y devoluciones</a></p>
+        </div>
+
+        <button class="rc-ayuda-volver" type="button" data-ayuda-volver="">
+          <svg viewbox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Ver temas
+        </button>
+      </div>
+    </div>
+
+    <footer class="rc-ayuda-pie">
+      <a class="rc-ayuda-wsp" data-ayuda-wsp="" href="https://wa.me/56920861795?text=Hola%20Rumbo%20Corcel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        Hablar con una persona
+      </a>
+      <p class="rc-ayuda-nota">Te abre WhatsApp con el mensaje escrito.</p>
+    </footer>
+  </section>
+</template>
+
+<script src="asistente.js?v=20261223-001" defer="">
+</script>
 
 <!-- =========================================================
      Barra de avisos, menú del catálogo con fotos y pie ampliado.
