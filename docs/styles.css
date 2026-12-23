@@ -4963,9 +4963,11 @@ body.cart-is-open > .cart-drawer {
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   min-height: 48px;
-  padding: 0.7rem 1.1rem 0.7rem 0.95rem;
+  padding: 0.7rem 1.05rem;
+  line-height: 1;
   color: var(--rc-crema);
   background: var(--rc-bosque);
   border: 1px solid rgb(var(--rc-bronce-rgb) / 0.6);
@@ -4995,8 +4997,16 @@ body.cart-is-open > .cart-drawer {
 }
 
 .rc-ayuda-icono {
+  display: block;
   flex: none;
   color: var(--rc-bronce-claro);
+}
+
+/* El espaciado entre letras deja aire después de la última letra;
+   se descuenta para que el ícono y el texto queden al centro. */
+.rc-ayuda-boton > span {
+  display: block;
+  margin-right: -0.08em;
 }
 
 /* No tapar el carrito, el checkout, el buscador ni el aviso de permiso */
