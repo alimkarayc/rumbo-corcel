@@ -4,7 +4,7 @@
    Cada tema muestra una respuesta fija (están en la plantilla
    #rc-ayuda-plantilla de includes/after-body.html). Sin IA.
    "Hablar con una persona" abre WhatsApp con el mensaje escrito,
-   y si ya se abrió un tema, lo menciona (data-ayuda-wsp-texto).
+   el mismo para todos los temas (está en el href del enlace).
    ========================================================= */
 
 (function () {
@@ -14,12 +14,8 @@
   const plantilla = document.getElementById("rc-ayuda-plantilla");
   if (!boton || !plantilla || !("content" in plantilla)) return;
 
-  const WSP_NUMERO = "56920861795";
-  const WSP_BASE = "Hola Rumbo Corcel, tengo una consulta";
-
   let panel = null;
   let temaActual = "";
-  let temaWsp = "";
 
   boton.hidden = false;
 
@@ -43,16 +39,8 @@
     return panel;
   }
 
-  function enlaceWsp() {
-    const texto = temaWsp ? WSP_BASE + " sobre " + temaWsp : WSP_BASE;
-    const wsp = panel.querySelector("[data-ayuda-wsp]");
-    if (wsp) wsp.href = "https://wa.me/" + WSP_NUMERO + "?text=" + encodeURIComponent(texto);
-  }
-
   function mostrarInicio(enfocar) {
     temaActual = "";
-    temaWsp = "";
-    enlaceWsp();
     panel.querySelector("[data-ayuda-conversacion]").hidden = true;
     panel.querySelector("[data-ayuda-inicio]").hidden = false;
     panel.querySelector("[data-ayuda-cuerpo]").scrollTop = 0;
@@ -70,14 +58,12 @@
        diga siempre lo mismo aunque se llegue desde otra respuesta. */
     const botonLista = panel.querySelector('.rc-ayuda-temas [data-ayuda-tema="' + id + '"]');
     temaActual = botonLista ? botonLista.textContent.trim() : etiqueta;
-    temaWsp = respuesta.dataset.ayudaWspTexto || "";
 
     panel.querySelectorAll("[data-ayuda-respuesta]").forEach((r) => { r.hidden = r !== respuesta; });
     panel.querySelector("[data-ayuda-pregunta]").textContent = temaActual;
     panel.querySelector("[data-ayuda-inicio]").hidden = true;
     panel.querySelector("[data-ayuda-conversacion]").hidden = false;
     panel.querySelector("[data-ayuda-cuerpo]").scrollTop = 0;
-    enlaceWsp();
 
     /* El foco va a la respuesta para que el lector de pantalla la lea. */
     respuesta.setAttribute("tabindex", "-1");
