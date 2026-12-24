@@ -4984,6 +4984,13 @@ body.cart-is-open > .cart-drawer {
   transition: background-color 160ms ease, transform 160ms ease;
 }
 
+/* El tema de Quarto pone padding-top: 0 a todo hijo directo de
+   #quarto-content, y esa regla le gana a .rc-ayuda-boton. Sin esto el
+   ícono y el texto quedan corridos hacia arriba dentro de la píldora. */
+#quarto-content > .rc-ayuda-boton {
+  padding-top: 0.7rem;
+}
+
 .rc-ayuda-boton[hidden] {
   display: none;
 }
