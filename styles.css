@@ -7448,3 +7448,17 @@ html.navidad .nav-footer::before {
     gap: 0.5rem;
   }
 }
+
+/* Sin la categoría arriba del nombre (24-dic-2026): el nombre, el título
+   de la sección del catálogo y las migas ya la dicen. Se mantiene en el
+   HTML porque el buscador la usa. "Nuevo", "Pieza única", etc. siguen. */
+.catalog-card .product-category,
+.featured-card .product-category,
+.producto-card .product-category {
+  display: none !important;
+}
+
+.catalog-card .catalog-body > h3,
+.producto-card .catalog-body > .producto-nombre {
+  margin-top: 0.15rem;
+}
