@@ -781,9 +781,12 @@ function updateStockStatus(
     }
   }
 
-  function applyInventory(productos, productCards) {
+  function applyInventory(productos, productCards, fresco = false) {
 
     window.RUMBO_INVENTORY = productos;
+    /* El carrito solo saca productos sin stock con datos recién pedidos,
+       no con el inventario guardado en el teléfono. */
+    window.RUMBO_INVENTORY_FRESCO = fresco === true;
 
     const productsBySku = new Map(
       productos.map((product) => [
@@ -860,7 +863,7 @@ function updateStockStatus(
         }
 
         saveInventoryCache(response.productos);
-        applyInventory(response.productos, productCards);
+        applyInventory(response.productos, productCards, true);
 
         console.info(
           `Inventario Rumbo Corcel cargado: ` +

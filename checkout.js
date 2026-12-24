@@ -294,6 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let turnstileWidgetId = null;
     let turnstileToken = "";
+    let datosFormulario = null;
 
   createCheckoutInterface();
   installCheckoutInterception();
@@ -907,6 +908,14 @@ if (
         : estimacionBlue.days
     };
 
+    /* Para mostrar el delivery tal cual en la pantalla de transferencia,
+       sin el texto interno que va a la planilla. */
+    if (esDelivery) {
+      pendingDeliveryData.direccionEntrega = direccion;
+      pendingDeliveryData.deliveryValor = deliveryInfo.texto;
+      pendingDeliveryData.deliveryTramo = deliveryInfo.label;
+    }
+
     // Datos por separado, en el orden del formulario de Blue Express.
     // El Apps Script de hoy no los lee; quedan listos para cuando tenga
     // columnas propias (ver propuesta en el PR).
@@ -1469,7 +1478,8 @@ function handleAppsScriptMessage(event) {
                 type="text"
                 name="numero"
                 maxlength="${BLUE_EXPRESS_LARGOS.numero}"
-                inputmode="numeric"
+                inputmode="text"
+                autocapitalize="characters"
                 placeholder="Ej.: 342"
                 data-shipping-field
                 data-shipping-numero
@@ -1617,7 +1627,103 @@ function handleAppsScriptMessage(event) {
     );
 
     installDeliveryOptionHandlers(form);
+    restaurarDatosFormulario_(form);
+
+    form?.addEventListener("input", () => guardarDatosFormulario_(form));
+    form?.addEventListener("change", () => guardarDatosFormulario_(form));
+
     renderTurnstileWidget(form);
+  }
+
+  /* Lo que la persona escribió se recuerda mientras siga en la página
+     (solo en memoria, no se guarda en el teléfono). Antes, cerrar el
+     formulario para cambiar una cantidad borraba todos los datos. */
+  function guardarDatosFormulario_(form) {
+    if (!form) {
+      return;
+    }
+
+    const datos = {};
+
+    form
+      .querySelectorAll("input[name], select[name], textarea[name]")
+      .forEach((campo) => {
+        if (
+          campo.name === "cf-turnstile-response" ||
+          campo.type === "hidden"
+        ) {
+          return;
+        }
+
+        if (campo.type === "radio") {
+          if (campo.checked) {
+            datos[campo.name] = campo.value;
+          }
+          return;
+        }
+
+        datos[campo.name] =
+          campo.type === "checkbox" ? campo.checked : campo.value;
+      });
+
+    datosFormulario = datos;
+  }
+
+  function restaurarDatosFormulario_(form) {
+    if (!form || !datosFormulario) {
+      return;
+    }
+
+    const datos = datosFormulario;
+    const campo = (nombre) =>
+      form.querySelector(`[name="${nombre}"]:not([type="radio"])`);
+    const avisar = (el) =>
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+
+    /* Primero la forma de entrega y la región: activan y llenan los
+       demás campos (comunas, número, tramo). */
+    if (datos.tipoEntrega) {
+      const radio = Array.from(
+        form.querySelectorAll('input[name="tipoEntrega"]')
+      ).find((r) => r.value === datos.tipoEntrega);
+
+      if (radio) {
+        radio.checked = true;
+        avisar(radio);
+      }
+    }
+
+    const region = campo("region");
+    if (region && datos.region) {
+      region.value = datos.region;
+      avisar(region);
+    }
+
+    Object.entries(datos).forEach(([nombre, valor]) => {
+      if (nombre === "tipoEntrega" || nombre === "region") {
+        return;
+      }
+
+      const el = campo(nombre);
+      if (!el) {
+        return;
+      }
+
+      if (el.type === "checkbox") {
+        if (el.checked !== Boolean(valor)) {
+          el.checked = Boolean(valor);
+          avisar(el);
+        }
+        return;
+      }
+
+      if (el.value !== valor) {
+        el.value = valor;
+        if (el.tagName === "SELECT") {
+          avisar(el);
+        }
+      }
+    });
   }
   
   /* Pedido armado para WhatsApp, por si algo impide reservar en la web. */
@@ -2436,6 +2542,43 @@ function handleAppsScriptMessage(event) {
     const esRetiro =
       tipoEntrega === "Retiro";
 
+    if (tipoEntrega === "Delivery en Rancagua") {
+      /* Antes caía en el texto de Blue Express ("se paga al transportista")
+         y mostraba la línea interna "· DELIVERY tramo …". */
+      const direccionDelivery =
+        entrega.direccionEntrega ||
+        String(entrega.direccion || "").split(" · DELIVERY")[0];
+
+      const lugar = [direccionDelivery, entrega.comuna]
+        .filter(Boolean)
+        .join(", ");
+
+      const valor = entrega.deliveryValor
+        ? `${entrega.deliveryValor}` +
+          (entrega.deliveryTramo ? ` (${entrega.deliveryTramo})` : "")
+        : "";
+
+      return `
+        <div class="delivery-summary">
+          <strong>Delivery en Rancagua</strong>
+
+          <p>
+            ${escapeHtml(lugar)}
+          </p>
+
+          ${
+            valor
+              ? `<p><strong>Delivery:</strong> ${escapeHtml(valor)}, se paga aparte.</p>`
+              : ""
+          }
+
+          <small>
+            Coordinamos contigo el día y la hora por WhatsApp.
+          </small>
+        </div>
+      `;
+    }
+
     if (esRetiro) {
       return `
         <div class="delivery-summary">
@@ -2546,7 +2689,8 @@ function handleAppsScriptMessage(event) {
       <div class="transfer-total">
         <span>
           ${
-            reservation.entrega?.tipoEntrega === "Envío por pagar"
+            reservation.entrega?.tipoEntrega === "Envío por pagar" ||
+            reservation.entrega?.tipoEntrega === "Delivery en Rancagua"
               ? "Total a transferir por productos"
               : "Total a transferir"
           }
@@ -2991,18 +3135,19 @@ function handleAppsScriptMessage(event) {
     }
   }
 
+  /* Vacía el carrito sin el aviso "El carrito quedó vacío.", que salía
+     justo cuando la reserva resultaba bien y confundía. */
   function clearVisibleCart() {
-    const clearButton = document.querySelector("[data-cart-clear]");
-
-    if (clearButton && !clearButton.disabled) {
-      clearButton.click();
-      return;
+    try {
+      localStorage.setItem(
+        CHECKOUT_CONFIG.cartStorageKey,
+        "[]"
+      );
+    } catch (error) {
+      console.warn("No fue posible vaciar el carrito:", error);
     }
 
-    localStorage.setItem(
-      CHECKOUT_CONFIG.cartStorageKey,
-      "[]"
-    );
+    window.dispatchEvent(new Event("rumbo:carrito-recargar"));
   }
 
   function appendHiddenField(form, name, value) {
