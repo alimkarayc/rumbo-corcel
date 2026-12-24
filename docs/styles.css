@@ -1652,6 +1652,7 @@ a.anchor-section,
     auto;
 
   width: min(440px, 100%);
+  height: 100vh;
   height: 100dvh;
 
   color: var(--forest-dark);
@@ -5036,6 +5037,7 @@ body.checkout-is-open .rc-ayuda {
   display: flex;
   flex-direction: column;
   width: min(380px, calc(100vw - 2rem));
+  max-height: min(600px, calc(100vh - 7rem));
   max-height: min(600px, calc(100dvh - 7rem));
   overflow: hidden;
   color: var(--rc-bosque);
@@ -5282,6 +5284,7 @@ body.checkout-is-open .rc-ayuda {
     left: 0.5rem;
     bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
     width: auto;
+    max-height: calc(100vh - 4.5rem);
     max-height: calc(100dvh - 4.5rem);
   }
 
@@ -5533,6 +5536,7 @@ body .aa-DetachedContainer .search-result-crumbs {
     inset: 0;
     width: 100%;
     max-width: none;
+    height: 100vh;
     height: 100dvh;
     max-height: none;
     margin: 0;
@@ -6427,6 +6431,7 @@ body.nav-fixed {
   #quarto-header .navbar-collapse.collapsing {
     display: flex;
     flex-direction: column;
+    height: calc(100vh - var(--rc-menu-arriba, 88px)) !important;
     height: calc(100dvh - var(--rc-menu-arriba, 88px)) !important;
     margin-inline: calc(-1 * var(--bs-navbar-padding-x, 0.5rem));
     padding: 0.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));

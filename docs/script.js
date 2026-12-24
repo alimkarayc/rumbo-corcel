@@ -781,9 +781,12 @@ function updateStockStatus(
     }
   }
 
-  function applyInventory(productos, productCards) {
+  function applyInventory(productos, productCards, fresco = false) {
 
     window.RUMBO_INVENTORY = productos;
+    /* El carrito solo saca productos sin stock con datos recién pedidos,
+       no con el inventario guardado en el teléfono. */
+    window.RUMBO_INVENTORY_FRESCO = fresco === true;
 
     const productsBySku = new Map(
       productos.map((product) => [
@@ -860,7 +863,7 @@ function updateStockStatus(
         }
 
         saveInventoryCache(response.productos);
-        applyInventory(response.productos, productCards);
+        applyInventory(response.productos, productCards, true);
 
         console.info(
           `Inventario Rumbo Corcel cargado: ` +
@@ -1171,28 +1174,51 @@ document.addEventListener("DOMContentLoaded", () => {
     link.innerHTML =
       '¿Dudas? Escríbenos<span class="product-ask-largo"> por WhatsApp</span>';
 
-    const buildHref = () => {
-      const title = card.querySelector("h2, h3");
-      let nombre =
+    /* Nombre con la variante elegida en este momento. Primero el de
+       la planilla para el SKU actual (ej. "Kit Imperial Croco Negro ·
+       bombillón curvo"); si no está, el título más la opción elegida. */
+    const nombreActual = () => {
+      const sku = String(card.dataset.productSku || "").trim().toUpperCase();
+      const desdePlanilla =
+        window.RUMBO_PRODUCT_INDEX &&
+        window.RUMBO_PRODUCT_INDEX.get(sku);
+      const nombrePlanilla = String(
+        (desdePlanilla && (desdePlanilla.producto || desdePlanilla.product)) ||
         card.dataset.productName ||
-        (title ? title.textContent.trim() : "un producto");
+        ""
+      ).trim();
 
       const select = card.querySelector("[data-variant-select]");
+      const opcion = select && select.selectedOptions[0];
       const activeVariant = card.querySelector(
         "[data-variant-option].is-active"
       );
 
-      if (select && select.selectedOptions[0]) {
-        nombre += " (bombillón " +
-          select.selectedOptions[0].textContent
+      /* El nombre de la planilla ya trae la variante del SKU elegido */
+      if (nombrePlanilla && (!opcion || nombrePlanilla.includes(" · "))) {
+        return nombrePlanilla;
+      }
+
+      const title = card.querySelector("h1, h2, h3");
+      let nombre = nombrePlanilla ||
+        (title ? title.textContent.trim() : "un producto");
+
+      if (opcion) {
+        nombre += " · bombillón " +
+          opcion.textContent
             .replace(/ \+\$[\d.]+/, "")
-            .toLowerCase() + ")";
-      } else if (activeVariant && !card.dataset.productName) {
+            .trim()
+            .toLowerCase();
+      } else if (activeVariant && !nombrePlanilla) {
         nombre += " (" + activeVariant.dataset.variantLabel + ")";
       }
 
+      return nombre;
+    };
+
+    const buildHref = () => {
       const texto =
-        "Hola, me interesa " + nombre +
+        "Hola, me interesa " + nombreActual() +
         " que vi en rumbocorcel.cl. ¿Me cuentas?";
 
       link.href =
@@ -1204,6 +1230,17 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("mousedown", buildHref);
     link.addEventListener("touchstart", buildHref, { passive: true });
     link.addEventListener("focus", buildHref);
+
+    /* Al cambiar el bombillón o el color, el enlace queda listo al
+       tiro (sin esperar el toque), también para copiarlo o compartirlo. */
+    card.querySelectorAll("[data-variant-select]").forEach((select) => {
+      select.addEventListener("change", buildHref);
+    });
+    new MutationObserver(buildHref).observe(card, {
+      attributes: true,
+      attributeFilter: ["data-product-sku", "data-product-name"]
+    });
+    window.addEventListener("rumbo:inventory-ready", buildHref);
 
     body.appendChild(link);
   });

@@ -33,6 +33,7 @@
 
 .checkout-panel {
   width: min(610px, 100%);
+  max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
 
   overflow: hidden;
@@ -113,6 +114,7 @@
 }
 
 .checkout-body {
+  max-height: calc(100vh - 9rem);
   max-height: calc(100dvh - 9rem);
   overflow-y: auto;
 
@@ -455,7 +457,9 @@
 
   .checkout-panel {
     width: 100%;
+    max-height: 100vh;
     max-height: 100dvh;
+    min-height: 100vh;
     min-height: 100dvh;
 
     border: 0;
@@ -463,6 +467,7 @@
   }
 
   .checkout-body {
+    max-height: calc(100vh - 86px);
     max-height: calc(100dvh - 86px);
 
     padding:

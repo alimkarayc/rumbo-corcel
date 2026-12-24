@@ -23,7 +23,8 @@ document.addEventListener(
       )
     ) {
       synchronizeInventory(
-        window.RUMBO_INVENTORY
+        window.RUMBO_INVENTORY,
+        window.RUMBO_INVENTORY_FRESCO === true
       );
     }
 
@@ -31,8 +32,35 @@ document.addEventListener(
       "rumbo:inventory-ready",
       (event) => {
         synchronizeInventory(
-          event.detail
+          event.detail,
+          window.RUMBO_INVENTORY_FRESCO === true
         );
+      }
+    );
+
+    /* Al volver con el botón Atrás (el iPhone guarda la página entera) o
+       al comprar en otra pestaña, el carrito en memoria quedaba viejo y
+       al tocar algo pisaba el guardado. Se vuelve a leer. */
+    window.addEventListener(
+      "pageshow",
+      (event) => {
+        if (event.persisted) {
+          cart = loadCart();
+          renderCart();
+        }
+      }
+    );
+
+    window.addEventListener(
+      "storage",
+      (event) => {
+        if (
+          event.key === CART_CONFIG.storageKey ||
+          event.key === "rumboCorcelReservaV1"
+        ) {
+          cart = loadCart();
+          renderCart();
+        }
       }
     );
 
@@ -548,8 +576,12 @@ cart.push(newItem);
        SINCRONIZAR INVENTARIO
        ===================================================== */
 
+    /* fresco = true solo con el inventario recién pedido. Con el guardado
+       en el teléfono (puede tener horas) se actualizan nombres y precios,
+       pero no se saca nada del carrito: ese stock puede estar viejo. */
     function synchronizeInventory(
-      products
+      products,
+      fresco = false
     ) {
       if (!Array.isArray(products)) {
         return;
@@ -575,6 +607,14 @@ cart.push(newItem);
             inventory.get(item.sku);
 
           if (!product) {
+            /* Producto que ya no está en la tienda (por ejemplo, un color
+               que se vendió y se sacó): no se puede reservar, así que se
+               quita en vez de hacer fallar la compra completa. */
+            if (fresco && products.length > 0) {
+              cartWasModified = true;
+              return false;
+            }
+
             return true;
           }
 
@@ -587,6 +627,10 @@ cart.push(newItem);
             );
 
           if (available <= 0) {
+            if (!fresco) {
+              return true;
+            }
+
             cartWasModified = true;
             return false;
           }
@@ -629,6 +673,7 @@ cart.push(newItem);
             asegurarPersonalizaciones_(item);
 
           if (
+            fresco &&
             item.quantity >
             available
           ) {
@@ -1143,9 +1188,26 @@ function actualizarAvisoPersonalizacion_(
       subtotalElement.textContent =
         formatMoney(subtotal);
 
+      /* Con el carrito vacío pero una reserva pendiente (se vacía al
+         reservar), el botón sigue activo y lleva a los datos de
+         transferencia. Antes quedaba gris y la persona perdía la cuenta
+         y el monto si cerraba la ventana. */
+      const reservaPendiente =
+        cart.length === 0
+          ? reservaPendiente_()
+          : "";
+
       if (checkoutButton) {
         checkoutButton.disabled =
-          cart.length === 0;
+          cart.length === 0 &&
+          !reservaPendiente;
+
+        checkoutButton.textContent =
+          reservaPendiente === "transferencia"
+            ? "Ver datos de transferencia"
+            : reservaPendiente === "informada"
+              ? "Ver estado de tu pedido"
+              : "Continuar al pago";
       }
 
       if (clearButton) {
@@ -1161,11 +1223,18 @@ function actualizarAvisoPersonalizacion_(
               ◇
             </span>
 
-            <h3>Tu carrito está vacío</h3>
+            <h3>${
+              reservaPendiente === "transferencia"
+                ? "Tienes una reserva pendiente"
+                : "Tu carrito está vacío"
+            }</h3>
 
             <p>
-              Agrega productos y aparecerán
-              guardados aquí.
+              ${
+                reservaPendiente === "transferencia"
+                  ? "Tus productos están apartados. Toca “Ver datos de transferencia” para ver el monto y la cuenta."
+                  : "Agrega productos y aparecerán guardados aquí."
+              }
             </p>
 
           </div>
@@ -1356,6 +1425,40 @@ ${renderPersonalizacion_(item)}
     }
 
 
+    /* Lee la reserva que guarda checkout.js. Devuelve "transferencia" si
+       sigue esperando el pago, "informada" si ya avisó la transferencia
+       (se muestra 24 horas) o "" si no hay nada pendiente. */
+    function reservaPendiente_() {
+      try {
+        const guardada = JSON.parse(
+          localStorage.getItem("rumboCorcelReservaV1") || "null"
+        );
+
+        if (!guardada || typeof guardada !== "object") {
+          return "";
+        }
+
+        if (
+          String(guardada.estado || "").toLowerCase() ===
+          "pago informado"
+        ) {
+          const informada = new Date(guardada.savedAt).getTime();
+          return Number.isFinite(informada) &&
+            Date.now() - informada <= 24 * 60 * 60 * 1000
+            ? "informada"
+            : "";
+        }
+
+        const vence = new Date(guardada.reservaHasta).getTime();
+        return Number.isFinite(vence) && vence > Date.now()
+          ? "transferencia"
+          : "";
+      } catch (error) {
+        return "";
+      }
+    }
+
+
     function loadCart() {
       try {
         const stored =
@@ -1455,6 +1558,10 @@ personalizaciones:
        ===================================================== */
 
     function openCart() {
+      /* La reserva pudo cambiar (vencer o informarse) con el carrito
+         cerrado: se vuelve a dibujar antes de mostrarlo. */
+      renderCart();
+
       document.body.classList.add(
         "cart-is-open"
       );
