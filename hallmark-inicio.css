@@ -132,6 +132,9 @@ body .section-container { width: 100%; max-width: var(--container); margin-inlin
 .h-oferta-fotos figure { margin: 0; display: grid; gap: var(--space-xs); }
 .h-oferta-fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); }
 .h-oferta-fotos figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+/* Una sola pieza (24-dic-2026: el negro se vendió): la foto del café ocupa todo el ancho */
+.h-oferta-fotos--una { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60.01rem) { .h-oferta-fotos--una figure { width: min(100%, 22rem); justify-self: center; } }
 
 .h-oferta-datos {
   display: grid;
