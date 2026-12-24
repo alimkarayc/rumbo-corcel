@@ -5,7 +5,10 @@ project:
   render:
     - "*.qmd"
     - "!tools/"
-  post-render: python3 tools/quitar_titulo_oculto.py
+  post-render:
+    - python3 tools/quitar_titulo_oculto.py
+    # Una página por producto (producto-*.html) desde las tarjetas del catálogo
+    - python3 tools/paginas_producto.py
 
 resources:
   - images/**
