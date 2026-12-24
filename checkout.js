@@ -67,6 +67,38 @@ document.addEventListener("DOMContentLoaded", () => {
       "Región de Los Lagos": 2,
       "Región de Aysén": 7,
       "Región de Magallanes": 9
+    }),
+
+    // Envío referencial Blue Express para un paquete talla S (hasta 3 kg)
+    // desde Rancagua. Fuente: cotizador de blue.cl, 24-dic-2026. La misma
+    // tabla está en las pestañas TarifasEnvio y ComunasEnvio de la planilla.
+    // Es solo una referencia: el envío es por pagar y Blue cobra al recibir.
+    blueExpressTarifaReferencial: Object.freeze({
+      cotizadoEl: "24-dic-2026",
+      zonas: Object.freeze({
+        regional: Object.freeze({ domicilio: 4200, punto: 3700 }),
+        nacional: Object.freeze({ domicilio: 5600, punto: 5100 }),
+        extrema: Object.freeze({ domicilio: 9500, punto: 9000 })
+      }),
+      // Región (con el nombre que usa Blue) → zona de precio.
+      zonaPorRegion: Object.freeze({
+        "Región de Arica y Parinacota": "extrema",
+        "Región de Tarapacá": "extrema",
+        "Región de Antofagasta": "extrema",
+        "Región de Atacama": "nacional",
+        "Región de Coquimbo": "nacional",
+        "Región de Valparaíso": "nacional",
+        "Región Metropolitana de Santiago": "nacional",
+        "Región del Libertador Gral. Bernardo O'Higgins": "regional",
+        "Región del Maule": "nacional",
+        "Región de Ñuble": "nacional",
+        "Región del Biobío": "nacional",
+        "Región de la Araucanía": "nacional",
+        "Región de los Ríos": "nacional",
+        "Región de los Lagos": "nacional",
+        "Región de Aysén del Gral. Carlos Ibañez del Campo": "extrema",
+        "Región de Magallanes y de la Antártica Chilena": "extrema"
+      })
     })
   });
 
@@ -864,7 +896,7 @@ if (
         ? "$0"
         : esDelivery
           ? `${deliveryInfo.texto} (tramo ${tramoId}: ${deliveryInfo.label}); se confirma por WhatsApp`
-          : "Por pagar; valor final determinado por Blue Express",
+          : cotizacionPorPagar(region),
       plazoEnvio: esRetiro
         ? "Retiro coordinado"
         : esDelivery
@@ -1495,6 +1527,10 @@ function handleAppsScriptMessage(event) {
               data-shipping-estimate
               hidden>
 
+              <span data-shipping-cost-label hidden>Envío referencial, por pagar</span>
+              <strong data-shipping-cost-value hidden>—</strong>
+              <small data-shipping-cost-detail hidden></small>
+
               <span>Tiempo estimado de tránsito</span>
               <strong data-shipping-estimate-value>—</strong>
 
@@ -1870,6 +1906,42 @@ function handleAppsScriptMessage(event) {
     const estimateValue =
       form.querySelector("[data-shipping-estimate-value]");
 
+    const costLabel =
+      form.querySelector("[data-shipping-cost-label]");
+
+    const costValue =
+      form.querySelector("[data-shipping-cost-value]");
+
+    const costDetail =
+      form.querySelector("[data-shipping-cost-detail]");
+
+    const updateShippingCost = (region) => {
+      const tarifa = getBlueExpressShippingQuote(region);
+
+      [costLabel, costValue, costDetail].forEach((el) => {
+        if (el) {
+          el.hidden = !tarifa;
+        }
+      });
+
+      if (!tarifa) {
+        return;
+      }
+
+      if (costValue) {
+        costValue.textContent =
+          `${formatMoney(tarifa.domicilio)} a domicilio`;
+      }
+
+      if (costDetail) {
+        costDetail.textContent =
+          `O ${formatMoney(tarifa.punto)} si lo retiras en un Punto Blue. ` +
+          `Paquete de hasta 3 kg, según el cotizador de Blue Express ` +
+          `del ${tarifa.cotizadoEl}. Lo pagas a Blue al recibir y el ` +
+          `valor final lo fija Blue.`;
+      }
+    };
+
     const updateShippingEstimate = () => {
       const region = String(
         regionField?.value || ""
@@ -1884,8 +1956,14 @@ function handleAppsScriptMessage(event) {
           estimateValue.textContent = "—";
         }
 
+        updateShippingCost("");
+        updateOrderSummary(form);
+
         return;
       }
+
+      updateShippingCost(region);
+      updateOrderSummary(form);
 
       const estimate =
         getBlueExpressTransitEstimate(region);
@@ -2077,9 +2155,17 @@ function handleAppsScriptMessage(event) {
         }
       }
     } else if (selected === "Envío por pagar") {
-      entrega = "Blue Express · por pagar";
+      const tarifa = getBlueExpressShippingQuote(
+        form.querySelector('select[name="region"]')?.value
+      );
+
+      entrega = tarifa
+        ? `Blue Express · por pagar · aprox. ${formatMoney(tarifa.domicilio)}`
+        : "Blue Express · por pagar";
       totalLabel = "Total a transferir";
-      nota = "El envío lo pagas a Blue Express al recibir tu paquete.";
+      nota = tarifa
+        ? `El envío lo pagas a Blue Express al recibir tu paquete: aprox. ${formatMoney(tarifa.domicilio)} a domicilio o ${formatMoney(tarifa.punto)} en un Punto Blue.`
+        : "El envío lo pagas a Blue Express al recibir tu paquete.";
     }
 
     if (entregaEl) entregaEl.textContent = entrega;
@@ -2288,6 +2374,35 @@ function handleAppsScriptMessage(event) {
         depto,
         referencia
       }
+    };
+  }
+
+  function cotizacionPorPagar(region) {
+    const tarifa = getBlueExpressShippingQuote(region);
+
+    if (!tarifa) {
+      return "Por pagar; valor final determinado por Blue Express";
+    }
+
+    return `Por pagar; referencial ${formatMoney(tarifa.domicilio)} domicilio / ` +
+      `${formatMoney(tarifa.punto)} Punto (Blue ${tarifa.cotizadoEl}); ` +
+      "valor final determinado por Blue Express";
+  }
+
+  function getBlueExpressShippingQuote(region) {
+    const config = CHECKOUT_CONFIG.blueExpressTarifaReferencial;
+    const zona = config.zonaPorRegion[String(region || "").trim()];
+    const precios = zona ? config.zonas[zona] : null;
+
+    if (!precios) {
+      return null;
+    }
+
+    return {
+      zona,
+      domicilio: precios.domicilio,
+      punto: precios.punto,
+      cotizadoEl: config.cotizadoEl
     };
   }
 

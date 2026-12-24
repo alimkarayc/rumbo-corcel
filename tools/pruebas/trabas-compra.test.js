@@ -75,6 +75,16 @@ const K = { cart: "rumboCorcelCartV2", res: "rumboCorcelReservaV1" };
   f.querySelector('input[value="Envío por pagar"]').dispatchEvent(new w.Event("change"));
   f.elements.namedItem("rut").value = "999.999-k"; // RUT de 6 dígitos
   f.elements.namedItem("region").value = "Región Metropolitana de Santiago"; f.elements.namedItem("region").dispatchEvent(new w.Event("change"));
+  // Envío referencial de Blue Express según la región
+  ok(w.document.querySelector("[data-shipping-cost-value]").textContent.replace(/\s/g, " ") === "$5.600 a domicilio" && !w.document.querySelector("[data-shipping-cost-value]").hidden, "envío referencial RM: $5.600 a domicilio");
+  ok(/\$5\.600/.test(w.document.querySelector("[data-summary-entrega]").textContent), "resumen muestra envío aprox. $5.600");
+  f.elements.namedItem("region").value = "Región de Magallanes y de la Antártica Chilena"; f.elements.namedItem("region").dispatchEvent(new w.Event("change"));
+  ok(/9\.500/.test(w.document.querySelector("[data-shipping-cost-value]").textContent), "envío referencial Magallanes: $9.500");
+  f.elements.namedItem("region").value = "Región del Libertador Gral. Bernardo O'Higgins"; f.elements.namedItem("region").dispatchEvent(new w.Event("change"));
+  ok(/4\.200/.test(w.document.querySelector("[data-shipping-cost-value]").textContent) && /3\.700/.test(w.document.querySelector("[data-shipping-cost-detail]").textContent), "envío referencial O'Higgins: $4.200 / $3.700 Punto");
+  f.elements.namedItem("region").value = ""; f.elements.namedItem("region").dispatchEvent(new w.Event("change"));
+  ok(w.document.querySelector("[data-shipping-estimate]").hidden && w.document.querySelector("[data-summary-entrega]").textContent === "Blue Express · por pagar", "sin región no muestra precio");
+  f.elements.namedItem("region").value = "Región Metropolitana de Santiago"; f.elements.namedItem("region").dispatchEvent(new w.Event("change"));
   f.elements.namedItem("comuna").value = "Providencia"; f.elements.namedItem("calle").value = "Calle Prueba"; f.elements.namedItem("numero").value = "123";
   f.dispatchEvent(new w.Event("submit", { cancelable: true }));
   const err = w.document.querySelector("[data-checkout-error]").textContent;
@@ -83,6 +93,7 @@ const K = { cart: "rumboCorcelCartV2", res: "rumboCorcelReservaV1" };
     const p = JSON.parse(w.__enviado);
     ok(p.cliente.whatsapp === "+56 9 8765 4321", "teléfono limpio: " + JSON.stringify(p.cliente.whatsapp));
     ok(p.entrega.destinatario.rut === "999999-K", "RUT normalizado: " + p.entrega.destinatario.rut);
+    ok(/referencial \$5\.600 domicilio/.test(p.entrega.cotizacionEnvio || ""), "pedido guarda envío referencial: " + p.entrega.cotizacionEnvio);
   }
   const iframe = w.document.querySelector('iframe[name="rumboReservaResponse"]');
   w.dispatchEvent(new w.MessageEvent("message", { data: { tipo: "rumbo-reserva-respuesta", ok: false, error: "Sin stock" }, origin: "https://script.google.com", source: iframe.contentWindow }));
