@@ -3540,7 +3540,8 @@ blockquote,
   }
 }
 
-/* Catálogo: 2 columnas y tarjetas compactas en el celular */
+/* Catálogo en el celular: una tarjeta por fila, a todo el ancho (24-dic-2026).
+   Antes eran 2 columnas compactas; el detalle está al final del archivo. */
 
 @media (max-width: 620px) {
 
@@ -3577,8 +3578,8 @@ blockquote,
   }
 
   .catalog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.75rem;
+    grid-template-columns: 1fr !important;
+    gap: 1.1rem;
   }
 
   .catalog-card {
@@ -7044,4 +7045,406 @@ html.navidad .nav-footer { flex-wrap: wrap; }
 html.navidad .nav-footer::before {
   content: "🎄 Felices fiestas desde Rumbo 🎁";
   flex: 0 0 100%; text-align: center; padding: 0.4rem 1rem 0.8rem; font-size: 0.95rem; color: #F2E8D9;
+}
+
+
+/* =========================================================
+   CATÁLOGO A UNA COLUMNA Y PÁGINA POR PRODUCTO (24-dic-2026)
+   El nombre y la foto de cada tarjeta abren producto-*.html,
+   que arma tools/paginas_producto.py desde el catálogo.
+   ========================================================= */
+
+.producto-enlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+.producto-enlace:hover,
+.producto-enlace:focus-visible {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rc-bronce);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.producto-foto-enlace {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Tarjetas del catálogo en el celular: grandes y fáciles de leer */
+@media (max-width: 620px) {
+  .catalog-grid .catalog-card {
+    border-radius: 1rem;
+  }
+
+  .catalog-grid .catalog-body {
+    padding: 1.1rem 1.15rem 1.25rem;
+  }
+
+  .catalog-grid .catalog-body h3 {
+    margin: 0.6rem 0 0.45rem;
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .catalog-grid .catalog-tags {
+    display: flex !important;
+    margin: 0.1rem 0 0.4rem;
+  }
+
+  .catalog-grid .catalog-tags span {
+    font-size: 0.72rem;
+  }
+
+  /* Flechas para ver las otras fotos sin salir del catálogo */
+  .catalog-grid .catalog-gallery-button {
+    display: grid !important;
+    width: 40px;
+    height: 40px;
+  }
+
+  .catalog-grid .catalog-gallery-count {
+    display: inline-block !important;
+  }
+
+  .catalog-grid .catalog-body p:not(.stock-status) {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .catalog-grid .stock-status {
+    font-size: 0.85rem;
+  }
+
+  .catalog-grid .catalog-price {
+    padding-top: 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  .catalog-grid .catalog-card .product-category {
+    min-height: 24px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.66rem;
+  }
+
+  .catalog-grid .catalog-card .product-cta,
+  .catalog-grid .catalog-card .add-to-cart {
+    min-height: 48px;
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+  }
+
+  .catalog-grid .catalog-card .variant-option {
+    min-height: 40px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .catalog-grid .catalog-card .variant-label,
+  .catalog-grid .catalog-card .variant-detail {
+    font-size: 0.85rem;
+  }
+}
+
+/* El menú de bombillón ya no necesita achicarse: hay espacio */
+@media (max-width: 991.98px) {
+  .catalog-grid .variant-select,
+  .producto-card .variant-select {
+    width: 100%;
+    margin-bottom: 0;
+    transform: none;
+  }
+}
+
+/* ---------- Página del producto ---------- */
+
+.producto-pagina {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem) 1.25rem clamp(2.5rem, 6vw, 4rem);
+}
+
+.producto-migas {
+  margin-bottom: 1.25rem;
+}
+
+.producto-migas ol {
+  justify-content: flex-start;
+}
+
+.producto-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+}
+
+.producto-card:hover .catalog-media img {
+  transform: none;
+}
+
+.producto-card .catalog-body {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.producto-card .producto-nombre {
+  margin: 0.8rem 0 0.8rem;
+  color: var(--forest-dark);
+  font-family: var(--font-title);
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  line-height: 1.12;
+}
+
+.producto-card .catalog-body p:not(.stock-status) {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.producto-card .catalog-tags {
+  display: flex !important;
+}
+
+.producto-card .catalog-gallery-thumbs {
+  display: flex !important;
+}
+
+.producto-card .catalog-gallery-button {
+  display: grid !important;
+}
+
+.producto-card .catalog-gallery-count {
+  display: inline-block !important;
+}
+
+.producto-card .catalog-price {
+  font-size: 1.9rem;
+}
+
+.producto-card .product-cta,
+.producto-card .add-to-cart {
+  min-height: 50px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.producto-detalle,
+.producto-opiniones {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--forest-dark);
+  background-color: var(--cream-soft);
+  border: 1px solid rgb(var(--rc-bronce-rgb) / 0.34);
+  border-radius: 1rem;
+}
+
+.producto-detalle h2,
+.producto-opiniones h2 {
+  margin: 0 0 1rem;
+  color: var(--forest-dark);
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+}
+
+.producto-caracteristicas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.producto-caracteristicas li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.4;
+}
+
+.producto-caracteristicas li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0.2rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  background-color: var(--rc-bronce);
+  border-radius: 50%;
+}
+
+.producto-curado {
+  margin: 1.1rem 0 0;
+  color: rgb(var(--rc-bosque-rgb) / 0.8);
+}
+
+.producto-curado a {
+  color: var(--forest-dark);
+  font-weight: 700;
+  text-decoration-color: var(--rc-bronce);
+  text-underline-offset: 3px;
+}
+
+.producto-pagina .compra-confianza {
+  margin-top: 1.5rem;
+  border-radius: 1rem;
+}
+
+.producto-volver {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+
+@media (max-width: 760px) {
+  .producto-pagina {
+    padding-inline: 0.75rem;
+  }
+
+  .producto-card {
+    grid-template-columns: 1fr;
+  }
+
+  .producto-caracteristicas {
+    grid-template-columns: 1fr;
+  }
+
+  .producto-volver .button {
+    width: 100%;
+  }
+}
+
+/* ---------- Computador: aprovechar el ancho (24-dic-2026) ----------
+   En el celular va una tarjeta por fila; en computador la grilla se
+   ensancha y suma columnas, y la página del producto pone la foto
+   grande a un lado y la compra al otro. */
+
+.producto-pagina .compra-confianza {
+  width: auto;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media (min-width: 992px) {
+  .catalog-section > .section-container {
+    width: min(calc(100% - 4rem), 1440px);
+  }
+
+  .catalog-grid .catalog-body h3 {
+    text-wrap: pretty;
+  }
+
+  /* Al pasar el mouse, la foto invita a ver el producto */
+  .catalog-card {
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .catalog-grid .catalog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px rgb(var(--rc-tinta-rgb) / 0.32);
+  }
+
+  .producto-foto-enlace::after {
+    content: "Ver producto";
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 2;
+    padding: 0.5rem 1.1rem;
+    color: var(--rc-crema);
+    background-color: rgb(var(--rc-tinta-rgb) / 0.82);
+    border: 1px solid rgb(var(--rc-bronce-rgb) / 0.6);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    transition: opacity 200ms ease, transform 200ms ease;
+    pointer-events: none;
+  }
+
+  .catalog-card:hover .producto-foto-enlace::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* Página del producto más ancha, con la foto pegada al bajar */
+  .producto-pagina {
+    max-width: 1280px;
+    padding-inline: 2rem;
+  }
+
+  .producto-card {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .producto-card .catalog-media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .producto-card .producto-nombre {
+    text-wrap: pretty;
+  }
+
+  .producto-card .catalog-body {
+    padding: 2.5rem 2.5rem 2.25rem;
+  }
+
+  .producto-card .catalog-gallery-thumb {
+    flex-basis: 72px;
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Pantallas grandes: 4 productos por fila */
+@media (min-width: 1280px) {
+  .catalog-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .catalog-grid .catalog-body {
+    padding: 1.3rem 1.3rem 1.4rem;
+  }
+
+  .catalog-grid .catalog-body h3 {
+    margin: 0.7rem 0 0.55rem;
+    font-size: 1.4rem;
+  }
+
+  .catalog-grid .catalog-price {
+    font-size: 1.5rem;
+  }
+
+  .catalog-grid .catalog-gallery-thumb {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+  }
+
+}
+
+@media (max-width: 760px) {
+  .producto-pagina .compra-confianza {
+    padding: 1rem 0.85rem;
+  }
+
+  .producto-pagina .confianza-lista {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
 }

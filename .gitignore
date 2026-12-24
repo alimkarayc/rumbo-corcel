@@ -7,3 +7,4 @@
 **/*.quarto_ipynb
 
 .Rproj.user/
+tools/__pycache__/
