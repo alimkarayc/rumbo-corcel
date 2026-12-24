@@ -707,8 +707,14 @@ function updateStockStatus(
     card.dataset.livePrice =
       String(product.precio || 0);
 
+    /* El inventario trae el nombre en "producto" (columna Producto de
+       la planilla, con la variante, ej. "· bombillón curvo"). Si no
+       viene, se deja el nombre que ya tenía la tarjeta. */
     card.dataset.productName =
-      product.product || "";
+      product.producto ||
+      product.product ||
+      card.dataset.productNameBase ||
+      "";
   }
 
 
@@ -824,6 +830,11 @@ function updateStockStatus(
 
     productCards.forEach((card) => {
       getOrCreateStockStatus(card);
+      /* Nombre escrito en la página (data-product-name), por si el
+         inventario no lo trae: así nunca queda vacío. */
+      if (card.dataset.productName && !card.dataset.productNameBase) {
+        card.dataset.productNameBase = card.dataset.productName;
+      }
     });
 
     /* 1. Último stock conocido, al instante */
