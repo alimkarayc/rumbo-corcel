@@ -376,6 +376,14 @@ document.addEventListener(
        LEER PRODUCTO DESDE LA TARJETA
        ===================================================== */
 
+    function nombreDesdeInventario_(producto) {
+      return String(
+        producto?.producto ||
+        producto?.product ||
+        ""
+      ).trim();
+    }
+
     function addProductFromCard(card) {
       const sku = String(
         card.dataset.productSku || ""
@@ -386,9 +394,14 @@ document.addEventListener(
       const inventoryProduct =
         inventory.get(sku) || null;
 
+      /* Nombre: primero el de la planilla para este SKU (trae la
+         variante, ej. "Kit Imperial Croco Negro · bombillón curvo"),
+         después el de la tarjeta y su título (h1 en las páginas de
+         producto, h2/h3 en portada y catálogo). */
       const name =
+        nombreDesdeInventario_(inventoryProduct) ||
         card.dataset.productName ||
-        card.querySelector("h2, h3")
+        card.querySelector("h1, h2, h3")
           ?.textContent
           ?.trim() ||
         "Producto Rumbo Corcel";
@@ -579,7 +592,7 @@ cart.push(newItem);
           }
 
           item.name =
-            product.product ||
+            nombreDesdeInventario_(product) ||
             item.name;
 
           item.price =
