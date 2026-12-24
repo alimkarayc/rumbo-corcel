@@ -266,7 +266,7 @@ ul.task-list li input[type="checkbox"] {
   }
 })();
 </script>
-<link rel="preload" as="image" type="image/webp" href="images/productos/agosto/mates/MATE-008_NEG (0).jpg" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="images/productos/agosto/mates/MATE-008_CAF (0).jpg" fetchpriority="high">
 
 
 <link rel="stylesheet" href="styles.css">
@@ -483,26 +483,21 @@ ul.task-list li input[type="checkbox"] {
       </a>
     </div>
 
-    <div class="h-oferta" aria-labelledby="estrella-titulo" data-rc-estrella="" data-skus="MATE-008_NEG,MATE-008_CAF" data-etiquetas="{&quot;MATE-008_NEG&quot;:&quot;Negro&quot;,&quot;MATE-008_CAF&quot;:&quot;Café&quot;}">
-      <div class="h-oferta-fotos">
+    <div class="h-oferta" aria-labelledby="estrella-titulo" data-rc-estrella="" data-skus="MATE-008_CAF" data-etiquetas="{&quot;MATE-008_CAF&quot;:&quot;Café&quot;}">
+      <div class="h-oferta-fotos h-oferta-fotos--una">
         <figure class="figure">
-          <img src="images/productos/agosto/mates/MATE-008_NEG (0).jpg" alt="Mate Torpedo Cincelado en cuero negro, con virola cincelada" fetchpriority="high" decoding="async" width="700" height="700" class="figure-img">
-          <figcaption>Negro</figcaption>
-        </figure>
-        <figure class="figure">
-          <img src="images/productos/agosto/mates/MATE-008_CAF (0).jpg" alt="Mate Torpedo Cincelado en cuero café, con virola cincelada" decoding="async" width="700" height="700" class="figure-img">
-          <figcaption>Café</figcaption>
+          <img src="images/productos/agosto/mates/MATE-008_CAF (0).jpg" alt="Mate Torpedo Cincelado en cuero café, con virola cincelada" fetchpriority="high" decoding="async" width="700" height="700" class="figure-img">
         </figure>
       </div>
       <div class="h-oferta-datos">
         <div class="h-oferta-nombre">
           <h2 id="estrella-titulo">Mate Torpedo Cincelado</h2>
-          <p>Hay una sola pieza de cada color: una en cuero negro y una en café.</p>
+          <p>Queda una sola pieza, en cuero café.</p>
         </div>
         <ul class="h-ficha">
           <li>Interior de calabaza</li>
           <li>Virola cincelada</li>
-          <li>Cuero negro o café</li>
+          <li>Cuero café</li>
           <li>Necesita curado: <a href="curar-y-cuidar-mate.html">te enseñamos paso a paso</a></li>
         </ul>
         <div class="h-oferta-compra">
@@ -957,7 +952,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-        <!-- MATE-008 · CAFÉ / NEGRO -->
+        <!-- MATE-008 · CAFÉ (el negro se vendió el 24-dic-2026) -->
 
         <article class="featured-card" data-product-sku="MATE-008_CAF" data-featured-variant-card="">
 
@@ -994,81 +989,10 @@ ul.task-list li input[type="checkbox"] {
 
 
             <p>
-              Mate torpedo artesanal disponible en cuero
-              café y negro, con virola cincelada.
+              Mate torpedo artesanal en cuero café,
+              con virola cincelada.
             </p>
 
-
-            <div class="product-variants">
-
-              <div class="variant-label">
-                Color:
-                <strong data-featured-selected-variant="">
-                  Café
-                </strong>
-              </div>
-
-
-              <div class="variant-options">
-
-                <button type="button" class="variant-option is-active" aria-pressed="true" onclick="
-                    const card = this.closest('[data-product-sku]');
-                    const image = card.querySelector('[data-featured-variant-image]');
-                    const label = card.querySelector('[data-featured-selected-variant]');
-
-                    card.dataset.productSku = 'MATE-008_CAF';
-
-                    image.src = 'images/productos/agosto/mates/MATE-008_CAF (0).jpg';
-                    image.alt = 'Mate Imperial MATE-008 color café';
-
-                    label.textContent = 'Café';
-
-                    card.querySelectorAll('.variant-option').forEach(btn => {
-                      btn.classList.remove('is-active');
-                      btn.setAttribute('aria-pressed', 'false');
-                    });
-
-                    this.classList.add('is-active');
-                    this.setAttribute('aria-pressed', 'true');
-
-                    if (typeof window.RUMBO_SELECT_PRODUCT_SKU === 'function') {
-                      window.RUMBO_SELECT_PRODUCT_SKU(card, 'MATE-008_CAF');
-                    }
-                  ">
-                  Café
-                </button>
-
-
-                <button type="button" class="variant-option" aria-pressed="false" onclick="
-                    const card = this.closest('[data-product-sku]');
-                    const image = card.querySelector('[data-featured-variant-image]');
-                    const label = card.querySelector('[data-featured-selected-variant]');
-
-                    card.dataset.productSku = 'MATE-008_NEG';
-
-                    image.src = 'images/productos/agosto/mates/MATE-008_NEG (0).jpg';
-                    image.alt = 'Mate Imperial MATE-008 color negro';
-
-                    label.textContent = 'Negro';
-
-                    card.querySelectorAll('.variant-option').forEach(btn => {
-                      btn.classList.remove('is-active');
-                      btn.setAttribute('aria-pressed', 'false');
-                    });
-
-                    this.classList.add('is-active');
-                    this.setAttribute('aria-pressed', 'true');
-
-                    if (typeof window.RUMBO_SELECT_PRODUCT_SKU === 'function') {
-                      window.RUMBO_SELECT_PRODUCT_SKU(card, 'MATE-008_NEG');
-                    }
-                  ">
-                  Negro
-                </button>
-
-              </div>
-
-            </div>
 
 
             <p class="stock-status is-loading" data-stock-status="" aria-live="polite">
