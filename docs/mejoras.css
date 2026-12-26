@@ -351,6 +351,134 @@ html.rc-zoom-abierto body {
 }
 
 
+/* ---------- Barra fija de compra (ficha, celular) ---------- */
+
+.rc-barra-compra {
+  position: fixed;
+  z-index: 1700;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+
+  color: var(--rc-bosque);
+  background: var(--rc-hueso);
+  border-top: 1px solid var(--rc-linea-crema);
+  box-shadow: 0 -6px 18px rgb(var(--rc-bosque-rgb) / 0.12);
+
+  animation: rc-barra-entra 0.22s ease;
+}
+
+.rc-barra-compra[hidden] {
+  display: none;
+}
+
+@keyframes rc-barra-entra {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.rc-barra-foto {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  background: var(--rc-crema);
+}
+
+.rc-barra-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.rc-barra-nombre {
+  overflow: hidden;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+}
+
+.rc-barra-precio {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.rc-barra-boton {
+  flex: none;
+  min-height: 46px;
+  max-width: 54%;
+  padding: 0 0.95rem;
+
+  color: var(--cream, var(--rc-crema));
+  background-color: var(--forest-dark, var(--rc-bosque));
+  border: 1px solid var(--forest-dark, var(--rc-bosque));
+  border-radius: 0.35rem;
+
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rc-barra-boton.is-aviso {
+  color: var(--rc-bosque);
+  background-color: var(--rc-hueso);
+  border-color: var(--rc-bosque);
+}
+
+.rc-barra-boton:disabled {
+  color: rgb(var(--rc-crema-rgb) / 0.7);
+  background-color: var(--rc-gris-calido, #8d877c);
+  border-color: var(--rc-gris-calido, #8d877c);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* La barra se esconde si se abre el carrito, el pago, el buscador o el
+   aviso de cookies, y nunca aparece en computador */
+body.cart-is-open .rc-barra-compra,
+body.checkout-is-open .rc-barra-compra,
+body.aa-Detached .rc-barra-compra,
+html.rc-zoom-abierto .rc-barra-compra,
+body:has(.rc-permiso) .rc-barra-compra {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .rc-barra-compra {
+    display: none !important;
+  }
+}
+
+/* Con la barra a la vista: la página deja espacio abajo y el botón
+   Ayuda y los avisos suben para no taparla ni quedar tapados */
+@media (max-width: 991.98px) {
+  body.rc-barra-visible {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.rc-barra-visible .rc-ayuda-boton {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.rc-barra-visible .cart-toast {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   .rc-favorito.is-latido,
   .rc-carrito-salta,

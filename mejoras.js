@@ -863,6 +863,121 @@
   }
 
 
+  /* =======================================================
+     1. BARRA FIJA DE COMPRA (ficha, celular)
+     Aparece cuando el botón de compra sale de la pantalla.
+     Muestra la foto, el precio y el mismo botón de la ficha
+     (agrega la variante elegida, o avisa si no hay stock).
+     ======================================================= */
+
+  let barra = null;
+
+  function prepararBarra(card) {
+    const cta = card.querySelector(".product-cta:not(.rc-aviso)");
+    if (!cta || barra) {
+      return;
+    }
+
+    barra = crear(
+      "div",
+      "rc-barra-compra",
+      '<img class="rc-barra-foto" alt="" width="48" height="48">' +
+      '<div class="rc-barra-info">' +
+        '<span class="rc-barra-nombre"></span>' +
+        '<strong class="rc-barra-precio"></strong>' +
+      "</div>" +
+      '<button type="button" class="rc-barra-boton"></button>'
+    );
+    barra.setAttribute("aria-label", "Comprar este producto");
+    barra.setAttribute("role", "region");
+    barra.hidden = true;
+    document.body.appendChild(barra);
+
+    const foto = barra.querySelector(".rc-barra-foto");
+    const nombre = barra.querySelector(".rc-barra-nombre");
+    const precio = barra.querySelector(".rc-barra-precio");
+    const boton = barra.querySelector(".rc-barra-boton");
+
+    const pintar = () => {
+      const principal = fotoPrincipal(card);
+      const src = principal ? principal.getAttribute("src") : "";
+      if (src && foto.getAttribute("src") !== src) {
+        foto.setAttribute("src", src);
+      }
+      const titulo = card.querySelector(".producto-nombre, h1");
+      const textoNombre = titulo ? titulo.textContent.replace(/\s+/g, " ").trim() : "";
+      if (nombre.textContent !== textoNombre) {
+        nombre.textContent = textoNombre;
+      }
+      const textoPrecio = precioVisible(card);
+      if (precio.textContent !== textoPrecio) {
+        precio.textContent = textoPrecio;
+      }
+
+      const aviso = card.querySelector(".rc-aviso");
+      const conAviso = aviso && !aviso.hidden;
+      const desactivado = !conAviso && cta.classList.contains("is-disabled");
+      const texto = conAviso
+        ? "Avísame cuando vuelva"
+        : cta.textContent.replace(/\s+/g, " ").trim();
+      if (boton.textContent !== texto) {
+        boton.textContent = texto;
+      }
+      boton.disabled = desactivado;
+      boton.classList.toggle("is-aviso", Boolean(conAviso));
+    };
+
+    boton.addEventListener("click", () => {
+      const aviso = card.querySelector(".rc-aviso");
+      if (aviso && !aviso.hidden) {
+        aviso.click();
+        return;
+      }
+      cta.click();
+    });
+
+    alCambiar(card, pintar);
+
+    /* Mostrar solo si el botón de la ficha no se ve y ya bajaste un poco */
+    let ctaVisible = true;
+    const actualizar = () => {
+      const mostrar = celular.matches && !ctaVisible && window.scrollY > 120;
+      if (barra.hidden === mostrar) {
+        barra.hidden = !mostrar;
+        document.body.classList.toggle("rc-barra-visible", mostrar);
+      }
+    };
+
+    const observado = () => {
+      const aviso = card.querySelector(".rc-aviso");
+      return aviso && !aviso.hidden ? aviso : cta;
+    };
+
+    let actual = observado();
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.target === actual) {
+          ctaVisible = entrada.isIntersecting;
+        }
+      });
+      actualizar();
+    }, { rootMargin: "-60px 0px -20px 0px" });
+    observador.observe(actual);
+
+    alCambiar(card, () => {
+      const nuevo = observado();
+      if (nuevo !== actual) {
+        observador.unobserve(actual);
+        actual = nuevo;
+        observador.observe(actual);
+      }
+    });
+
+    window.addEventListener("scroll", actualizar, { passive: true });
+    celular.addEventListener("change", actualizar);
+  }
+
+
   /* -------------------------------------------------------
      INICIO
      ------------------------------------------------------- */
@@ -880,6 +995,7 @@
     if (ficha) {
       prepararZoom(ficha);
       prepararEntrega(ficha);
+      prepararBarra(ficha);
     }
 
     pintarFavoritos();
