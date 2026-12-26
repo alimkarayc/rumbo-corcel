@@ -229,6 +229,101 @@
   }
 
 
+  /* =======================================================
+     7. FECHA ESTIMADA DE ENTREGA (ficha)
+     Despacho dentro de 24 h desde el pago (próximo día hábil)
+     y Blue Express en 1 a 2 días hábiles (los mismos del
+     checkout). Siempre dice "aprox.".
+     ======================================================= */
+
+  function hoyEnChile() {
+    const partes = new Intl.DateTimeFormat("en-CA", {
+      timeZone: ZONA_HORARIA,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+    const valor = (tipo) => Number(partes.find((p) => p.type === tipo).value);
+    /* Mediodía UTC: así sumar días nunca cruza un cambio de hora */
+    return new Date(Date.UTC(valor("year"), valor("month") - 1, valor("day"), 12));
+  }
+
+  function esHabil(fecha) {
+    const dia = fecha.getUTCDay();
+    const iso = fecha.toISOString().slice(0, 10);
+    return dia !== 0 && dia !== 6 && !FERIADOS.includes(iso);
+  }
+
+  function sumarHabiles(fecha, dias) {
+    const resultado = new Date(fecha.getTime());
+    let faltan = dias;
+    while (faltan > 0) {
+      resultado.setUTCDate(resultado.getUTCDate() + 1);
+      if (esHabil(resultado)) {
+        faltan -= 1;
+      }
+    }
+    return resultado;
+  }
+
+  function textoFecha(fecha, conMes) {
+    const opciones = { weekday: "long", day: "numeric", timeZone: "UTC" };
+    if (conMes) {
+      opciones.month = "long";
+    }
+    return new Intl.DateTimeFormat("es-CL", opciones)
+      .format(fecha)
+      .replace(",", "");
+  }
+
+  function rangoEntrega() {
+    const despacho = sumarHabiles(hoyEnChile(), 1);
+    const desde = sumarHabiles(despacho, BLUE_DIAS_MIN);
+    const hasta = sumarHabiles(despacho, BLUE_DIAS_MAX);
+    const mismoMes = desde.getUTCMonth() === hasta.getUTCMonth();
+    return {
+      desde: textoFecha(desde, !mismoMes),
+      hasta: textoFecha(hasta, true)
+    };
+  }
+
+  function prepararEntrega(card) {
+    const cuerpo = card.querySelector(".catalog-body");
+    if (!cuerpo || cuerpo.querySelector(".rc-entrega")) {
+      return;
+    }
+
+    const rango = rangoEntrega();
+    const bloque = crear(
+      "div",
+      "rc-entrega",
+      '<p class="rc-entrega-linea">' + ICONO_CAMION +
+        "<span>Si pagas hoy, llega aprox. entre el <strong>" +
+        rango.desde + "</strong> y el <strong>" + rango.hasta +
+        "</strong> por Blue Express. Zonas extremas: unos días más.</span></p>" +
+      '<p class="rc-entrega-linea">' + ICONO_PIN +
+        "<span>Retiro en Rancagua sin costo, o delivery en Rancagua y alrededores.</span></p>"
+    );
+
+    const despuesDe =
+      cuerpo.querySelector(".product-ask") ||
+      cuerpo.querySelector(".rc-aviso") ||
+      cuerpo.querySelector(".product-cta");
+    if (despuesDe) {
+      despuesDe.insertAdjacentElement("afterend", bloque);
+    } else {
+      cuerpo.appendChild(bloque);
+    }
+
+    alCambiar(card, () => {
+      const agotado = estaAgotado(card);
+      if (bloque.hidden !== agotado) {
+        bloque.hidden = agotado;
+      }
+    });
+  }
+
+
   /* -------------------------------------------------------
      INICIO
      ------------------------------------------------------- */
@@ -240,6 +335,7 @@
 
     const ficha = document.querySelector(".producto-card");
     if (ficha) {
+      prepararEntrega(ficha);
     }
 
   });
