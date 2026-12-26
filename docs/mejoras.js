@@ -571,6 +571,298 @@
   }
 
 
+  /* =======================================================
+     4. ZOOM EN LAS FOTOS (ficha)
+     Toca la foto: se abre a pantalla completa. Pellizca o
+     toca dos veces para acercar, arrastra para mirar el
+     cuero, la virola y las costuras. Desliza para cambiar
+     de foto.
+     ======================================================= */
+
+  let zoom = null;
+
+  function fotosDeLaFicha(card) {
+    const thumbs = [...card.querySelectorAll("[data-gallery-image]")]
+      .filter((thumb) => !thumb.hidden);
+    if (thumbs.length) {
+      const activa = Math.max(0, thumbs.findIndex((t) => t.classList.contains("is-active")));
+      return {
+        fotos: thumbs.map((t) => ({
+          src: t.dataset.galleryImage,
+          alt: (t.querySelector("img") || {}).alt || ""
+        })),
+        inicio: activa
+      };
+    }
+    const img = fotoPrincipal(card);
+    return img
+      ? { fotos: [{ src: img.currentSrc || img.src, alt: img.alt }], inicio: 0 }
+      : { fotos: [], inicio: 0 };
+  }
+
+  function crearZoom() {
+    const caja = crear(
+      "div",
+      "rc-zoom",
+      '<button type="button" class="rc-zoom-cerrar" aria-label="Cerrar foto">×</button>' +
+      '<div class="rc-zoom-lienzo"><img class="rc-zoom-img" alt="" draggable="false"></div>' +
+      '<button type="button" class="rc-zoom-nav rc-zoom-ant" aria-label="Foto anterior">‹</button>' +
+      '<button type="button" class="rc-zoom-nav rc-zoom-sig" aria-label="Foto siguiente">›</button>' +
+      '<p class="rc-zoom-pie"><span class="rc-zoom-cuenta"></span>' +
+      '<span class="rc-zoom-ayuda">Pellizca o toca dos veces para acercar</span></p>'
+    );
+    caja.setAttribute("role", "dialog");
+    caja.setAttribute("aria-modal", "true");
+    caja.setAttribute("aria-label", "Foto ampliada");
+    caja.hidden = true;
+    document.body.appendChild(caja);
+
+    const lienzo = caja.querySelector(".rc-zoom-lienzo");
+    const img = caja.querySelector(".rc-zoom-img");
+    const cuenta = caja.querySelector(".rc-zoom-cuenta");
+    const anterior = caja.querySelector(".rc-zoom-ant");
+    const siguiente = caja.querySelector(".rc-zoom-sig");
+
+    const estado = {
+      fotos: [], indice: 0, escala: 1, x: 0, y: 0,
+      punteros: new Map(), gesto: null, ultimoToque: 0, foco: null
+    };
+
+    const MAX = 4;
+
+    const limitar = () => {
+      const ancho = img.offsetWidth;
+      const alto = img.offsetHeight;
+      const maxX = Math.max(0, (ancho * estado.escala - lienzo.clientWidth) / 2);
+      const maxY = Math.max(0, (alto * estado.escala - lienzo.clientHeight) / 2);
+      estado.x = Math.min(maxX, Math.max(-maxX, estado.x));
+      estado.y = Math.min(maxY, Math.max(-maxY, estado.y));
+    };
+
+    const aplicar = (suave) => {
+      limitar();
+      img.style.transition = suave ? "transform 0.22s ease" : "none";
+      img.style.transform =
+        "translate(" + estado.x + "px, " + estado.y + "px) scale(" + estado.escala + ")";
+      caja.classList.toggle("is-acercado", estado.escala > 1.01);
+    };
+
+    const reiniciar = () => {
+      estado.escala = 1;
+      estado.x = 0;
+      estado.y = 0;
+      aplicar(false);
+    };
+
+    const mostrar = (indice) => {
+      const total = estado.fotos.length;
+      estado.indice = (indice + total) % total;
+      const foto = estado.fotos[estado.indice];
+      img.src = foto.src;
+      img.alt = foto.alt;
+      cuenta.textContent = total > 1 ? (estado.indice + 1) + " / " + total : "";
+      anterior.hidden = total < 2;
+      siguiente.hidden = total < 2;
+      reiniciar();
+    };
+
+    /* Punto relativo al centro del lienzo */
+    const relativo = (event) => {
+      const caja2 = lienzo.getBoundingClientRect();
+      return {
+        x: event.clientX - (caja2.left + caja2.width / 2),
+        y: event.clientY - (caja2.top + caja2.height / 2)
+      };
+    };
+
+    /* Acerca o aleja dejando fijo el punto p de la foto */
+    const escalarEn = (p, nuevaEscala) => {
+      const escala = Math.min(MAX, Math.max(1, nuevaEscala));
+      const factor = escala / estado.escala;
+      estado.x = p.x - (p.x - estado.x) * factor;
+      estado.y = p.y - (p.y - estado.y) * factor;
+      estado.escala = escala;
+    };
+
+    const iniciarGesto = () => {
+      const puntos = [...estado.punteros.values()];
+      if (puntos.length >= 2) {
+        const [a, b] = puntos;
+        estado.gesto = {
+          tipo: "pellizco",
+          distancia: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          medio: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+          escala: estado.escala, x: estado.x, y: estado.y
+        };
+      } else if (puntos.length === 1) {
+        estado.gesto = {
+          tipo: "arrastre",
+          inicio: { ...puntos[0] },
+          x: estado.x, y: estado.y, movio: false
+        };
+      } else {
+        estado.gesto = null;
+      }
+    };
+
+    lienzo.addEventListener("pointerdown", (event) => {
+      try {
+        lienzo.setPointerCapture(event.pointerId);
+      } catch (error) {
+        /* Algunos navegadores no lo permiten: el gesto sigue igual */
+      }
+      estado.punteros.set(event.pointerId, relativo(event));
+      iniciarGesto();
+    });
+
+    lienzo.addEventListener("pointermove", (event) => {
+      if (!estado.punteros.has(event.pointerId) || !estado.gesto) {
+        return;
+      }
+      estado.punteros.set(event.pointerId, relativo(event));
+      const puntos = [...estado.punteros.values()];
+      const g = estado.gesto;
+
+      if (g.tipo === "pellizco" && puntos.length >= 2) {
+        const [a, b] = puntos;
+        const distancia = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        const medio = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        const escala = Math.min(MAX, Math.max(1, g.escala * distancia / g.distancia));
+        const factor = escala / g.escala;
+        estado.escala = escala;
+        estado.x = medio.x - (g.medio.x - g.x) * factor;
+        estado.y = medio.y - (g.medio.y - g.y) * factor;
+        aplicar(false);
+      } else if (g.tipo === "arrastre") {
+        const p = puntos[0];
+        const dx = p.x - g.inicio.x;
+        const dy = p.y - g.inicio.y;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+          g.movio = true;
+        }
+        if (estado.escala > 1.01) {
+          estado.x = g.x + dx;
+          estado.y = g.y + dy;
+          aplicar(false);
+        } else {
+          img.style.transition = "none";
+          img.style.transform = "translate(" + dx + "px, 0)";
+        }
+      }
+    });
+
+    const soltar = (event) => {
+      if (!estado.punteros.has(event.pointerId)) {
+        return;
+      }
+      const g = estado.gesto;
+      const p = estado.punteros.get(event.pointerId);
+      estado.punteros.delete(event.pointerId);
+
+      if (g && g.tipo === "arrastre" && estado.punteros.size === 0) {
+        const dx = p.x - g.inicio.x;
+        if (estado.escala <= 1.01 && g.movio && Math.abs(dx) > 50 && estado.fotos.length > 1) {
+          mostrar(estado.indice + (dx < 0 ? 1 : -1));
+        } else if (!g.movio) {
+          /* Doble toque: acerca al punto tocado, o vuelve a la foto entera */
+          const ahora = Date.now();
+          if (ahora - estado.ultimoToque < 320) {
+            if (estado.escala > 1.01) {
+              estado.escala = 1;
+              estado.x = 0;
+              estado.y = 0;
+            } else {
+              escalarEn(p, 2.5);
+            }
+            aplicar(true);
+            estado.ultimoToque = 0;
+          } else {
+            estado.ultimoToque = ahora;
+          }
+        } else if (estado.escala <= 1.01) {
+          aplicar(true);
+        }
+      }
+      iniciarGesto();
+    };
+
+    lienzo.addEventListener("pointerup", soltar);
+    lienzo.addEventListener("pointercancel", soltar);
+
+    /* Computador: rueda del mouse para acercar */
+    lienzo.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      escalarEn(relativo(event), estado.escala * Math.exp(-event.deltaY * 0.002));
+      aplicar(false);
+    }, { passive: false });
+
+    const cerrar = () => {
+      caja.hidden = true;
+      document.documentElement.classList.remove("rc-zoom-abierto");
+      estado.punteros.clear();
+      estado.gesto = null;
+      if (estado.foco && typeof estado.foco.focus === "function") {
+        estado.foco.focus({ preventScroll: true });
+      }
+    };
+
+    caja.querySelector(".rc-zoom-cerrar").addEventListener("click", cerrar);
+    anterior.addEventListener("click", () => mostrar(estado.indice - 1));
+    siguiente.addEventListener("click", () => mostrar(estado.indice + 1));
+
+    document.addEventListener("keydown", (event) => {
+      if (caja.hidden) {
+        return;
+      }
+      if (event.key === "Escape") {
+        cerrar();
+      } else if (event.key === "ArrowRight") {
+        mostrar(estado.indice + 1);
+      } else if (event.key === "ArrowLeft") {
+        mostrar(estado.indice - 1);
+      }
+    });
+
+    return {
+      abrir(card) {
+        const { fotos, inicio } = fotosDeLaFicha(card);
+        if (!fotos.length) {
+          return;
+        }
+        estado.fotos = fotos;
+        estado.foco = document.activeElement;
+        caja.hidden = false;
+        document.documentElement.classList.add("rc-zoom-abierto");
+        mostrar(inicio);
+        caja.querySelector(".rc-zoom-cerrar").focus({ preventScroll: true });
+        medir("zoom_foto", { sku: normalizar(card.dataset.productSku) });
+      }
+    };
+  }
+
+  function prepararZoom(card) {
+    const escenario = (card.querySelector(".catalog-gallery-stage") || card.querySelector(".catalog-media"));
+    const foto = fotoPrincipal(card);
+    if (!escenario || !foto || escenario.querySelector(".rc-lupa")) {
+      return;
+    }
+
+    const lupa = crear("button", "rc-lupa", ICONO_LUPA);
+    lupa.type = "button";
+    lupa.setAttribute("aria-label", "Ampliar foto");
+    escenario.appendChild(lupa);
+    escenario.classList.add("rc-ampliable");
+
+    const abrir = () => {
+      zoom = zoom || crearZoom();
+      zoom.abrir(card);
+    };
+
+    lupa.addEventListener("click", abrir);
+    foto.addEventListener("click", abrir);
+  }
+
+
   /* -------------------------------------------------------
      INICIO
      ------------------------------------------------------- */
@@ -586,6 +878,7 @@
 
     const ficha = document.querySelector(".producto-card");
     if (ficha) {
+      prepararZoom(ficha);
       prepararEntrega(ficha);
     }
 
