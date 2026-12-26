@@ -230,6 +230,124 @@
 
 
   /* =======================================================
+     3. CORAZÓN DE FAVORITOS
+     Se guarda en este teléfono (sin cuenta ni registro).
+     En el catálogo aparece el filtro "Tus favoritos".
+     ======================================================= */
+
+  function leerFavoritos() {
+    try {
+      const lista = JSON.parse(
+        window.localStorage.getItem(FAVORITOS_KEY) || "[]"
+      );
+      return new Set(Array.isArray(lista) ? lista : []);
+    } catch (error) {
+      return new Set();
+    }
+  }
+
+  function guardarFavoritos(favoritos) {
+    try {
+      window.localStorage.setItem(
+        FAVORITOS_KEY,
+        JSON.stringify([...favoritos])
+      );
+    } catch (error) {
+      /* Modo privado o sin espacio: el corazón igual cambia en pantalla */
+    }
+  }
+
+  /* Cada producto se reconoce por su página (producto-xxx.html), así
+     el mismo corazón vale en el catálogo y en la ficha. */
+  function claveFavorito(card) {
+    const enlace = card.querySelector(".producto-enlace, .producto-foto-enlace");
+    if (enlace) {
+      return enlace.getAttribute("href").split("/").pop();
+    }
+    if (card.classList.contains("producto-card")) {
+      return window.location.pathname.split("/").pop();
+    }
+    return "";
+  }
+
+  window.rcEsFavorito = (card) => {
+    const clave = claveFavorito(card);
+    return Boolean(clave) && leerFavoritos().has(clave);
+  };
+
+  function pintarFavoritos() {
+    const favoritos = leerFavoritos();
+
+    document.querySelectorAll(".rc-favorito").forEach((boton) => {
+      const activo = favoritos.has(boton.dataset.favorito);
+      boton.classList.toggle("is-activo", activo);
+      boton.setAttribute("aria-pressed", activo ? "true" : "false");
+      boton.setAttribute(
+        "aria-label",
+        activo ? "Quitar de tus favoritos" : "Guardar en tus favoritos"
+      );
+    });
+
+    const filtro = document.querySelector("[data-filter='favoritos']");
+    if (filtro) {
+      const cuantos = [...document.querySelectorAll(".catalog-card[data-category]")]
+        .filter((card) => favoritos.has(claveFavorito(card))).length;
+      filtro.hidden = cuantos === 0 && !filtro.classList.contains("is-active");
+      const contador = filtro.querySelector("[data-favoritos-cuantos]");
+      if (contador) {
+        contador.textContent = cuantos ? String(cuantos) : "";
+      }
+    }
+  }
+
+  function prepararFavorito(card) {
+    const clave = claveFavorito(card);
+    const lugar = (card.querySelector(".catalog-gallery-stage") || card.querySelector(".catalog-media"));
+    if (!clave || !lugar || lugar.querySelector(".rc-favorito")) {
+      return;
+    }
+
+    const boton = crear("button", "rc-favorito", ICONO_CORAZON);
+    boton.type = "button";
+    boton.dataset.favorito = clave;
+    lugar.appendChild(boton);
+
+    boton.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const favoritos = leerFavoritos();
+      const activo = !favoritos.has(clave);
+      if (activo) {
+        favoritos.add(clave);
+      } else {
+        favoritos.delete(clave);
+      }
+      guardarFavoritos(favoritos);
+      pintarFavoritos();
+
+      if (activo && !movimientoReducido.matches) {
+        boton.classList.remove("is-latido");
+        void boton.offsetWidth;
+        boton.classList.add("is-latido");
+      }
+
+      medir(activo ? "favorito_agregado" : "favorito_quitado", { pagina: clave });
+    });
+
+    boton.addEventListener("animationend", () => {
+      boton.classList.remove("is-latido");
+    });
+  }
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === FAVORITOS_KEY) {
+      pintarFavoritos();
+    }
+  });
+
+
+  /* =======================================================
      5. MINIATURAS EN EL SELECTOR DE COLOR Y DE BOMBILLÓN
      El cambio de foto, precio y stock lo sigue haciendo el
      catálogo con el inventario en vivo: aquí solo se agrega
@@ -461,12 +579,17 @@
     document.querySelectorAll("[data-product-sku]").forEach((card) => {
       prepararAviso(card);
       prepararMiniaturas(card);
+      if (card.classList.contains("catalog-card")) {
+        prepararFavorito(card);
+      }
     });
 
     const ficha = document.querySelector(".producto-card");
     if (ficha) {
       prepararEntrega(ficha);
     }
+
+    pintarFavoritos();
 
   });
 

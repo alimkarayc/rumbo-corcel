@@ -29,6 +29,72 @@
 }
 
 
+/* ---------- Corazón de favoritos ---------- */
+
+.rc-favorito {
+  position: absolute;
+  z-index: 5;
+  top: 0.6rem;
+  right: 0.6rem;
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  color: var(--rc-bosque);
+  background: rgb(var(--rc-hueso-rgb, 255 253 249) / 0.92);
+  border: 1px solid var(--rc-linea-crema);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(var(--rc-bosque-rgb) / 0.14);
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rc-favorito svg path {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: fill 0.18s ease, stroke 0.18s ease;
+}
+
+.rc-favorito.is-activo {
+  color: #c8323c;
+}
+
+.rc-favorito.is-activo svg path {
+  fill: #d93a44;
+  stroke: #c8323c;
+}
+
+.rc-favorito:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 2px;
+}
+
+.rc-favorito.is-latido {
+  animation: rc-latido 0.45s ease;
+}
+
+@keyframes rc-latido {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.28); }
+  55%  { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.rc-filtro-favoritos[hidden] {
+  display: none !important;
+}
+
+.rc-filtro-favoritos [data-favoritos-cuantos]:not(:empty)::before {
+  content: "· ";
+}
+
+
 /* ---------- Miniaturas en el selector ---------- */
 
 .variant-option.rc-variante-con-foto {
