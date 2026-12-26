@@ -16,6 +16,8 @@ resources:
   - admin/**
   - script.js
   - cart.js
+  - mejoras.js
+  - mejoras.css
   - checkout.js
   - checkout.css
   - busqueda-productos.js

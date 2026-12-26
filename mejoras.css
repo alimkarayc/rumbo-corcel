@@ -1,0 +1,545 @@
+/* =========================================================
+   MEJORAS DE COMPRA (dic-2026) · estilos de mejoras.js
+   Usa los colores y tipografías de la marca (variables --rc-*).
+   ========================================================= */
+
+
+/* ---------- Aviso de stock ---------- */
+
+/* Sin stock: el botón gris se reemplaza por "Avísame cuando vuelva" */
+.rc-sin-stock .product-cta.is-disabled {
+  display: none !important;
+}
+
+.product-cta.rc-aviso {
+  color: var(--rc-bosque);
+  background-color: var(--rc-hueso);
+  border: 1px solid var(--rc-bosque);
+}
+
+.product-cta.rc-aviso:hover,
+.product-cta.rc-aviso:focus-visible {
+  color: var(--rc-hueso);
+  background-color: var(--rc-bosque);
+  border-color: var(--rc-bosque);
+}
+
+.product-cta.rc-aviso[hidden] {
+  display: none !important;
+}
+
+
+/* ---------- Corazón de favoritos ---------- */
+
+.rc-favorito {
+  position: absolute;
+  z-index: 5;
+  top: 0.6rem;
+  right: 0.6rem;
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  color: var(--rc-bosque);
+  background: rgb(var(--rc-hueso-rgb, 255 253 249) / 0.92);
+  border: 1px solid var(--rc-linea-crema);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(var(--rc-bosque-rgb) / 0.14);
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rc-favorito svg path {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: fill 0.18s ease, stroke 0.18s ease;
+}
+
+.rc-favorito.is-activo {
+  color: #c8323c;
+}
+
+.rc-favorito.is-activo svg path {
+  fill: #d93a44;
+  stroke: #c8323c;
+}
+
+.rc-favorito:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 2px;
+}
+
+.rc-favorito.is-latido {
+  animation: rc-latido 0.45s ease;
+}
+
+@keyframes rc-latido {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.28); }
+  55%  { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.rc-filtro-favoritos[hidden] {
+  display: none !important;
+}
+
+.rc-filtro-favoritos [data-favoritos-cuantos]:not(:empty)::before {
+  content: "· ";
+}
+
+
+/* ---------- Miniaturas en el selector ---------- */
+
+.variant-option.rc-variante-con-foto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  min-height: 44px;
+}
+
+.rc-variante-mini {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--rc-linea-crema);
+  background: var(--rc-crema);
+}
+
+.variant-option.is-active .rc-variante-mini {
+  border-color: var(--rc-bronce);
+}
+
+.rc-variante-fotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.rc-variante-fotos .variant-option {
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rc-variante-agotada {
+  opacity: 0.6;
+}
+
+.rc-variante-nota {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
+}
+
+.rc-variante-fotos .variant-option .rc-variante-nota {
+  margin-left: 0.15rem;
+}
+
+/* El menú original sigue en la página (lo leen el carrito y WhatsApp),
+   pero se reemplaza a la vista por los botones con foto */
+select.rc-select-oculto {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+
+/* ---------- Fecha estimada de entrega ---------- */
+
+.rc-entrega {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.85rem;
+  color: var(--rc-bosque);
+  background: rgb(var(--rc-crema-rgb) / 0.55);
+  border: 1px solid var(--rc-linea-crema);
+  border-radius: 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.rc-entrega[hidden] {
+  display: none !important;
+}
+
+.rc-entrega-linea {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.rc-entrega-linea + .rc-entrega-linea {
+  margin-top: 0.45rem;
+}
+
+.rc-entrega-linea svg {
+  flex: none;
+  margin-top: 0.12rem;
+  color: var(--rc-bronce);
+}
+
+.rc-entrega strong {
+  font-weight: 750;
+  text-transform: none;
+}
+
+
+/* ---------- Zoom ---------- */
+
+.rc-ampliable .catalog-gallery-main {
+  cursor: zoom-in;
+}
+
+.rc-lupa {
+  position: absolute;
+  z-index: 5;
+  left: 0.6rem;
+  bottom: 0.6rem;
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+  padding: 0;
+
+  color: var(--rc-bosque);
+  background: rgb(var(--rc-hueso-rgb, 255 253 249) / 0.92);
+  border: 1px solid var(--rc-linea-crema);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(var(--rc-bosque-rgb) / 0.14);
+  cursor: zoom-in;
+}
+
+.rc-lupa:focus-visible {
+  outline: 2px solid var(--rc-bronce);
+  outline-offset: 2px;
+}
+
+html.rc-zoom-abierto,
+html.rc-zoom-abierto body {
+  overflow: hidden;
+}
+
+.rc-zoom {
+  position: fixed;
+  z-index: 6000;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  color: var(--rc-crema);
+  background: rgb(18 24 21 / 0.96);
+}
+
+.rc-zoom[hidden] {
+  display: none;
+}
+
+.rc-zoom-lienzo {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rc-zoom-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transform-origin: center center;
+  will-change: transform;
+  -webkit-user-drag: none;
+}
+
+.rc-zoom-cerrar {
+  position: absolute;
+  z-index: 2;
+  top: calc(0.6rem + env(safe-area-inset-top, 0px));
+  right: 0.6rem;
+
+  width: 48px;
+  height: 48px;
+
+  color: var(--rc-crema);
+  background: rgb(var(--rc-bosque-rgb) / 0.75);
+  border: 1px solid rgb(var(--rc-crema-rgb) / 0.3);
+  border-radius: 50%;
+
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rc-zoom-nav {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 44px;
+  height: 44px;
+
+  color: var(--rc-crema);
+  background: rgb(var(--rc-bosque-rgb) / 0.6);
+  border: 1px solid rgb(var(--rc-crema-rgb) / 0.25);
+  border-radius: 50%;
+
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rc-zoom-ant { left: 0.6rem; }
+.rc-zoom-sig { right: 0.6rem; }
+
+.rc-zoom-nav[hidden] {
+  display: none;
+}
+
+.rc-zoom.is-acercado .rc-zoom-nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rc-zoom-pie {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.7rem 1rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  font-size: 0.82rem;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.rc-zoom-cuenta:empty {
+  display: none;
+}
+
+.rc-zoom.is-acercado .rc-zoom-ayuda {
+  visibility: hidden;
+}
+
+
+/* ---------- Barra fija de compra (ficha, celular) ---------- */
+
+.rc-barra-compra {
+  position: fixed;
+  z-index: 1700;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+
+  color: var(--rc-bosque);
+  background: var(--rc-hueso);
+  border-top: 1px solid var(--rc-linea-crema);
+  box-shadow: 0 -6px 18px rgb(var(--rc-bosque-rgb) / 0.12);
+
+  animation: rc-barra-entra 0.22s ease;
+}
+
+.rc-barra-compra[hidden] {
+  display: none;
+}
+
+@keyframes rc-barra-entra {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.rc-barra-foto {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  background: var(--rc-crema);
+}
+
+.rc-barra-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.rc-barra-nombre {
+  overflow: hidden;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+}
+
+.rc-barra-precio {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.rc-barra-boton {
+  flex: none;
+  min-height: 46px;
+  max-width: 54%;
+  padding: 0 0.95rem;
+
+  color: var(--cream, var(--rc-crema));
+  background-color: var(--forest-dark, var(--rc-bosque));
+  border: 1px solid var(--forest-dark, var(--rc-bosque));
+  border-radius: 0.35rem;
+
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rc-barra-boton.is-aviso {
+  color: var(--rc-bosque);
+  background-color: var(--rc-hueso);
+  border-color: var(--rc-bosque);
+}
+
+.rc-barra-boton:disabled {
+  color: rgb(var(--rc-crema-rgb) / 0.7);
+  background-color: var(--rc-gris-calido, #8d877c);
+  border-color: var(--rc-gris-calido, #8d877c);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* La barra se esconde si se abre el carrito, el pago, el buscador o el
+   aviso de cookies, y nunca aparece en computador */
+body.cart-is-open .rc-barra-compra,
+body.checkout-is-open .rc-barra-compra,
+body.aa-Detached .rc-barra-compra,
+html.rc-zoom-abierto .rc-barra-compra,
+body:has(.rc-permiso) .rc-barra-compra {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .rc-barra-compra {
+    display: none !important;
+  }
+}
+
+/* Con la barra a la vista: la página deja espacio abajo y el botón
+   Ayuda y los avisos suben para no taparla ni quedar tapados */
+@media (max-width: 991.98px) {
+  body.rc-barra-visible {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.rc-barra-visible .rc-ayuda-boton {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.rc-barra-visible .cart-toast {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+
+/* ---------- Botón Ayuda sin tapar el botón de compra ---------- */
+
+/* Solo el ícono, redondo, cuando la píldora completa taparía un botón */
+.rc-ayuda-boton.rc-ayuda-chica {
+  width: 48px;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  gap: 0;
+}
+
+.rc-ayuda-boton.rc-ayuda-chica span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Se aparta mientras el botón de compra está en esa esquina */
+.rc-ayuda-boton.rc-ayuda-apartada {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+.rc-ayuda-boton {
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+
+/* ---------- Vuela al carrito ---------- */
+
+.rc-vuelo {
+  position: fixed;
+  z-index: 2050;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  box-shadow: 0 8px 24px rgb(var(--rc-bosque-rgb) / 0.28);
+  pointer-events: none;
+}
+
+.rc-carrito-salta {
+  animation: rc-carrito-salta 0.42s ease;
+}
+
+@keyframes rc-carrito-salta {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.22); }
+  65%  { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-favorito.is-latido,
+  .rc-carrito-salta,
+  .rc-barra-compra {
+    animation: none;
+  }
+}

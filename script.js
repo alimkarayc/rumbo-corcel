@@ -272,6 +272,7 @@ document.addEventListener("DOMContentLoaded", () => {
       /* Filtro por presupuesto (regalos): usa el precio visible,
          que ya viene actualizado desde la Sheet */
       const isBudget = selectedCategory === "precio";
+      const isFavoritos = selectedCategory === "favoritos";
       const minPrice = Number(button.dataset.precioMin || 0);
       const maxPrice = button.dataset.precioMax
         ? Number(button.dataset.precioMax)
@@ -282,6 +283,12 @@ document.addEventListener("DOMContentLoaded", () => {
         let shouldShow =
           selectedCategory === "all" ||
           card.dataset.category === selectedCategory;
+
+        /* Favoritos: los productos marcados con el corazón (mejoras.js) */
+        if (isFavoritos) {
+          shouldShow = typeof window.rcEsFavorito === "function" &&
+            window.rcEsFavorito(card);
+        }
 
         if (isBudget) {
           const priceEl = card.querySelector(".catalog-price");
@@ -307,6 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .forEach((titulo) => {
           const mostrar =
             !isBudget &&
+            !isFavoritos &&
             (selectedCategory === "all" ||
               titulo.dataset.categoriaTitulo === selectedCategory);
           titulo.classList.toggle("is-hidden", !mostrar);
