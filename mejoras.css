@@ -479,6 +479,40 @@ body:has(.rc-permiso) .rc-barra-compra {
 }
 
 
+/* ---------- Botón Ayuda sin tapar el botón de compra ---------- */
+
+/* Solo el ícono, redondo, cuando la píldora completa taparía un botón */
+.rc-ayuda-boton.rc-ayuda-chica {
+  width: 48px;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  gap: 0;
+}
+
+.rc-ayuda-boton.rc-ayuda-chica span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Se aparta mientras el botón de compra está en esa esquina */
+.rc-ayuda-boton.rc-ayuda-apartada {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+.rc-ayuda-boton {
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+
 /* ---------- Vuela al carrito ---------- */
 
 .rc-vuelo {

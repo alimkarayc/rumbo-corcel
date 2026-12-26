@@ -17,6 +17,7 @@
    5. Miniaturas en el selector de color y de bombillón
    6. "Avísame cuando vuelva" por WhatsApp cuando no hay stock
    7. Fecha estimada de entrega en la ficha
+   8. El botón Ayuda no tapa el botón de compra
    ========================================================= */
 
 (function () {
@@ -1065,6 +1066,85 @@
   };
 
 
+  /* =======================================================
+     8. EL BOTÓN AYUDA NO TAPA EL BOTÓN DE COMPRA
+     Si la píldora "Ayuda" queda encima de un botón de compra,
+     se achica a solo el ícono; si aun así lo tapa, se aparta
+     hasta que el botón de compra sale de esa esquina.
+     ======================================================= */
+
+  function prepararAyuda() {
+    const ayuda = document.getElementById("rc-ayuda-boton");
+    if (!ayuda) {
+      return;
+    }
+
+    const COMPRA = ".product-cta, .add-to-cart, .rc-barra-boton";
+    const MARGEN = 6;
+    let anchoCompleto = 0;
+    let pendiente = false;
+
+    const choca = (rect, botones) => botones.some((b) =>
+      rect.left - MARGEN < b.right && rect.right + MARGEN > b.left &&
+      rect.top - MARGEN < b.bottom && rect.bottom + MARGEN > b.top);
+
+    const revisar = () => {
+      pendiente = false;
+      const abierto = ayuda.getAttribute("aria-expanded") === "true";
+      const actual = ayuda.getBoundingClientRect();
+
+      if (ayuda.hidden || actual.width === 0 || abierto) {
+        ayuda.classList.remove("rc-ayuda-chica", "rc-ayuda-apartada");
+        return;
+      }
+
+      if (!ayuda.classList.contains("rc-ayuda-chica") &&
+          !ayuda.classList.contains("rc-ayuda-apartada")) {
+        anchoCompleto = actual.width;
+      }
+
+      const alto = window.innerHeight;
+      const botones = [...document.querySelectorAll(COMPRA)]
+        .filter((b) => !b.closest("[hidden]"))
+        .map((b) => b.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.bottom > 0 && r.top < alto);
+
+      const completo = {
+        left: actual.right - (anchoCompleto || actual.width),
+        right: actual.right, top: actual.top, bottom: actual.bottom
+      };
+      const chico = {
+        left: actual.right - actual.height,
+        right: actual.right, top: actual.top, bottom: actual.bottom
+      };
+
+      const tapaCompleto = choca(completo, botones);
+      const tapaChico = tapaCompleto && choca(chico, botones);
+
+      ayuda.classList.toggle("rc-ayuda-chica", tapaCompleto && !tapaChico);
+      ayuda.classList.toggle("rc-ayuda-apartada", tapaChico);
+    };
+
+    const pedir = () => {
+      if (!pendiente) {
+        pendiente = true;
+        window.requestAnimationFrame(revisar);
+      }
+    };
+
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    window.addEventListener("rumbo:inventory-ready", pedir);
+    new MutationObserver(pedir).observe(ayuda, {
+      attributes: true, attributeFilter: ["hidden", "aria-expanded"]
+    });
+    new MutationObserver(pedir).observe(document.body, {
+      attributes: true, attributeFilter: ["class"]
+    });
+    pedir();
+  }
+
+
   /* -------------------------------------------------------
      INICIO
      ------------------------------------------------------- */
@@ -1086,6 +1166,7 @@
     }
 
     pintarFavoritos();
+    prepararAyuda();
 
     document.addEventListener("animationend", (event) => {
       if (event.target.classList &&
