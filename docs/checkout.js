@@ -41,15 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
       "Doñihue"
     ]),
 
-    // Navidad con Rumbo: compras desde $30.000, delivery gratis en tramos 1 y 2.
-    // Fuera de esos tramos se cobra la tarifa normal menos $3.000.
-    promoNavidad: Object.freeze({
-      vigenteHasta: "2026-12-22T23:59:59-03:00",
-      montoMinimo: 30000,
-      tramosGratis: ["1", "2"],
-      descuentoOtrosTramos: 3000
-    }),
-
     blueExpressTransitDays: Object.freeze({
       "Región Metropolitana": 1,
       "Región de Arica y Parinacota": 4,
@@ -1941,9 +1932,7 @@ function handleAppsScriptMessage(event) {
 
       const quote = getDeliveryQuote(tramoId);
 
-      deliveryPriceBox.textContent = quote.promo
-        ? `${quote.texto} · Navidad con Rumbo`
-        : `Delivery: ${quote.texto}`;
+      deliveryPriceBox.textContent = `Delivery: ${quote.texto}`;
 
       updateOrderSummary(form);
     };
@@ -2253,7 +2242,7 @@ function handleAppsScriptMessage(event) {
         const quote = getDeliveryQuote(tramoId);
 
         if (quote.precio === 0) {
-          entrega = quote.promo ? "Delivery gratis · Navidad con Rumbo" : "Delivery gratis";
+          entrega = "Delivery gratis";
         } else {
           entrega = `Delivery ${quote.texto}`;
           totalLabel = "Total a transferir";
@@ -2299,24 +2288,11 @@ function handleAppsScriptMessage(event) {
       (t) => t.id === String(tramoId)
     ) || CHECKOUT_CONFIG.deliveryTramos[0];
 
-    const promo = CHECKOUT_CONFIG.promoNavidad;
-
-    const promoVigente =
-      Date.now() <= new Date(promo.vigenteHasta).getTime() &&
-      getCartSubtotal() >= promo.montoMinimo;
-
-    let precio = tramo.precio;
-
-    if (promoVigente) {
-      precio = promo.tramosGratis.includes(tramo.id)
-        ? 0
-        : Math.max(0, tramo.precio - promo.descuentoOtrosTramos);
-    }
+    const precio = tramo.precio;
 
     return {
       label: tramo.label,
       precio,
-      promo: promoVigente,
       texto: precio === 0 ? "gratis" : formatMoney(precio)
     };
   }

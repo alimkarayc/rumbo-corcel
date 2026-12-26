@@ -198,9 +198,6 @@ document.addEventListener(
               Retiro en Rancagua sin costo.
               Delivery en Rancagua desde $2.000.
               Regiones: envío por pagar con Blue Express.
-              ${Date.now() <= new Date("2026-12-22T23:59:59-03:00").getTime()
-                ? "<br><strong>Navidad:</strong> delivery gratis hasta 8 km en compras desde $30.000."
-                : ""}
             </p>
             
             <div

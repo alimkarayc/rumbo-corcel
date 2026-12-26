@@ -664,7 +664,7 @@ function updateStockStatus(
     }
 
     /*
-     * Oferta (ej. Navidad): el "Antes" y la etiqueta solo se muestran
+     * Oferta: el "Antes" y la etiqueta solo se muestran
      * cuando la planilla ya trae un precio menor al de referencia.
      * Si el precio de la planilla no cambió, no se muestra nada.
      */
