@@ -939,43 +939,50 @@
 
     alCambiar(card, pintar);
 
-    /* Mostrar solo si el botón de la ficha no se ve y ya bajaste un poco */
-    let ctaVisible = true;
-    const actualizar = () => {
-      const mostrar = celular.matches && !ctaVisible && window.scrollY > 120;
-      if (barra.hidden === mostrar) {
-        barra.hidden = !mostrar;
-        document.body.classList.toggle("rc-barra-visible", mostrar);
-      }
-    };
+    /* Aparece cuando el botón de la ficha ya quedó arriba (lo pasaste
+       al bajar) y se queda mientras siga arriba. Se mide contra el
+       borde de arriba de la pantalla, que no se mueve cuando Safari
+       achica o agranda su barra, y con un margen entre aparecer y
+       desaparecer para que no parpadee. */
+    const APARECE = 56;      /* el botón terminó a menos de 56 px del borde de arriba */
+    const DESAPARECE = 160;  /* el botón volvió a bajar más de 160 px */
+    let pasado = false;
+    let pendiente = false;
 
     const observado = () => {
       const aviso = card.querySelector(".rc-aviso");
       return aviso && !aviso.hidden ? aviso : cta;
     };
 
-    let actual = observado();
-    const observador = new IntersectionObserver((entradas) => {
-      entradas.forEach((entrada) => {
-        if (entrada.target === actual) {
-          ctaVisible = entrada.isIntersecting;
+    const actualizar = () => {
+      pendiente = false;
+      const r = observado().getBoundingClientRect();
+      if (r.height > 0) {
+        if (!pasado && r.bottom < APARECE) {
+          pasado = true;
+        } else if (pasado && r.top > DESAPARECE) {
+          pasado = false;
         }
-      });
-      actualizar();
-    }, { rootMargin: "-60px 0px -20px 0px" });
-    observador.observe(actual);
-
-    alCambiar(card, () => {
-      const nuevo = observado();
-      if (nuevo !== actual) {
-        observador.unobserve(actual);
-        actual = nuevo;
-        observador.observe(actual);
       }
-    });
+      const mostrar = celular.matches && pasado;
+      if (barra.hidden === mostrar) {
+        barra.hidden = !mostrar;
+        document.body.classList.toggle("rc-barra-visible", mostrar);
+      }
+    };
 
-    window.addEventListener("scroll", actualizar, { passive: true });
-    celular.addEventListener("change", actualizar);
+    const pedir = () => {
+      if (!pendiente) {
+        pendiente = true;
+        window.requestAnimationFrame(actualizar);
+      }
+    };
+
+    alCambiar(card, pedir);
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    window.addEventListener("orientationchange", pedir);
+    celular.addEventListener("change", pedir);
   }
 
 
