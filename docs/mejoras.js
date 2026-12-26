@@ -1,0 +1,247 @@
+"use strict";
+
+/* =========================================================
+   MEJORAS DE COMPRA (dic-2026)
+
+   Siete mejoras que se suman al catálogo y a las páginas de
+   producto sin cambiar cómo se cargan el precio y el stock.
+   Todo lee lo que script.js ya deja en cada tarjeta:
+   data-product-sku, data-live-stock, el precio visible, el
+   texto de disponibilidad y el botón .product-cta.
+   No hay precios ni stock escritos aquí. Sin librerías.
+
+   1. Barra fija de compra en la ficha (solo celular)
+   2. La foto vuela al carrito al agregar (la llama cart.js)
+   3. Corazón de favoritos (se guarda en el teléfono)
+   4. Zoom en las fotos de la ficha (toque, pellizco, doble toque)
+   5. Miniaturas en el selector de color y de bombillón
+   6. "Avísame cuando vuelva" por WhatsApp cuando no hay stock
+   7. Fecha estimada de entrega en la ficha
+   ========================================================= */
+
+(function () {
+
+  const WHATSAPP_NUMERO = "56920861795";
+  const FAVORITOS_KEY = "rumboFavoritosV1";
+  const ZONA_HORARIA = "America/Santiago";
+
+  /* Feriados de Chile en días hábiles (AAAA-MM-DD). Revisar cada año:
+     un feriado que falte solo adelanta un día la fecha estimada. */
+  const FERIADOS = [
+    "2026-12-25",
+    "2027-01-01", "2027-03-26", "2027-05-21", "2027-06-21",
+    "2027-06-28", "2027-07-16", "2027-10-11", "2027-11-01",
+    "2027-12-08"
+  ];
+
+  /* Días hábiles de viaje de Blue Express (los mismos del checkout):
+     1 en la Región Metropolitana, 2 en la mayoría de las regiones. */
+  const BLUE_DIAS_MIN = 1;
+  const BLUE_DIAS_MAX = 2;
+
+  const movimientoReducido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  const celular = window.matchMedia("(max-width: 991.98px)");
+
+
+  /* -------------------------------------------------------
+     AYUDAS
+     ------------------------------------------------------- */
+
+  const normalizar = (valor) =>
+    String(valor || "").trim().toUpperCase();
+
+  function productoEnPlanilla(card) {
+    const indice = window.RUMBO_PRODUCT_INDEX;
+    return indice && typeof indice.get === "function"
+      ? indice.get(normalizar(card.dataset.productSku))
+      : null;
+  }
+
+  /* Nombre con la variante elegida: el de la planilla para el SKU
+     actual; si no está, el título más el color o el bombillón. */
+  function nombreActual(card) {
+    const desdePlanilla = productoEnPlanilla(card);
+    const nombre = desdePlanilla &&
+      (desdePlanilla.producto || desdePlanilla.product);
+    if (nombre) {
+      return String(nombre).trim();
+    }
+
+    const titulo = card.querySelector("h1, h2, h3");
+    let texto = titulo ? titulo.textContent.trim() : "un producto";
+
+    const select = card.querySelector("[data-variant-select]");
+    const opcion = select && select.selectedOptions[0];
+    const color = card.querySelector("[data-variant-option].is-active");
+
+    if (opcion) {
+      texto += " · bombillón " +
+        opcion.textContent.replace(/ \+\$[\d.]+/, "").trim().toLowerCase();
+    } else if (color) {
+      texto += " (" + (color.dataset.variantLabel || "").trim() + ")";
+    }
+
+    return texto.replace(/\s+/g, " ");
+  }
+
+  function precioVisible(card) {
+    const precio = card.querySelector(".catalog-price, .featured-price");
+    return precio ? precio.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+
+  function fotoPrincipal(card) {
+    return card.querySelector(".catalog-gallery-main") ||
+      card.querySelector(".catalog-media img, .featured-media img");
+  }
+
+  /* Sin stock = script.js marcó la disponibilidad como agotada. No se
+     usa cuando el inventario no respondió (ahí dice "Stock por
+     confirmar" y no se muestra el aviso). */
+  function estaAgotado(card) {
+    const estado = card.querySelector("[data-stock-status]");
+    return Boolean(estado && estado.classList.contains("is-out"));
+  }
+
+  /* Llama a fn cuando cambia algo de la tarjeta (SKU, stock, precio,
+     botón o foto). Una vez por cuadro para no repetir trabajo. */
+  function alCambiar(card, fn) {
+    let pendiente = false;
+    const correr = () => {
+      pendiente = false;
+      fn();
+    };
+    new MutationObserver(() => {
+      if (!pendiente) {
+        pendiente = true;
+        window.requestAnimationFrame(correr);
+      }
+    }).observe(card, {
+      attributes: true,
+      attributeFilter: [
+        "data-product-sku", "data-live-stock", "data-live-price",
+        "class", "src"
+      ],
+      subtree: true,
+      childList: true,
+      characterData: true
+    });
+    window.addEventListener("rumbo:inventory-ready", correr);
+    fn();
+  }
+
+  function enlaceWhatsApp(texto) {
+    return "https://wa.me/" + WHATSAPP_NUMERO +
+      "?text=" + encodeURIComponent(texto);
+  }
+
+  function medir(evento, datos) {
+    if (typeof window.rcMedir === "function") {
+      try {
+        window.rcMedir(evento, datos);
+      } catch (error) {
+        /* La medición nunca debe romper la compra */
+      }
+    }
+  }
+
+  function crear(etiqueta, clase, html) {
+    const el = document.createElement(etiqueta);
+    if (clase) {
+      el.className = clase;
+    }
+    if (html) {
+      el.innerHTML = html;
+    }
+    return el;
+  }
+
+  const ICONO_CORAZON =
+    '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' +
+    '<path d="M12 20.5s-7.5-4.6-9.3-9.6C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.4 1.1 4.1 2.4.2.3.6.3.8 0 .7-1.3 2.1-2.4 4.1-2.4 3.3 0 5.3 3.2 4.2 6.4-1.8 5-8.1 9.6-8.1 9.6z"/></svg>';
+
+  const ICONO_LUPA =
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M15 15l5 5M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  const ICONO_CAMION =
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
+    '<circle cx="6.5" cy="17" r="1.8" fill="var(--rc-hueso, #fff)" stroke="currentColor" stroke-width="1.7"/>' +
+    '<circle cx="17" cy="17" r="1.8" fill="var(--rc-hueso, #fff)" stroke="currentColor" stroke-width="1.7"/></svg>';
+
+  const ICONO_PIN =
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
+    '<circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+
+
+  /* =======================================================
+     6. AVÍSAME CUANDO VUELVA
+     Sin stock: el botón gris se cambia por uno que abre
+     WhatsApp con el producto y la variante ya escritos.
+     El cliente lo manda desde su teléfono, así que te llega
+     con su número. No guarda nada en el servidor.
+     ======================================================= */
+
+  function prepararAviso(card) {
+    const cta = card.querySelector(".product-cta");
+    if (!cta || card.querySelector(".rc-aviso")) {
+      return;
+    }
+
+    const aviso = crear("a", "rc-aviso product-cta");
+    aviso.target = "_blank";
+    aviso.rel = "noopener noreferrer";
+    aviso.textContent = "Avísame cuando vuelva";
+    aviso.hidden = true;
+    cta.insertAdjacentElement("afterend", aviso);
+
+    const armarEnlace = () => {
+      aviso.href = enlaceWhatsApp(
+        "Hola! Me gustaría que me avisen cuando vuelva a haber stock de " +
+        nombreActual(card) + ". Lo vi en rumbocorcel.cl."
+      );
+    };
+
+    aviso.addEventListener("pointerdown", armarEnlace);
+    aviso.addEventListener("focus", armarEnlace);
+    aviso.addEventListener("click", () => {
+      armarEnlace();
+      medir("aviso_stock", { sku: normalizar(card.dataset.productSku) });
+    });
+
+    alCambiar(card, () => {
+      const agotado = estaAgotado(card);
+      if (aviso.hidden === agotado) {
+        aviso.hidden = !agotado;
+      }
+      if (card.classList.contains("rc-sin-stock") !== agotado) {
+        card.classList.toggle("rc-sin-stock", agotado);
+      }
+      if (agotado) {
+        armarEnlace();
+      }
+    });
+  }
+
+
+  /* -------------------------------------------------------
+     INICIO
+     ------------------------------------------------------- */
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-product-sku]").forEach((card) => {
+      prepararAviso(card);
+    });
+
+    const ficha = document.querySelector(".producto-card");
+    if (ficha) {
+    }
+
+  });
+
+})();

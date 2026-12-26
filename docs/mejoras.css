@@ -1,0 +1,38 @@
+/* =========================================================
+   MEJORAS DE COMPRA (dic-2026) · estilos de mejoras.js
+   Usa los colores y tipografías de la marca (variables --rc-*).
+   ========================================================= */
+
+
+/* ---------- Aviso de stock ---------- */
+
+/* Sin stock: el botón gris se reemplaza por "Avísame cuando vuelva" */
+.rc-sin-stock .product-cta.is-disabled {
+  display: none !important;
+}
+
+.product-cta.rc-aviso {
+  color: var(--rc-bosque);
+  background-color: var(--rc-hueso);
+  border: 1px solid var(--rc-bosque);
+}
+
+.product-cta.rc-aviso:hover,
+.product-cta.rc-aviso:focus-visible {
+  color: var(--rc-hueso);
+  background-color: var(--rc-bosque);
+  border-color: var(--rc-bosque);
+}
+
+.product-cta.rc-aviso[hidden] {
+  display: none !important;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-favorito.is-latido,
+  .rc-carrito-salta,
+  .rc-barra-compra {
+    animation: none;
+  }
+}
