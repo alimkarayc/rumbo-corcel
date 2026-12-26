@@ -446,26 +446,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="promo-navidad" data-promo-navidad="" data-hasta="2026-12-22T23:59:59-03:00" role="note">
-  <p>
-    <strong>🎄 Navidad con Rumbo:</strong>
-    desde $30.000 va envuelto para regalo 🎁, con etiqueta para tu dedicatoria y delivery gratis en Rancagua.
-    <span class="promo-plazos">Para que llegue antes de Navidad: <span data-plazo-hasta="2026-12-17T23:59:59-03:00">regiones hasta el 17-dic, </span>Rancagua hasta el 22-dic.</span>
-  </p>
-</div>
-<script>
-  (function () {
-    var el = document.querySelector("[data-promo-navidad]");
-    if (el && Date.now() > new Date(el.dataset.hasta).getTime()) {
-      el.hidden = true;
-    }
-    document.querySelectorAll("[data-plazo-hasta]").forEach(function (span) {
-      if (Date.now() > new Date(span.dataset.plazoHasta).getTime()) {
-        span.hidden = true;
-      }
-    });
-  })();
-</script>
 
 <section class="h-hero" id="inicio" aria-labelledby="h-hero-titulo">
   <div class="container h-hero-grid">
@@ -477,10 +457,6 @@ ul.task-list li input[type="checkbox"] {
         <a href="#productos" class="h-boton h-boton-borde">Ver los más elegidos</a>
         <a href="https://wa.me/message/5PEO6Z2GUZLNP1" class="h-link" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
       </div>
-      <a class="h-navidad-aviso" href="#regalos" data-hasta="2026-12-22T23:59:59-03:00">
-        <img src="images/navidad/KIT-001.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
-        <span><strong>🎁 Kits para regalar esta Navidad</strong> Envueltos, con etiqueta para tu dedicatoria. Míralos aquí</span>
-      </a>
     </div>
 
     <div class="h-oferta" aria-labelledby="estrella-titulo" data-rc-estrella="" data-skus="MATE-008_CAF" data-etiquetas="{&quot;MATE-008_CAF&quot;:&quot;Café&quot;}">
@@ -514,168 +490,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </section>
 
-<section class="navidad-seccion" id="regalos" data-hasta="2026-12-22T23:59:59-03:00" aria-labelledby="regalos-titulo">
-  <div class="navidad-adornos" aria-hidden="true">
-    <span class="nv-rama"></span>
-    <span class="nv-bola nv-b1"></span><span class="nv-bola nv-b2"></span><span class="nv-bola nv-b3"></span><span class="nv-bola nv-b4"></span><span class="nv-bola nv-b5"></span>
-    <span class="nv-estrella nv-e1"></span><span class="nv-estrella nv-e2"></span><span class="nv-estrella nv-e3"></span>
-  </div>
-  <div class="container navidad-in">
-
-    <div class="navidad-cabecera">
-      <h2 id="regalos-titulo">Esta Navidad<br> regala Rumbo <span class="navidad-emoji" aria-hidden="true">🎁</span></h2>
-      <div class="navidad-promo">
-        <p class="navidad-lead">En compras desde $30.000:</p>
-        <ul class="navidad-lista">
-          <li><span aria-hidden="true">🎀</span> Envuelto para regalo</li>
-          <li><span aria-hidden="true">✍️</span> Etiqueta para tu dedicatoria</li>
-          <li><span aria-hidden="true">🛵</span> Delivery gratis en Rancagua</li>
-          <li><span aria-hidden="true">📦</span> Envíos a todo Chile (por pagar)</li>
-        </ul>
-        <p class="navidad-cuenta" data-cuenta="" hidden=""></p>
-        <p class="navidad-plazo">Hasta el 22 de diciembre.<span data-plazo-hasta="2026-12-17T23:59:59-03:00"> Para regiones, pedidos hasta el 17.</span></p>
-      </div>
-    </div>
-
-    <div class="navidad-grid">
-      <article class="catalog-card navidad-card" data-product-sku="KIT-001">
-        <div class="catalog-media"><a class="producto-foto-enlace" href="producto-kit-001.html" tabindex="-1" aria-hidden="true"><img src="images/navidad/KIT-001.webp" alt="Kit El Primer Rumbo: mate camionero, bombilla y yerba Baldo entre luces de Navidad" width="900" height="900" loading="lazy"></a></div>
-        <div class="catalog-body">
-          <span class="navidad-etiqueta" data-oferta="" hidden="">Precio Navidad</span>
-          <h3><a class="producto-enlace" href="producto-kit-001.html">El Primer Rumbo</a></h3>
-          <p>Camionero + bombilla + yerba 1 kg.</p>
-          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
-          <div class="navidad-precio"><strong class="catalog-price">$37.990</strong> <s class="navidad-antes" data-oferta="" data-antes="37990" hidden=""></s></div>
-          <a class="navidad-ver" href="catalogo.html#producto-KIT-001">Ver en el catálogo</a>
-        </div>
-      </article>
-
-      <article class="catalog-card navidad-card" data-product-sku="KIT-002">
-        <div class="catalog-media"><a class="producto-foto-enlace" href="producto-kit-002.html" tabindex="-1" aria-hidden="true"><img src="images/navidad/KIT-002.webp" alt="Kit El Virola: mate imperial, bombilla y yerba Baldo entre luces de Navidad" width="900" height="900" loading="lazy"></a></div>
-        <div class="catalog-body">
-          <span class="navidad-etiqueta" data-oferta="" hidden="">Precio Navidad</span>
-          <h3><a class="producto-enlace" href="producto-kit-002.html">El Virola</a></h3>
-          <p>Imperial deluxe + bombilla + yerba 1 kg.</p>
-          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
-          <div class="navidad-precio"><strong class="catalog-price">$51.990</strong> <s class="navidad-antes" data-oferta="" data-antes="51990" hidden=""></s></div>
-          <a class="navidad-ver" href="catalogo.html#producto-KIT-002">Ver en el catálogo</a>
-        </div>
-      </article>
-
-      <article class="catalog-card navidad-card" data-product-sku="KIT-003-REC">
-        <div class="catalog-media"><a class="producto-foto-enlace" href="producto-kit-003.html" tabindex="-1" aria-hidden="true"><img src="images/navidad/KIT-003.webp" alt="Kit El Compañero: mate imperial, bombillón de alpaca y yerba Baldo entre luces de Navidad" width="900" height="900" loading="lazy"></a></div>
-        <div class="catalog-body">
-          <span class="navidad-etiqueta" data-oferta="" hidden="">Precio Navidad</span>
-          <h3><a class="producto-enlace" href="producto-kit-003.html">El Compañero</a></h3>
-          <p>Imperial deluxe + bombillón de alpaca + yerba.</p>
-          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
-          <div class="navidad-precio"><strong class="catalog-price">$74.990</strong> <s class="navidad-antes" data-oferta="" data-antes="74990" hidden=""></s></div>
-          <a class="navidad-ver" href="catalogo.html#producto-KIT-003-REC">Ver en el catálogo</a>
-        </div>
-      </article>
-
-      <article class="catalog-card navidad-card" data-product-sku="KIT-012-REC">
-        <div class="catalog-media"><a class="producto-foto-enlace" href="producto-kit-012.html" tabindex="-1" aria-hidden="true"><img src="images/navidad/KIT-012.webp" alt="Dúo Premium: mate imperial deluxe con bombillón de alpaca entre luces de Navidad" width="900" height="900" loading="lazy"></a></div>
-        <div class="catalog-body">
-          <span class="navidad-etiqueta" data-oferta="" hidden="">Precio Navidad</span>
-          <h3><a class="producto-enlace" href="producto-kit-012.html">Dúo Premium</a></h3>
-          <p>Imperial deluxe + bombillón de alpaca.</p>
-          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
-          <div class="navidad-precio"><strong class="catalog-price">$63.990</strong> <s class="navidad-antes" data-oferta="" data-antes="63990" hidden=""></s></div>
-          <a class="navidad-ver" href="catalogo.html#producto-KIT-012-REC">Ver en el catálogo</a>
-        </div>
-      </article>
-
-      <article class="catalog-card navidad-card" data-product-sku="KIT-013-REC">
-        <div class="catalog-media"><a class="producto-foto-enlace" href="producto-kit-013.html" tabindex="-1" aria-hidden="true"><img src="images/navidad/KIT-013.webp" alt="Kit Borravino: mate imperial borravino con bombillón de alpaca entre luces de Navidad" width="900" height="900" loading="lazy"></a></div>
-        <div class="catalog-body">
-          <span class="navidad-etiqueta" data-oferta="" hidden="">Precio Navidad</span>
-          <h3><a class="producto-enlace" href="producto-kit-013.html">Kit Borravino</a></h3>
-          <p>Imperial borravino + bombillón de alpaca.</p>
-          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
-          <div class="navidad-precio"><strong class="catalog-price">$61.990</strong> <s class="navidad-antes" data-oferta="" data-antes="61990" hidden=""></s></div>
-          <a class="navidad-ver" href="catalogo.html#producto-KIT-013-REC">Ver en el catálogo</a>
-        </div>
-      </article>
-
-      <article class="catalog-card navidad-card" data-product-sku="KIT-014-REC">
-        <div class="catalog-media"><a class="producto-foto-enlace" href="producto-kit-014.html" tabindex="-1" aria-hidden="true"><img src="images/navidad/KIT-014.webp" alt="Kit Rojizo: mate imperial rojizo con bombillón de alpaca entre luces de Navidad" width="900" height="900" loading="lazy"></a></div>
-        <div class="catalog-body">
-          <span class="navidad-etiqueta" data-oferta="" hidden="">Precio Navidad</span>
-          <h3><a class="producto-enlace" href="producto-kit-014.html">Kit Rojizo</a></h3>
-          <p>Imperial rojizo + bombillón de alpaca.</p>
-          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
-          <div class="navidad-precio"><strong class="catalog-price">$65.990</strong> <s class="navidad-antes" data-oferta="" data-antes="65990" hidden=""></s></div>
-          <a class="navidad-ver" href="catalogo.html#producto-KIT-014-REC">Ver en el catálogo</a>
-        </div>
-      </article>
-
-      <article class="catalog-card navidad-card" data-product-sku="KIT-015-REC">
-        <div class="catalog-media"><a class="producto-foto-enlace" href="producto-kit-015.html" tabindex="-1" aria-hidden="true"><img src="images/navidad/KIT-015.webp" alt="Kit Croco: mate imperial croco negro con bombillón de alpaca entre luces de Navidad" width="900" height="900" loading="lazy"></a></div>
-        <div class="catalog-body">
-          <span class="navidad-etiqueta" data-oferta="" hidden="">Precio Navidad</span>
-          <h3><a class="producto-enlace" href="producto-kit-015.html">Kit Croco</a></h3>
-          <p>Imperial croco negro + bombillón de alpaca.</p>
-          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
-          <div class="navidad-precio"><strong class="catalog-price">$68.990</strong> <s class="navidad-antes" data-oferta="" data-antes="68990" hidden=""></s></div>
-          <a class="navidad-ver" href="catalogo.html#producto-KIT-015-REC">Ver en el catálogo</a>
-        </div>
-      </article>
-
-      <article class="catalog-card navidad-card" data-product-sku="KIT-016-REC">
-        <div class="catalog-media"><a class="producto-foto-enlace" href="producto-kit-016.html" tabindex="-1" aria-hidden="true"><img src="images/navidad/KIT-016.webp" alt="Kit Torpedo: mate torpedo cincelado negro con bombillón de alpaca entre luces de Navidad" width="900" height="900" loading="lazy"></a></div>
-        <div class="catalog-body">
-          <span class="navidad-etiqueta" data-oferta="" hidden="">Precio Navidad</span>
-          <h3><a class="producto-enlace" href="producto-kit-016.html">Kit Torpedo</a></h3>
-          <p>Torpedo negro + bombillón de alpaca.</p>
-          <p class="stock-status is-loading" data-stock-status="" aria-live="polite">Consultando stock…</p>
-          <div class="navidad-precio"><strong class="catalog-price">$67.990</strong> <s class="navidad-antes" data-oferta="" data-antes="67990" hidden=""></s></div>
-          <a class="navidad-ver" href="catalogo.html#producto-KIT-016-REC">Ver en el catálogo</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="navidad-pie">
-      <p>En los kits con bombillón de alpaca eliges el pico: recto o loro al mismo precio, curvo +$2.000. Hay una sola pieza de cada mate.</p>
-      <a href="catalogo.html#productos-catalogo" class="navidad-todos">Ver todos los kits</a>
-    </div>
-
-  </div>
-</section>
-<script>
-  (function () {
-    var el = document.getElementById("regalos");
-    var aviso = document.querySelector(".h-navidad-aviso");
-    if (el && Date.now() > new Date(el.dataset.hasta).getTime()) {
-      el.remove();
-      if (aviso) aviso.remove();
-      return;
-    }
-    /* Cuenta regresiva real: primero el plazo de regiones (17-dic), después el de Rancagua (22-dic) */
-    var cuenta = document.querySelector("[data-cuenta]");
-    if (cuenta) {
-      var plazos = [
-        ["regiones", new Date("2026-12-17T23:59:59-03:00").getTime()],
-        ["Rancagua", new Date("2026-12-22T23:59:59-03:00").getTime()]
-      ];
-      var ahora = Date.now();
-      for (var i = 0; i < plazos.length; i++) {
-        if (ahora <= plazos[i][1]) {
-          var dias = Math.ceil((plazos[i][1] - ahora) / 864e5);
-          var cuando = dias <= 1 ? "Hoy es el último día" : "Quedan " + dias + " días";
-          cuenta.textContent = "⏳ " + cuando + " para pedidos a " + plazos[i][0];
-          cuenta.hidden = false;
-          break;
-        }
-      }
-    }
-    document.querySelectorAll("#regalos [data-plazo-hasta]").forEach(function (span) {
-      if (Date.now() > new Date(span.dataset.plazoHasta).getTime()) {
-        span.hidden = true;
-      }
-    });
-  })();
-</script>
 
 
 <section class="h-foto" aria-labelledby="h-envios-titulo">
@@ -1253,36 +1067,15 @@ ul.task-list li input[type="checkbox"] {
 
 <script>
   /* Temporadas del sitio. Para una fecha nueva: agrega una fila aquí y un bloque
-     "html.<clase>" en styles.css. La clase se prende sola entre "desde" y "hasta". */
+     "html.<clase>" en styles.css. La clase se prende sola entre "desde" y "hasta".
+     Ejemplo: { clase: "fiestas-patrias", desde: "2027-09-10T00:00:00-03:00", hasta: "2027-09-19T23:59:59-03:00" }
+     Sin temporadas activas, el sitio se ve normal. */
   (function () {
-    var TEMPORADAS = [
-      { clase: "navidad", desde: "2026-12-01T00:00:00-03:00", hasta: "2026-12-26T23:59:59-03:00", nieve: true }
-    ];
+    var TEMPORADAS = [];
     var ahora = Date.now();
-    var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     TEMPORADAS.forEach(function (t) {
       if (ahora < new Date(t.desde).getTime() || ahora > new Date(t.hasta).getTime()) return;
       document.documentElement.classList.add(t.clase);
-      /* Nieve suave: pocos copos de bronce (menos en celular), nunca con movimiento reducido */
-      if (t.nieve && !sinMovimiento) {
-        document.addEventListener("DOMContentLoaded", function () {
-          var cuantos = window.matchMedia("(max-width: 600px)").matches ? 6 : 9;
-          var capa = document.createElement("div");
-          capa.className = "nv-nieve";
-          capa.setAttribute("aria-hidden", "true");
-          for (var i = 0; i < cuantos; i++) {
-            var c = document.createElement("span");
-            c.className = "nv-copo";
-            c.style.setProperty("--x", ((i * 11.3 + 5) % 100).toFixed(1) + "%");
-            c.style.setProperty("--s", (14 + (i * 5) % 12) + "px");
-            c.style.setProperty("--d", (18 + (i * 3) % 12) + "s");
-            c.style.setProperty("--r", "-" + ((i * 3.1) % 20).toFixed(1) + "s");
-            c.style.setProperty("--dx", (((i % 3) - 1) * 60) + "px");
-            capa.appendChild(c);
-          }
-          document.body.appendChild(capa);
-        });
-      }
     });
   })();
 </script>
@@ -1290,13 +1083,13 @@ ul.task-list li input[type="checkbox"] {
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer="">
 </script>
 
-<script src="script.js?v=20261224-002" defer="">
+<script src="script.js?v=20261226-001" defer="">
 </script>
 
-<script src="cart.js?v=20261224-002" defer="">
+<script src="cart.js?v=20261226-001" defer="">
 </script>
 
-<script src="checkout.js?v=20261224-002" defer="">
+<script src="checkout.js?v=20261226-001" defer="">
 </script>
 
 <script src="busqueda-productos.js?v=20261206-030" defer="">

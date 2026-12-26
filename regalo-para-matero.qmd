@@ -21,10 +21,6 @@ title-block-banner: false
 
     <p class="art-respuesta"><strong>La respuesta corta:</strong> si no conoces bien sus gustos, regala un <strong>kit</strong>. Trae el mate, la bombilla y la yerba, todo pensado para que combine, y la persona lo puede usar el mismo día que lo recibe (si el mate es de calabaza o algarrobo, después del curado).</p>
 
-    <div class="art-aviso" data-hasta="2026-12-22T23:59:59-03:00">
-      <strong>Navidad con Rumbo:</strong> en compras desde $30.000 va envuelto para regalo, con etiqueta para tu dedicatoria y delivery gratis en Rancagua. Para que llegue antes de Navidad, pide hasta el 17-dic si es para regiones y hasta el 22-dic en Rancagua.
-    </div>
-
     <h2>Hasta $40.000</h2>
     <div class="art-productos">
       <a class="art-producto" href="catalogo.html#regalos-presupuesto">
@@ -101,12 +97,6 @@ title-block-banner: false
 
   </article>
 </div>
-
-<script>
-  document.querySelectorAll("[data-hasta]").forEach(function (el) {
-    if (Date.now() > new Date(el.dataset.hasta).getTime()) { el.hidden = true; }
-  });
-</script>
 
 <script type="application/ld+json">
 {

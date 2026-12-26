@@ -3163,30 +3163,6 @@ body.cart-is-open > .cart-overlay {
 
 
 
-/* Banner Navidad con Rumbo (vigente hasta el 22-dic-2026) */
-.promo-navidad {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  border-bottom: 1px solid rgb(var(--rc-bronce-rgb) / 0.35);
-  background: var(--rc-bosque);
-  color: var(--rc-crema);
-  text-align: center;
-  padding: 0.6rem 1rem;
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.promo-navidad p {
-  margin: 0;
-  color: inherit;
-}
-
-.promo-navidad[hidden] {
-  display: none;
-}
-
-
 /* =========================================================
    CAPA DE MARCA "CUERO Y BOSQUE" (29-nov-2026)
    Tipografías del manual, paleta oficial y ajustes de celular.
@@ -3713,98 +3689,6 @@ blockquote,
   overflow: visible;
 }
 
-/* =========================================================
-   REGALOS DE NAVIDAD (se quita solo después del 22-dic-2026)
-   ========================================================= */
-
-.regalos-navidad {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: clamp(4rem, 8vw, 6rem) 1.5rem;
-  text-align: center;
-  background-color: var(--forest-dark);
-  border-top: 1px solid rgb(var(--rc-bronce-rgb) / 0.25);
-}
-
-.regalos-navidad h2 {
-  margin: 0 0 1rem;
-  color: var(--cream);
-  font-size: clamp(2.1rem, 4.5vw, 3rem);
-}
-
-.regalos-navidad .section-introduction {
-  max-width: 640px;
-  margin: 0 auto 2.5rem;
-  color: rgb(var(--rc-crema-rgb) / 0.8);
-}
-
-.regalos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  max-width: 1080px;
-  margin: 0 auto 2.25rem;
-  text-align: left;
-}
-
-.regalo-card h3 {
-  margin: 0.2rem 0 0.5rem;
-  color: var(--forest-dark);
-  font-size: 1.5rem;
-  line-height: 1.15;
-}
-
-.regalo-card .catalog-media {
-  aspect-ratio: 1 / 1;
-}
-
-.regalos-mas {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 760px) {
-  .regalos-navidad {
-    padding-inline: 0;
-  }
-
-  .regalos-navidad h2,
-  .regalos-navidad .section-eyebrow,
-  .regalos-navidad .section-introduction {
-    padding-inline: 1.5rem;
-  }
-
-  /* En el celular, los kits se deslizan de lado */
-  .regalos-grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 74%;
-    overflow-x: auto;
-    padding: 0.5rem 1.5rem 1rem;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .regalos-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .regalo-card {
-    scroll-snap-align: center;
-  }
-
-  .regalo-card h3 {
-    font-size: 1.3rem;
-  }
-
-  .regalo-card .catalog-body p:not(.stock-status) {
-    display: block;
-    -webkit-line-clamp: unset;
-  }
-}
-
 /* Selector de bombillón en tarjetas angostas del celular */
 @media (max-width: 620px) {
   .catalog-card .variant-options {
@@ -3825,18 +3709,9 @@ blockquote,
 
 /* =========================================================
    MEJORAS DE DICIEMBRE 2026
-   Plazos de Navidad, regalos por presupuesto, WhatsApp por
-   producto y página "Tu primer mate".
+   Regalos por presupuesto, WhatsApp por producto y
+   página "Tu primer mate".
    ========================================================= */
-
-.promo-plazos {
-  display: inline-block;
-  color: var(--rc-bronce-palido);
-}
-
-.promo-plazos [hidden] {
-  display: none;
-}
 
 /* Regalos por presupuesto */
 .catalog-budget {
@@ -4098,18 +3973,6 @@ blockquote,
   background: var(--rc-hueso);
   color: var(--rc-bosque);
   font-size: 1.02rem;
-}
-
-.art-aviso {
-  margin: 0 0 1.8rem;
-  padding: 1rem 1.2rem;
-  border-radius: 12px;
-  background: var(--rc-bosque);
-  color: var(--rc-crema);
-}
-
-.art-aviso[hidden] {
-  display: none;
 }
 
 .art-tabla {
@@ -4602,7 +4465,6 @@ li {
   --rc-titulo-bloque: clamp(1.6rem, 2.4vw, 2rem);
 }
 
-.regalos-navidad h2,
 .featured-section h2,
 .como-comprar h2,
 .compra-confianza:not(.compra-confianza-compacta) h2.confianza-titulo {
@@ -4621,7 +4483,6 @@ li {
   line-height: 1.15;
 }
 
-.regalos-navidad h2,
 .featured-section h2,
 .como-comprar h2 {
   padding-bottom: 0;
@@ -4646,7 +4507,6 @@ li {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .regalos-navidad .section-container,
     .compra-confianza .confianza-lista,
     .featured-section .section-container,
     .como-comprar .section-container,
@@ -6943,130 +6803,6 @@ body.nav-fixed {
   .tpm-palabras {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-
-/* =========================================================
-   AMBIENTE DE NAVIDAD (11-dic-2026)
-   Lo prende includes/after-body.html con la clase html.navidad,
-   solo hasta el 26-dic-2026. Luces cálidas del bronce de marca:
-   nada de rojo ni nieve, y solo se anima la opacidad.
-   ========================================================= */
-
-html.navidad #quarto-header::before,
-html.navidad #quarto-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 22px;
-  pointer-events: none;
-  z-index: 3;
-  background-repeat: repeat-x;
-  background-size: 240px 26px;
-}
-
-/* Cable fino con las luces del primer turno */
-html.navidad #quarto-header::before {
-  background-image:
-    linear-gradient(rgb(var(--rc-bronce-rgb) / 0.5), rgb(var(--rc-bronce-rgb) / 0.5)),
-    radial-gradient(circle at 30px 13px, rgb(var(--rc-bronce-claro-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.28) 4px, transparent 11px),
-    radial-gradient(circle at 150px 11px, rgb(var(--rc-crema-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.26) 4px, transparent 10px);
-  background-position: 0 0, 0 0, 0 0;
-  background-size: 240px 1px, 240px 26px, 240px 26px;
-  animation: rc-luces 5s ease-in-out infinite alternate;
-}
-
-/* Segundo turno, a contrafase */
-html.navidad #quarto-header::after {
-  background-image:
-    radial-gradient(circle at 90px 14px, rgb(var(--rc-bronce-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-rgb) / 0.3) 4px, transparent 11px),
-    radial-gradient(circle at 210px 12px, rgb(var(--rc-bronce-claro-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.26) 4px, transparent 10px);
-  animation: rc-luces 5s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes rc-luces {
-  from { opacity: 0.45; }
-  to { opacity: 1; }
-}
-
-/* Banner de la promo: deja sitio a las luces y suma dos brillos a los lados */
-html.navidad .promo-navidad {
-  position: relative;
-  padding-top: 1.35rem;
-  background-image:
-    radial-gradient(circle at 4% 50%, rgb(var(--rc-bronce-claro-rgb) / 0.32) 0 5px, transparent 44px),
-    radial-gradient(circle at 96% 50%, rgb(var(--rc-bronce-claro-rgb) / 0.32) 0 5px, transparent 44px);
-}
-
-/* Pie de página: borde con brillo cálido */
-html.navidad .nav-footer {
-  box-shadow: 0 -1px 0 rgb(var(--rc-bronce-rgb) / 0.55), 0 -22px 34px -26px rgb(var(--rc-bronce-claro-rgb) / 0.5);
-}
-
-html.navidad ::selection {
-  background: rgb(var(--rc-bronce-claro-rgb) / 0.4);
-}
-
-@media (max-width: 575.98px) {
-  html.navidad #quarto-header::before,
-  html.navidad #quarto-header::after {
-    background-size: 180px 26px;
-  }
-  html.navidad #quarto-header::before {
-    background-size: 180px 1px, 180px 26px, 180px 26px;
-    background-image:
-      linear-gradient(rgb(var(--rc-bronce-rgb) / 0.5), rgb(var(--rc-bronce-rgb) / 0.5)),
-      radial-gradient(circle at 24px 13px, rgb(var(--rc-bronce-claro-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.28) 4px, transparent 11px),
-      radial-gradient(circle at 112px 11px, rgb(var(--rc-crema-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.26) 4px, transparent 10px);
-  }
-  html.navidad #quarto-header::after {
-    background-image:
-      radial-gradient(circle at 68px 14px, rgb(var(--rc-bronce-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-rgb) / 0.3) 4px, transparent 11px),
-      radial-gradient(circle at 158px 12px, rgb(var(--rc-bronce-claro-rgb) / 0.95) 0 3px, rgb(var(--rc-bronce-claro-rgb) / 0.26) 4px, transparent 10px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.navidad #quarto-header::before,
-  html.navidad #quarto-header::after {
-    animation: none;
-    opacity: 0.85;
-  }
-}
-
-
-/* ---- Navidad: nieve suave (copos de bronce), banner con adornos y saludo en el pie ---- */
-.nv-nieve { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
-.nv-copo {
-  position: absolute; top: -40px; left: var(--x); width: var(--s); aspect-ratio: 1;
-  background: url("images/navidad/copo.svg") center / contain no-repeat; opacity: 0.35;
-  animation: nv-cae var(--d) linear var(--r) infinite;
-}
-@keyframes nv-cae {
-  from { transform: translate3d(0, 0, 0) rotate(0deg); }
-  to { transform: translate3d(var(--dx), calc(100vh + 80px), 0) rotate(240deg); }
-}
-@media (prefers-reduced-motion: reduce) { .nv-nieve { display: none; } }
-
-html.navidad .promo-navidad::before,
-html.navidad .promo-navidad::after {
-  content: ""; position: absolute; top: 50%; width: 26px; aspect-ratio: 1; translate: 0 -50%;
-  background: url("images/navidad/estrella.svg") center / contain no-repeat;
-}
-html.navidad .promo-navidad::before, html.navidad .promo-navidad::after { animation: rc-brillo-estrella 3.2s ease-in-out infinite; }
-html.navidad .promo-navidad::after { animation-delay: -1.6s; }
-@keyframes rc-brillo-estrella { 0%, 100% { opacity: 0.55; transform: scale(0.75) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(30deg); } }
-@media (prefers-reduced-motion: reduce) { html.navidad .promo-navidad::before, html.navidad .promo-navidad::after { animation: none; } }
-html.navidad .promo-navidad::before { left: clamp(10px, 2vw, 32px); }
-html.navidad .promo-navidad::after { right: clamp(10px, 2vw, 32px); }
-@media (max-width: 575.98px) { html.navidad .promo-navidad::before, html.navidad .promo-navidad::after { display: none; } }
-
-html.navidad .nav-footer { flex-wrap: wrap; }
-html.navidad .nav-footer::before {
-  content: "🎄 Felices fiestas desde Rumbo 🎁";
-  flex: 0 0 100%; text-align: center; padding: 0.4rem 1rem 0.8rem; font-size: 0.95rem; color: #F2E8D9;
 }
 
 
