@@ -862,9 +862,22 @@ if (
 
     // El Apps Script guarda la dirección tal cual: el tramo y el valor del
     // delivery van al final para que queden a la vista en la planilla.
-    const direccionPedido = esDelivery
+    let direccionPedido = esDelivery
       ? `${direccion} · DELIVERY tramo ${tramoId} (${deliveryInfo.label}): ${deliveryInfo.texto}`
       : direccion;
+
+    // Envío gratis y regalo (promos.js). Van anotados al final de la
+    // dirección, como el tramo del delivery, para verlos en la planilla
+    // y en el aviso. El regalo no va como producto: se cobraría.
+    const promo = promoDelPedido(tipoEntrega, region);
+
+    if (promo.envioGratis) {
+      direccionPedido += " · ENVÍO GRATIS: el envío Blue lo paga Rumbo Corcel";
+    }
+
+    if (promo.regalo) {
+      direccionPedido += ` · REGALO: 1 ${promo.regalo.toLowerCase()} (BOMB-001), descontar del stock`;
+    }
 
     pendingDeliveryData = {
       tipoEntrega,
@@ -888,7 +901,9 @@ if (
         ? "$0"
         : esDelivery
           ? `${deliveryInfo.texto} (tramo ${tramoId}: ${deliveryInfo.label}); se confirma por WhatsApp`
-          : cotizacionPorPagar(region),
+          : promo.envioGratis
+            ? `ENVÍO GRATIS: lo paga Rumbo Corcel; referencial ${formatMoney(promo.envioGratisValor)} domicilio (Blue)`
+            : cotizacionPorPagar(region),
       plazoEnvio: esRetiro
         ? "Retiro coordinado"
         : esDelivery
@@ -912,6 +927,10 @@ if (
     // columnas propias (ver propuesta en el PR).
     if (destinatarioBlue) {
       pendingDeliveryData.destinatario = destinatarioBlue.datos;
+    }
+
+    if (promo.envioGratis || promo.regalo) {
+      pendingDeliveryData.rcPromo = promo;
     }
 
     const payload = {
@@ -1172,6 +1191,11 @@ function handleAppsScriptMessage(event) {
       null,
     savedAt: new Date().toISOString()
   };
+
+  /* Envío gratis y regalo, para mostrarlos en la pantalla de transferencia
+     aunque el Apps Script no los devuelva. */
+  reservation.rcPromo =
+    (pendingDeliveryData && pendingDeliveryData.rcPromo) || null;
 
   pendingDeliveryData = null;
 
@@ -1516,9 +1540,9 @@ function handleAppsScriptMessage(event) {
           </label>
 
           <div class="shipping-note">
-            <strong>Envío por pagar vía Blue Express</strong>
+            <strong data-shipping-note-title>Envío por pagar vía Blue Express</strong>
 
-            <p>
+            <p data-shipping-note-text>
               El total de la transferencia corresponde solo a los
               productos. El envío se paga al transportista al recibir.
             </p>
@@ -1727,7 +1751,10 @@ function handleAppsScriptMessage(event) {
     const texto = [
       "Hola Rumbo Corcel, no pude terminar la compra en la web. Quiero:",
       ...lineas,
-      `Total productos: ${formatMoney(getCartSubtotal())}`
+      `Total productos: ${formatMoney(getCartSubtotal())}`,
+      ...(window.RC_PROMOS
+        ? window.RC_PROMOS.lineasWhatsApp(getCartSubtotal(), loadCart())
+        : [])
     ].join("\n");
 
     return `https://wa.me/56920861795?text=${encodeURIComponent(texto)}`;
@@ -2010,8 +2037,32 @@ function handleAppsScriptMessage(event) {
     const costDetail =
       form.querySelector("[data-shipping-cost-detail]");
 
+    const noteTitle =
+      form.querySelector("[data-shipping-note-title]");
+
+    const noteText =
+      form.querySelector("[data-shipping-note-text]");
+
     const updateShippingCost = (region) => {
       const tarifa = getBlueExpressShippingQuote(region);
+      const subtotal = getCartSubtotal();
+      const gratis = Boolean(
+        tarifa && envioGratisBlue(subtotal, tarifa.zona)
+      );
+
+      if (noteTitle) {
+        noteTitle.textContent = gratis
+          ? "Envío gratis vía Blue Express"
+          : "Envío por pagar vía Blue Express";
+      }
+
+      if (noteText) {
+        noteText.textContent = gratis
+          ? "Tu compra pasa el monto del envío gratis: el envío lo " +
+            "pagamos nosotros y transfieres solo los productos."
+          : "El total de la transferencia corresponde solo a los " +
+            "productos. El envío se paga al transportista al recibir.";
+      }
 
       [costLabel, costValue, costDetail].forEach((el) => {
         if (el) {
@@ -2023,17 +2074,45 @@ function handleAppsScriptMessage(event) {
         return;
       }
 
+      if (costLabel) {
+        costLabel.textContent = gratis
+          ? "Envío"
+          : "Envío referencial, por pagar";
+      }
+
+      if (gratis) {
+        if (costValue) {
+          costValue.textContent = "Gratis";
+        }
+
+        if (costDetail) {
+          costDetail.textContent =
+            "Lo pagamos nosotros a Blue Express.";
+        }
+
+        return;
+      }
+
       if (costValue) {
         costValue.textContent =
           `${formatMoney(tarifa.domicilio)} a domicilio`;
       }
 
       if (costDetail) {
+        const falta =
+          window.RC_PROMOS &&
+          window.RC_PROMOS.config.envioGratis.activo
+            ? window.RC_PROMOS.umbralEnvio(tarifa.zona) - subtotal
+            : 0;
+
         costDetail.textContent =
           `O ${formatMoney(tarifa.punto)} si lo retiras en un Punto Blue. ` +
           `Paquete de hasta 3 kg, según el cotizador de Blue Express ` +
           `del ${tarifa.cotizadoEl}. Lo pagas a Blue al recibir y el ` +
-          `valor final lo fija Blue.`;
+          `valor final lo fija Blue.` +
+          (falta > 0
+            ? ` Te faltan ${formatMoney(falta)} para envío gratis.`
+            : "");
       }
     };
 
@@ -2254,13 +2333,30 @@ function handleAppsScriptMessage(event) {
         form.querySelector('select[name="region"]')?.value
       );
 
-      entrega = tarifa
-        ? `Blue Express · por pagar · aprox. ${formatMoney(tarifa.domicilio)}`
-        : "Blue Express · por pagar";
+      const gratis = tarifa && envioGratisBlue(subtotal, tarifa.zona);
+
       totalLabel = "Total a transferir";
-      nota = tarifa
-        ? `El envío lo pagas a Blue Express al recibir tu paquete: aprox. ${formatMoney(tarifa.domicilio)} a domicilio o ${formatMoney(tarifa.punto)} en un Punto Blue.`
-        : "El envío lo pagas a Blue Express al recibir tu paquete.";
+
+      if (gratis) {
+        entrega = "Blue Express · envío gratis";
+        nota = "El envío por Blue Express corre por nuestra cuenta.";
+      } else {
+        entrega = tarifa
+          ? `Blue Express · por pagar · aprox. ${formatMoney(tarifa.domicilio)}`
+          : "Blue Express · por pagar";
+        nota = tarifa
+          ? `El envío lo pagas a Blue Express al recibir tu paquete: aprox. ${formatMoney(tarifa.domicilio)} a domicilio o ${formatMoney(tarifa.punto)} en un Punto Blue.` +
+            (window.RC_PROMOS && window.RC_PROMOS.config.envioGratis.activo
+              ? ` Envío gratis desde ${formatMoney(window.RC_PROMOS.umbralEnvio(tarifa.zona))}.`
+              : "")
+          : "El envío lo pagas a Blue Express al recibir tu paquete.";
+      }
+    }
+
+    if (window.RC_PROMOS && window.RC_PROMOS.ganaRegalo(subtotal, loadCart())) {
+      nota = [nota, "Incluye de regalo una bombilla de acero."]
+        .filter(Boolean)
+        .join(" ");
     }
 
     if (entregaEl) entregaEl.textContent = entrega;
@@ -2459,6 +2555,35 @@ function handleAppsScriptMessage(event) {
     };
   }
 
+  /* Envío gratis por Blue según promos.js (sin promos.js, nunca). */
+  function envioGratisBlue(subtotal, zona) {
+    return Boolean(
+      window.RC_PROMOS && window.RC_PROMOS.envioGratis(subtotal, zona)
+    );
+  }
+
+  function promoDelPedido(tipoEntrega, region) {
+    const subtotal = getCartSubtotal();
+    const tarifa = getBlueExpressShippingQuote(region);
+    const esBlue = tipoEntrega === "Envío por pagar";
+
+    const envioGratis = Boolean(
+      esBlue && tarifa && envioGratisBlue(subtotal, tarifa.zona)
+    );
+
+    const regalo =
+      window.RC_PROMOS &&
+      window.RC_PROMOS.ganaRegalo(subtotal, loadCart())
+        ? window.RC_PROMOS.config.regalo.nombre
+        : "";
+
+    return {
+      envioGratis,
+      envioGratisValor: envioGratis ? tarifa.domicilio : 0,
+      regalo
+    };
+  }
+
   function cotizacionPorPagar(region) {
     const tarifa = getBlueExpressShippingQuote(region);
 
@@ -2596,7 +2721,11 @@ function handleAppsScriptMessage(event) {
       return `
         <div class="delivery-summary">
           <strong>
-            Envío por pagar vía Blue Express
+            ${
+              reservation.rcPromo && reservation.rcPromo.envioGratis
+                ? "Envío gratis vía Blue Express"
+                : "Envío por pagar vía Blue Express"
+            }
           </strong>
 
           <p>
@@ -2617,7 +2746,11 @@ function handleAppsScriptMessage(event) {
 
           <small>
             Contado desde que Blue Express recibe el paquete.
-            El envío se paga al transportista al recibir.
+            ${
+              reservation.rcPromo && reservation.rcPromo.envioGratis
+                ? "El envío lo pagamos nosotros."
+                : "El envío se paga al transportista al recibir."
+            }
           </small>
         </div>
       `;
@@ -2661,6 +2794,12 @@ function handleAppsScriptMessage(event) {
       </div>
 
       ${deliverySummaryMarkup(reservation)}
+
+      ${
+        reservation.rcPromo && reservation.rcPromo.regalo
+          ? `<p class="rc-promo-nota">Va de regalo en tu pedido: 1 ${escapeHtml(reservation.rcPromo.regalo.toLowerCase())}.</p>`
+          : ""
+      }
 
       <div class="transfer-total">
         <span>

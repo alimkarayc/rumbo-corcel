@@ -197,7 +197,8 @@ document.addEventListener(
             <p class="cart-shipping-note">
               Retiro en Rancagua sin costo.
               Delivery en Rancagua desde $2.000.
-              Regiones: envío por pagar con Blue Express.
+              Regiones: envío por pagar con Blue Express,
+              gratis desde $60.000.
             </p>
             
             <div
@@ -1220,6 +1221,13 @@ function actualizarAvisoPersonalizacion_(
       }
 
       if (cart.length === 0) {
+        /* promos.js esconde las barras de envío gratis y de regalo. */
+        document.dispatchEvent(
+          new CustomEvent("rumbo:carrito-pintado", {
+            detail: { subtotal: 0, carrito: [] }
+          })
+        );
+
         content.innerHTML = `
           <div class="cart-empty">
 
@@ -1347,6 +1355,14 @@ ${renderPersonalizacion_(item)}
           `
         )
         .join("");
+
+      /* promos.js pinta las barras de envío gratis y de regalo, y la
+         línea del regalo (se borra al repintar, así que se vuelve a poner). */
+      document.dispatchEvent(
+        new CustomEvent("rumbo:carrito-pintado", {
+          detail: { subtotal, carrito: cart.slice() }
+        })
+      );
     }
 
 
@@ -1387,6 +1403,9 @@ ${renderPersonalizacion_(item)}
         ...productLines,
         "",
         `Subtotal: ${formatMoney(subtotal)}`,
+        ...(window.RC_PROMOS
+          ? window.RC_PROMOS.lineasWhatsApp(subtotal, cart)
+          : []),
         "Envío: por cotizar",
         "",
         "Nombre:",

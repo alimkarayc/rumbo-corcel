@@ -543,3 +543,84 @@ body:has(.rc-permiso) .rc-barra-compra {
     animation: none;
   }
 }
+
+
+/* ---------- Envío gratis y regalo (promos.js) ---------- */
+
+.rc-promos {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.rc-promos[hidden] {
+  display: none !important;
+}
+
+.rc-promo-texto {
+  margin: 0 0 0.35rem;
+  color: rgb(var(--rc-bosque-rgb) / 0.78);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.rc-promo-texto strong {
+  color: var(--rc-bosque);
+}
+
+.rc-promo-texto small {
+  display: block;
+  margin-top: 0.15rem;
+  color: rgb(var(--rc-bosque-rgb) / 0.58);
+  font-size: 0.68rem;
+}
+
+.rc-promo-pista {
+  height: 6px;
+  overflow: hidden;
+  background-color: rgb(var(--rc-bosque-rgb) / 0.1);
+  border-radius: 999px;
+}
+
+.rc-promo-relleno {
+  display: block;
+  height: 100%;
+  background-color: var(--rc-bronce);
+  border-radius: inherit;
+  transition: width 0.35s ease;
+}
+
+.rc-promo.is-listo .rc-promo-relleno {
+  background-color: var(--rc-pampa);
+}
+
+.rc-promo.is-listo .rc-promo-texto strong {
+  color: var(--rc-pampa);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-promo-relleno {
+    transition: none;
+  }
+}
+
+/* Línea del regalo en el carrito: sin botones, a $0 */
+.rc-regalo-item .cart-item-bottom > span {
+  color: rgb(var(--rc-bosque-rgb) / 0.62);
+  font-size: 0.74rem;
+}
+
+.rc-regalo-item small {
+  color: var(--rc-pampa);
+  font-weight: 700;
+}
+
+/* Pantalla de transferencia */
+.rc-promo-nota {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  color: var(--rc-bosque);
+  background-color: rgb(var(--rc-pampa-rgb) / 0.1);
+  border-radius: 0.35rem;
+  font-size: 0.8rem;
+}

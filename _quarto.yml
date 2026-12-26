@@ -18,6 +18,7 @@ resources:
   - cart.js
   - mejoras.js
   - mejoras.css
+  - promos.js
   - checkout.js
   - checkout.css
   - busqueda-productos.js
