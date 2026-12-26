@@ -29,6 +29,77 @@
 }
 
 
+/* ---------- Miniaturas en el selector ---------- */
+
+.variant-option.rc-variante-con-foto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  min-height: 44px;
+}
+
+.rc-variante-mini {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--rc-linea-crema);
+  background: var(--rc-crema);
+}
+
+.variant-option.is-active .rc-variante-mini {
+  border-color: var(--rc-bronce);
+}
+
+.rc-variante-fotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.rc-variante-fotos .variant-option {
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rc-variante-agotada {
+  opacity: 0.6;
+}
+
+.rc-variante-nota {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
+}
+
+.rc-variante-fotos .variant-option .rc-variante-nota {
+  margin-left: 0.15rem;
+}
+
+/* El menú original sigue en la página (lo leen el carrito y WhatsApp),
+   pero se reemplaza a la vista por los botones con foto */
+select.rc-select-oculto {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+
 /* ---------- Fecha estimada de entrega ---------- */
 
 .rc-entrega {

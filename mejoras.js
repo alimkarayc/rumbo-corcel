@@ -230,6 +230,135 @@
 
 
   /* =======================================================
+     5. MINIATURAS EN EL SELECTOR DE COLOR Y DE BOMBILLÓN
+     El cambio de foto, precio y stock lo sigue haciendo el
+     catálogo con el inventario en vivo: aquí solo se agrega
+     la foto chica y se marca la opción sin stock.
+     ======================================================= */
+
+  const FOTOS_BOMBILLON = [
+    [/recto/i, "images/productos/agosto/bombillones/recto (0).jpg"],
+    [/loro/i, "images/productos/agosto/bombillones/pico_loro (0).jpg"],
+    [/curv/i, "images/productos/agosto/bombillones/curva (0).jpg"]
+  ];
+
+  function marcarAgotada(boton, sku) {
+    const indice = window.RUMBO_PRODUCT_INDEX;
+    const producto = indice && indice.get(normalizar(sku));
+    const agotada = Boolean(producto) &&
+      !(Number(producto.disponible) > 0);
+    boton.classList.toggle("rc-variante-agotada", agotada);
+    let nota = boton.querySelector(".rc-variante-nota");
+    if (agotada && !nota) {
+      nota = crear("span", "rc-variante-nota");
+      nota.textContent = "Sin stock";
+      boton.appendChild(nota);
+    } else if (!agotada && nota) {
+      nota.remove();
+    }
+  }
+
+  function prepararMiniaturas(card) {
+    /* Botones de color (ej. Rojizo / Borravino) */
+    const opciones = [...card.querySelectorAll("[data-variant-option]")];
+    opciones.forEach((boton) => {
+      if (boton.querySelector(".rc-variante-mini")) {
+        return;
+      }
+      const sku = normalizar(boton.dataset.variantSku);
+      const miniatura = [...card.querySelectorAll("[data-gallery-image]")]
+        .find((thumb) => normalizar(thumb.dataset.variantSku) === sku);
+      if (!miniatura) {
+        return;
+      }
+      const img = crear("img", "rc-variante-mini");
+      img.src = miniatura.dataset.galleryImage;
+      img.alt = "";
+      img.width = 32;
+      img.height = 32;
+      img.loading = "lazy";
+      img.decoding = "async";
+      boton.prepend(img);
+      boton.classList.add("rc-variante-con-foto");
+    });
+
+    /* Menú de bombillón (kits): botones con foto que mueven el menú */
+    card.querySelectorAll("[data-variant-select]").forEach((select) => {
+      if (select.dataset.rcConFotos) {
+        return;
+      }
+      select.dataset.rcConFotos = "1";
+
+      const grupo = crear("div", "rc-variante-fotos");
+      grupo.setAttribute("role", "group");
+      const etiqueta = card.querySelector("label[for='" + select.id + "']");
+      grupo.setAttribute(
+        "aria-label",
+        etiqueta ? etiqueta.textContent.trim() : "Bombillón"
+      );
+
+      const botones = [...select.options].map((opcion) => {
+        const boton = crear("button", "variant-option rc-variante-con-foto");
+        boton.type = "button";
+        boton.dataset.rcSku = opcion.value;
+        const foto = FOTOS_BOMBILLON.find(([patron]) => patron.test(opcion.textContent));
+        if (foto) {
+          const img = crear("img", "rc-variante-mini");
+          img.src = foto[1];
+          img.alt = "";
+          img.width = 32;
+          img.height = 32;
+          img.loading = "lazy";
+          img.decoding = "async";
+          boton.appendChild(img);
+        }
+        const texto = crear("span", "rc-variante-texto");
+        texto.textContent = opcion.textContent.trim();
+        boton.appendChild(texto);
+        boton.addEventListener("click", () => {
+          if (select.value !== opcion.value) {
+            select.value = opcion.value;
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          sincronizar();
+        });
+        grupo.appendChild(boton);
+        return boton;
+      });
+
+      const sincronizar = () => {
+        botones.forEach((boton) => {
+          const activo = boton.dataset.rcSku === select.value;
+          boton.classList.toggle("is-active", activo);
+          boton.setAttribute("aria-pressed", activo ? "true" : "false");
+          marcarAgotada(boton, boton.dataset.rcSku);
+        });
+      };
+
+      select.insertAdjacentElement("afterend", grupo);
+      /* El menú sigue ahí (lo leen el carrito y WhatsApp), pero oculto */
+      select.classList.add("rc-select-oculto");
+      select.setAttribute("tabindex", "-1");
+      select.setAttribute("aria-hidden", "true");
+      if (etiqueta) {
+        etiqueta.removeAttribute("for");
+      }
+
+      select.addEventListener("change", sincronizar);
+      window.addEventListener("rumbo:inventory-ready", sincronizar);
+      sincronizar();
+    });
+
+    if (opciones.length) {
+      const marcar = () => opciones.forEach((boton) =>
+        marcarAgotada(boton, boton.dataset.variantSku));
+      window.addEventListener("rumbo:inventory-ready", marcar);
+      marcar();
+    }
+  }
+
+
+  /* =======================================================
      7. FECHA ESTIMADA DE ENTREGA (ficha)
      Despacho dentro de 24 h desde el pago (próximo día hábil)
      y Blue Express en 1 a 2 días hábiles (los mismos del
@@ -331,6 +460,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-product-sku]").forEach((card) => {
       prepararAviso(card);
+      prepararMiniaturas(card);
     });
 
     const ficha = document.querySelector(".producto-card");
