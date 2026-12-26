@@ -581,6 +581,32 @@ include-in-header:
 
 </section>
 
+<section class="h-opiniones" aria-labelledby="h-opiniones-titulo">
+  <div class="container h-opiniones-grid">
+    <div class="h-opiniones-cabeza">
+      <h2 id="h-opiniones-titulo">Lo que dicen nuestros clientes</h2>
+      <p>Mensajes reales que nos mandaron después de recibir su compra, compartidos con su permiso.</p>
+    </div>
+    <!-- OPINIONES: lista única de opiniones de la portada.
+         Para sumar una, copia un <li> entero y cambia la frase, el nombre de pila y el producto.
+         Solo opiniones reales y con permiso del cliente: sin estrellas, puntajes ni fechas inventadas. -->
+    <ul class="h-opiniones-lista">
+      <li>
+        <figure class="h-opinion">
+          <blockquote class="h-opinion-texto"><p>¡Me encantó!</p></blockquote>
+          <figcaption class="h-opinion-autor"><strong>Antonia</strong><span>Mate de cuero café</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="h-opinion">
+          <blockquote class="h-opinion-texto"><p>Todo bien, ya tuvo su primer viaje.</p></blockquote>
+          <figcaption class="h-opinion-autor"><strong>Hans</strong><span>Matera</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <section class="h-novedades" aria-labelledby="h-novedades-titulo">
   <div class="container h-novedades-grid">
     <div class="h-cabeza">
