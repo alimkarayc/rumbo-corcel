@@ -978,6 +978,93 @@
   }
 
 
+  /* =======================================================
+     2. VUELA AL CARRITO
+     cart.js la llama al agregar un producto; abre el carrito
+     cuando la foto llega al ícono. Sin animaciones si el
+     teléfono las tiene desactivadas.
+     ======================================================= */
+
+  function iconoCarritoVisible() {
+    return [...document.querySelectorAll("[data-cart-open]")]
+      .find((boton) => {
+        const r = boton.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+      });
+  }
+
+  window.rcVolarAlCarrito = function (card, listo) {
+    let terminado = false;
+    const terminar = () => {
+      if (!terminado) {
+        terminado = true;
+        listo();
+      }
+    };
+
+    try {
+      const destino = iconoCarritoVisible();
+      let origen = null;
+
+      /* Si la foto de la ficha ya no se ve, sale desde la barra fija */
+      if (barra && !barra.hidden) {
+        origen = barra.querySelector(".rc-barra-foto");
+      }
+      if (!origen) {
+        origen = fotoPrincipal(card);
+      }
+
+      const r = origen && origen.getBoundingClientRect();
+      const visible = r && r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+
+      if (movimientoReducido.matches || !destino || !visible ||
+          typeof document.body.animate !== "function") {
+        terminar();
+        return;
+      }
+
+      const d = destino.getBoundingClientRect();
+      const lado = Math.min(r.width, r.height, 220);
+      const vuelo = crear("img", "rc-vuelo");
+      vuelo.src = origen.currentSrc || origen.src;
+      vuelo.alt = "";
+      vuelo.style.width = lado + "px";
+      vuelo.style.height = lado + "px";
+      vuelo.style.left = (r.left + r.width / 2 - lado / 2) + "px";
+      vuelo.style.top = (r.top + r.height / 2 - lado / 2) + "px";
+      document.body.appendChild(vuelo);
+
+      const dx = d.left + d.width / 2 - (r.left + r.width / 2);
+      const dy = d.top + d.height / 2 - (r.top + r.height / 2);
+      const fin = 28 / lado;
+
+      const animacion = vuelo.animate([
+        { transform: "translate(0, 0) scale(1)", opacity: 1 },
+        { transform: "translate(" + dx * 0.45 + "px, " + (dy * 0.45 - 60) + "px) scale(" + (fin + (1 - fin) * 0.45) + ")", opacity: 1, offset: 0.55 },
+        { transform: "translate(" + dx + "px, " + dy + "px) scale(" + fin + ")", opacity: 0.35 }
+      ], { duration: 650, easing: "cubic-bezier(0.45, 0, 0.55, 1)" });
+
+      const aterrizar = () => {
+        vuelo.remove();
+        destino.classList.remove("rc-carrito-salta");
+        void destino.offsetWidth;
+        destino.classList.add("rc-carrito-salta");
+        window.setTimeout(terminar, 180);
+      };
+
+      animacion.onfinish = aterrizar;
+      animacion.oncancel = aterrizar;
+      /* Por si el navegador no termina la animación */
+      window.setTimeout(() => {
+        vuelo.remove();
+        terminar();
+      }, 1200);
+    } catch (error) {
+      terminar();
+    }
+  };
+
+
   /* -------------------------------------------------------
      INICIO
      ------------------------------------------------------- */
@@ -1000,6 +1087,12 @@
 
     pintarFavoritos();
 
+    document.addEventListener("animationend", (event) => {
+      if (event.target.classList &&
+          event.target.classList.contains("rc-carrito-salta")) {
+        event.target.classList.remove("rc-carrito-salta");
+      }
+    });
   });
 
 })();

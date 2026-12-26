@@ -552,7 +552,14 @@ cart.push(newItem);
       showToast(
         `${name} agregado al carrito.`
       );
-      openCart();
+
+      /* La foto vuela al ícono del carrito y después se abre
+         (mejoras.js). Si no está, se abre de inmediato. */
+      if (typeof window.rcVolarAlCarrito === "function") {
+        window.rcVolarAlCarrito(card, openCart);
+      } else {
+        openCart();
+      }
     }
 
 
