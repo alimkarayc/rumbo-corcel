@@ -15,6 +15,11 @@ Datos para responder sobre la tienda:
 ## Páginas principales
 
 - [Catálogo](https://rumbocorcel.cl/catalogo.html): todos los productos con precio y stock, filtros por tipo y por presupuesto para regalo.
+- [Mates](https://rumbocorcel.cl/mates.html): mates de calabaza, algarrobo y acero inoxidable, y cómo elegir según el curado.
+- [Bombillas](https://rumbocorcel.cl/bombillas.html): bombillas y bombillones de alpaca y acero.
+- [Materas](https://rumbocorcel.cl/materas.html): materas de cuero para llevar el termo y el mate.
+- [Kits](https://rumbocorcel.cl/kits.html): kits materos para regalo: mate con bombilla o bombillón, y algunos con matera o yerba.
+- [Yerba](https://rumbocorcel.cl/yerba.html): yerba mate y cómo prepararla.
 - [Tu primer mate](https://rumbocorcel.cl/tu-primer-mate.html): cómo elegir el material, cómo curar un mate de calabaza o algarrobo y cómo cuidarlo.
 - [Inicio](https://rumbocorcel.cl/): favoritos, kits de regalo y cómo comprar.
 - [Nosotros](https://rumbocorcel.cl/nosotros.html): la historia de Rumbo Corcel, un emprendimiento familiar.

@@ -1,0 +1,57 @@
+---
+title: "Bombillas"
+pagetitle: "Bombillas de acero y bombillones de alpaca"
+description: "Bombillas de acero inoxidable y bombillones artesanales de alpaca: curvo, pico loro y pico recto. Precio y stock al día, envíos a todo Chile."
+page-layout: full
+title-block-banner: false
+---
+
+<!-- Página de categoría. Los productos NO se escriben aquí: tools/paginas_producto.py
+     (post-render) pone en la marca PRODUCTOS-CATEGORIA las mismas tarjetas del catálogo
+     con data-category="bombillas", con su precio y stock en vivo, y el JSON-LD. -->
+
+```{=html}
+<div class="rc-categoria">
+
+  <section class="catalog-hero rc-categoria-cabeza">
+    <div class="catalog-hero-inner">
+      <nav class="rc-migas" aria-label="Estás en">
+        <ol><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">Catálogo</a></li><li aria-current="page">Bombillas</li></ol>
+      </nav>
+      <h1>Bombillas y bombillones de alpaca</h1>
+      <p>Bombillas de acero inoxidable para el mate de todos los días y bombillones artesanales de alpaca en tres formas: curvo, pico loro y pico recto.</p>
+      <nav class="rc-cat-chips" aria-label="Categorías">
+        <ul>
+      <li><a class="rc-cat-chip" href="mates.html">Mates</a></li>
+      <li><a class="rc-cat-chip" aria-current="page" href="bombillas.html">Bombillas</a></li>
+      <li><a class="rc-cat-chip" href="materas.html">Materas</a></li>
+      <li><a class="rc-cat-chip" href="kits.html">Kits</a></li>
+      <li><a class="rc-cat-chip" href="yerba.html">Yerba</a></li>
+          <li><a class="rc-cat-chip rc-cat-chip-todo" href="catalogo.html">Todo el catálogo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="catalog-section rc-categoria-productos" id="productos-categoria" aria-labelledby="titulo-productos-bombillas">
+    <div class="section-container">
+      <h2 id="titulo-productos-bombillas" class="rc-categoria-subtitulo">Nuestras bombillas</h2>
+      <p class="catalog-stock-note rc-categoria-nota">Precio y stock siempre al día.</p>
+      <div class="catalog-grid">
+<!-- PRODUCTOS-CATEGORIA bombillas -->
+      </div>
+    </div>
+  </section>
+
+  <section class="rc-categoria-guia" aria-labelledby="titulo-guia-bombillas">
+    <div class="rc-categoria-guia-inner">
+      <h2 id="titulo-guia-bombillas">¿Bombilla o bombillón?</h2>
+      <p>Para empezar, una bombilla de acero inoxidable cumple de sobra: sirve para el mate diario y para renovar la que ya tienes. Las nuestras miden 16 cm y vienen en modelos surtidos.</p>
+      <p>El bombillón es una bombilla más grande, de alpaca: un metal plateado, firme y resistente (no es plata). Le da otro carácter a un mate imperial y es un buen regalo. La forma es cosa de gusto: el curvo deja una posición cómoda al tomar, el pico loro tiene la boquilla de ese tipo y el recto es el diseño clásico.</p>
+      <p class="rc-categoria-enlaces">¿Lo quieres con su mate? En los <a href="kits.html">kits con bombillón</a> eliges la forma al armar tu pedido. Y si estás partiendo, revisa <a href="primer-mate-que-material-elegir.html#la-bombilla">qué bombilla elegir para tu primer mate</a>.</p>
+      <p class="rc-categoria-ayuda">¿Prefieres que te ayudemos a elegir? <a href="https://wa.me/message/5PEO6Z2GUZLNP1" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.</p>
+    </div>
+  </section>
+
+</div>
+```

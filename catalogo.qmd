@@ -307,7 +307,7 @@ title-block-banner: false
 
       <!-- MATES -->
 
-      <h2 class="catalog-categoria" data-categoria-titulo="mates">Mates de calabaza, algarrobo y acero</h2>
+      <h2 class="catalog-categoria" data-categoria-titulo="mates"><a href="mates.html">Mates de calabaza, algarrobo y acero</a></h2>
       <p class="catalog-categoria-guia" data-categoria-titulo="mates">¿Primer mate? Lee <a href="primer-mate-que-material-elegir.html">qué material elegir</a> y <a href="curar-y-cuidar-mate.html">cómo curarlo</a>.</p>
 
       <article class="catalog-card" data-category="mates" data-product-sku="MATE-001">
@@ -1162,7 +1162,7 @@ title-block-banner: false
       
       <!-- BOMBILLAS -->
 
-      <h2 class="catalog-categoria" data-categoria-titulo="bombillas">Bombillas y bombillones</h2>
+      <h2 class="catalog-categoria" data-categoria-titulo="bombillas"><a href="bombillas.html">Bombillas y bombillones</a></h2>
       <p class="catalog-categoria-guia" data-categoria-titulo="bombillas">¿Bombilla o bombillón? Te lo contamos en la <a href="primer-mate-que-material-elegir.html#la-bombilla">guía para tu primer mate</a>.</p>
 
       <article class="catalog-card" data-category="bombillas" data-product-sku="BOMB-001">
@@ -1695,7 +1695,7 @@ title-block-banner: false
 
       <!-- MATERAS -->
 
-      <h2 class="catalog-categoria" data-categoria-titulo="materas">Materas de cuero</h2>
+      <h2 class="catalog-categoria" data-categoria-titulo="materas"><a href="materas.html">Materas de cuero</a></h2>
 
       <article class="catalog-card" data-category="materas" data-product-sku="MTER-001-NEG">
         <div class="catalog-media catalog-gallery" data-gallery>
@@ -1773,7 +1773,7 @@ title-block-banner: false
 
       <!-- KITS -->
 
-      <h2 class="catalog-categoria" data-categoria-titulo="kits">Kits materos para regalo</h2>
+      <h2 class="catalog-categoria" data-categoria-titulo="kits"><a href="kits.html">Kits materos para regalo</a></h2>
       <p class="catalog-categoria-guia" data-categoria-titulo="kits">¿Es para regalar? Mira las <a href="regalo-para-matero.html">ideas de regalo por presupuesto</a>.</p>
 
       <article class="catalog-card" data-category="kits" data-product-sku="KIT-001">
@@ -1952,7 +1952,7 @@ title-block-banner: false
 
       <!-- YERBA -->
 
-      <h2 class="catalog-categoria" data-categoria-titulo="yerba">Yerba mate</h2>
+      <h2 class="catalog-categoria" data-categoria-titulo="yerba"><a href="yerba.html">Yerba mate</a></h2>
 
       <article class="catalog-card" data-category="yerba" data-product-sku="YERB-001">
         <div class="catalog-media"><a class="producto-foto-enlace" href="producto-yerb-001.html" tabindex="-1" aria-hidden="true"><img src="images/productos/yerba-baldo.jpeg" alt="Paquete de yerba mate Baldo de 1 kg" loading="lazy" width="700" height="700"></a></div>
@@ -2464,12 +2464,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Mate Camionero de algarrobo y virola de acero",
     "sku": "MATE-001",
+    "url": "https://rumbocorcel.cl/producto-mate-001.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/MATE-001%20%281%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 19990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mate-001.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2486,12 +2487,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Mate Imperial de algarrobo y virola de alpaca",
     "sku": "MATE-002",
+    "url": "https://rumbocorcel.cl/producto-mate-002.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/MATE-002%20%281%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 32990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mate-002.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2508,12 +2510,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Mate Imperial de acero inoxidable, cuero negro y virola de alpaca",
     "sku": "MATE-003",
+    "url": "https://rumbocorcel.cl/producto-mate-003.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/MATE-003%20%281%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 34990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mate-003.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2530,12 +2533,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Mate Imperial de calabaza, cuero café y virola de alpaca cincelada",
     "sku": "MATE-005",
+    "url": "https://rumbocorcel.cl/producto-mate-005.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/MATE-005%20%280%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 39990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mate-005.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2552,12 +2556,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Mate Imperial de calabaza, cuero rojizo y virola de alpaca",
     "sku": "MATE-006",
+    "url": "https://rumbocorcel.cl/producto-mate-006.html",
     "image": "https://rumbocorcel.cl/images/productos/agosto/mates/MATE-006%20%280%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 36990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mate-006.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2574,12 +2579,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Mate Imperial de calabaza y virola de acero (cuero rojizo o borravino)",
     "sku": "MATE-007_CAFE",
+    "url": "https://rumbocorcel.cl/producto-mate-007.html",
     "image": "https://rumbocorcel.cl/images/productos/agosto/mates/MATE-007_CAFE%20%280%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 32990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mate-007.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2594,14 +2600,15 @@ title-block-banner: false
    "position": 7,
    "item": {
     "@type": "Product",
-    "name": "Mate Torpedo Cincelado (café)",
+    "name": "Mate Torpedo Cincelado",
     "sku": "MATE-008_CAF",
+    "url": "https://rumbocorcel.cl/producto-mate-008-caf.html",
     "image": "https://rumbocorcel.cl/images/productos/agosto/mates/MATE-008_CAF%20%280%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 38990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mate-008-caf.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2618,12 +2625,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Mate Imperial de calabaza, cuero grabado croco y virola de alpaca",
     "sku": "MATE-009",
+    "url": "https://rumbocorcel.cl/producto-mate-009.html",
     "image": "https://rumbocorcel.cl/images/productos/agosto/mates/MATE-009%20%280%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 39990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mate-009.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2640,12 +2648,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Bombillas Acero Surtidas",
     "sku": "BOMB-001",
-    "image": "https://rumbocorcel.cl/images/productos/nuevas/BOMB-001%20%281%29.png",
+    "url": "https://rumbocorcel.cl/producto-bomb-001.html",
+    "image": "https://rumbocorcel.cl/images/productos/nuevas/BOMB-001%20%281%29.webp",
     "offers": {
      "@type": "Offer",
      "price": 9990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-bomb-001.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2662,12 +2671,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Bombillón de alpaca curvo",
     "sku": "BOMB-005",
+    "url": "https://rumbocorcel.cl/producto-bomb-005.html",
     "image": "https://rumbocorcel.cl/images/productos/agosto/bombillones/curva%20%280%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 37990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-bomb-005.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2684,12 +2694,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Bombillón de alpaca pico loro",
     "sku": "BOMB-003",
+    "url": "https://rumbocorcel.cl/producto-bomb-003.html",
     "image": "https://rumbocorcel.cl/images/productos/agosto/bombillones/pico_loro%20%280%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 35990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-bomb-003.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2706,12 +2717,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Bombillón de alpaca pico recto",
     "sku": "BOMB-004",
+    "url": "https://rumbocorcel.cl/producto-bomb-004.html",
     "image": "https://rumbocorcel.cl/images/productos/agosto/bombillones/recto%20%280%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 35990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-bomb-004.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2728,12 +2740,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Matera de Cuero Negra",
     "sku": "MTER-001-NEG",
+    "url": "https://rumbocorcel.cl/producto-mter-001-neg.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/MTER-001-NEG%20%281%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 34990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mter-001-neg.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2750,12 +2763,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Matera de Cuero Vino",
     "sku": "MTER-002-VIN",
+    "url": "https://rumbocorcel.cl/producto-mter-002-vin.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/MTER-002-VIN%20%281%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 34990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mter-002-vin.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2772,12 +2786,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Matera Símil Cuero",
     "sku": "MTER-003-SIML",
+    "url": "https://rumbocorcel.cl/producto-mter-003-siml.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/MTER-003-SIML%20%281%29.jpg",
     "offers": {
      "@type": "Offer",
      "price": 19990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-mter-003-siml.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2794,12 +2809,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "El Primer Rumbo — con yerba",
     "sku": "KIT-001",
+    "url": "https://rumbocorcel.cl/producto-kit-001.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-001.jpg",
     "offers": {
      "@type": "Offer",
      "price": 37990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-001.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2816,12 +2832,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "El Virola — con yerba",
     "sku": "KIT-002",
+    "url": "https://rumbocorcel.cl/producto-kit-002.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-002.jpg",
     "offers": {
      "@type": "Offer",
      "price": 51990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-002.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2837,12 +2854,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Matera Lista — con yerba",
     "sku": "KIT-004",
+    "url": "https://rumbocorcel.cl/producto-kit-004.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-004.jpg",
     "offers": {
      "@type": "Offer",
      "price": 55990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-004.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2859,12 +2877,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "El Maestro",
     "sku": "KIT-005",
+    "url": "https://rumbocorcel.cl/producto-kit-005.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-005.jpg",
     "offers": {
      "@type": "Offer",
      "price": 114990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-005.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2881,6 +2900,7 @@ title-block-banner: false
     "@type": "Product",
     "name": "El Compañero",
     "sku": "KIT-003",
+    "url": "https://rumbocorcel.cl/producto-kit-003.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-003.jpg",
     "offers": {
      "@type": "AggregateOffer",
@@ -2888,7 +2908,7 @@ title-block-banner: false
      "highPrice": 76990,
      "priceCurrency": "CLP",
      "offerCount": 3,
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-003.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2905,6 +2925,7 @@ title-block-banner: false
     "@type": "Product",
     "name": "Kit Imperial Croco Negro",
     "sku": "KIT-015",
+    "url": "https://rumbocorcel.cl/producto-kit-015.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-015.jpg",
     "offers": {
      "@type": "AggregateOffer",
@@ -2912,7 +2933,7 @@ title-block-banner: false
      "highPrice": 70990,
      "priceCurrency": "CLP",
      "offerCount": 3,
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-015.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2929,6 +2950,7 @@ title-block-banner: false
     "@type": "Product",
     "name": "Kit Torpedo Cincelado Negro",
     "sku": "KIT-016",
+    "url": "https://rumbocorcel.cl/producto-kit-016.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-016.jpg",
     "offers": {
      "@type": "AggregateOffer",
@@ -2936,7 +2958,7 @@ title-block-banner: false
      "highPrice": 69990,
      "priceCurrency": "CLP",
      "offerCount": 3,
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-016.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2953,6 +2975,7 @@ title-block-banner: false
     "@type": "Product",
     "name": "Kit Imperial Alpaca Rojizo",
     "sku": "KIT-014",
+    "url": "https://rumbocorcel.cl/producto-kit-014.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-014.jpg",
     "offers": {
      "@type": "AggregateOffer",
@@ -2960,7 +2983,7 @@ title-block-banner: false
      "highPrice": 67990,
      "priceCurrency": "CLP",
      "offerCount": 3,
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-014.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -2977,6 +3000,7 @@ title-block-banner: false
     "@type": "Product",
     "name": "Dúo Premium",
     "sku": "KIT-012",
+    "url": "https://rumbocorcel.cl/producto-kit-012.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-012.jpg",
     "offers": {
      "@type": "AggregateOffer",
@@ -2984,7 +3008,7 @@ title-block-banner: false
      "highPrice": 65990,
      "priceCurrency": "CLP",
      "offerCount": 3,
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-012.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -3001,6 +3025,7 @@ title-block-banner: false
     "@type": "Product",
     "name": "Kit Imperial Borravino",
     "sku": "KIT-013",
+    "url": "https://rumbocorcel.cl/producto-kit-013.html",
     "image": "https://rumbocorcel.cl/images/productos/nuevas/KIT-013.jpg",
     "offers": {
      "@type": "AggregateOffer",
@@ -3008,7 +3033,7 @@ title-block-banner: false
      "highPrice": 63990,
      "priceCurrency": "CLP",
      "offerCount": 3,
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-kit-013.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",
@@ -3025,12 +3050,13 @@ title-block-banner: false
     "@type": "Product",
     "name": "Yerba Baldo 1 kg",
     "sku": "YERB-001",
+    "url": "https://rumbocorcel.cl/producto-yerb-001.html",
     "image": "https://rumbocorcel.cl/images/productos/yerba-baldo.jpeg",
     "offers": {
      "@type": "Offer",
      "price": 11990,
      "priceCurrency": "CLP",
-     "url": "https://rumbocorcel.cl/catalogo.html#productos-catalogo",
+     "url": "https://rumbocorcel.cl/producto-yerb-001.html",
      "seller": {
       "@type": "OnlineStore",
       "@id": "https://rumbocorcel.cl/#tienda",

@@ -208,6 +208,9 @@
       );
     };
 
+    // Con href desde el inicio, para que sea un enlace de verdad (buscadores
+    // y lectores de pantalla); se rearma con el nombre al tocarlo.
+    armarEnlace();
     aviso.addEventListener("pointerdown", armarEnlace);
     aviso.addEventListener("focus", armarEnlace);
     aviso.addEventListener("click", () => {
@@ -356,9 +359,9 @@
      ======================================================= */
 
   const FOTOS_BOMBILLON = [
-    [/recto/i, "images/productos/agosto/bombillones/recto (0).jpg"],
-    [/loro/i, "images/productos/agosto/bombillones/pico_loro (0).jpg"],
-    [/curv/i, "images/productos/agosto/bombillones/curva (0).jpg"]
+    [/recto/i, "images/miniaturas/productos/agosto-bombillones-recto-0-160.webp"],
+    [/loro/i, "images/miniaturas/productos/agosto-bombillones-pico-loro-0-160.webp"],
+    [/curv/i, "images/miniaturas/productos/agosto-bombillones-curva-0-160.webp"]
   ];
 
   function marcarAgotada(boton, sku) {
@@ -391,7 +394,9 @@
         return;
       }
       const img = crear("img", "rc-variante-mini");
-      img.src = miniatura.dataset.galleryImage;
+      // La foto chica de la miniatura (160 px), no la grande de 700 px.
+      const chica = miniatura.querySelector("img");
+      img.src = (chica && chica.getAttribute("src")) || miniatura.dataset.galleryImage;
       img.alt = "";
       img.width = 32;
       img.height = 32;

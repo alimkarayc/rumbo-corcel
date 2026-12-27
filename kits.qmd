@@ -1,0 +1,57 @@
+---
+title: "Kits"
+pagetitle: "Kits materos para regalo"
+description: "Kits materos listos para regalar: mate, bombilla o bombillón de alpaca, yerba y matera. Precio y stock al día, envíos a todo Chile."
+page-layout: full
+title-block-banner: false
+---
+
+<!-- Página de categoría. Los productos NO se escriben aquí: tools/paginas_producto.py
+     (post-render) pone en la marca PRODUCTOS-CATEGORIA las mismas tarjetas del catálogo
+     con data-category="kits", con su precio y stock en vivo, y el JSON-LD. -->
+
+```{=html}
+<div class="rc-categoria">
+
+  <section class="catalog-hero rc-categoria-cabeza">
+    <div class="catalog-hero-inner">
+      <nav class="rc-migas" aria-label="Estás en">
+        <ol><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">Catálogo</a></li><li aria-current="page">Kits</li></ol>
+      </nav>
+      <h1>Kits materos para regalo</h1>
+      <p>Todo pensado para que combine: el mate, la bombilla y, según el kit, la yerba y la matera. Es la forma más fácil de acertar, aunque no sepas nada de mate.</p>
+      <nav class="rc-cat-chips" aria-label="Categorías">
+        <ul>
+      <li><a class="rc-cat-chip" href="mates.html">Mates</a></li>
+      <li><a class="rc-cat-chip" href="bombillas.html">Bombillas</a></li>
+      <li><a class="rc-cat-chip" href="materas.html">Materas</a></li>
+      <li><a class="rc-cat-chip" aria-current="page" href="kits.html">Kits</a></li>
+      <li><a class="rc-cat-chip" href="yerba.html">Yerba</a></li>
+          <li><a class="rc-cat-chip rc-cat-chip-todo" href="catalogo.html">Todo el catálogo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="catalog-section rc-categoria-productos" id="productos-categoria" aria-labelledby="titulo-productos-kits">
+    <div class="section-container">
+      <h2 id="titulo-productos-kits" class="rc-categoria-subtitulo">Nuestros kits</h2>
+      <p class="catalog-stock-note rc-categoria-nota">Precio y stock siempre al día.</p>
+      <div class="catalog-grid">
+<!-- PRODUCTOS-CATEGORIA kits -->
+      </div>
+    </div>
+  </section>
+
+  <section class="rc-categoria-guia" aria-labelledby="titulo-guia-kits">
+    <div class="rc-categoria-guia-inner">
+      <h2 id="titulo-guia-kits">¿Qué kit elegir?</h2>
+      <p>Si es para alguien que recién parte, <strong>El Primer Rumbo</strong> trae mate camionero de algarrobo, bombilla de acero y 1 kg de yerba Baldo: solo falta el agua caliente. Para llevar el mate a todas partes, <strong>Matera Lista</strong> suma la matera.</p>
+      <p>En los kits con bombillón de alpaca, como El Compañero, el Dúo Premium y los imperiales, tú eliges la forma: pico recto, pico loro o curvo, y ves el precio de cada una al elegirla. Si el mate es de calabaza o algarrobo, recuerda que hay que curarlo antes del primer uso.</p>
+      <p class="rc-categoria-enlaces">¿Más ideas? Mira <a href="regalo-para-matero.html">qué regalarle a alguien que toma mate</a>, ordenado por presupuesto, y <a href="curar-y-cuidar-mate.html">cómo curar el mate</a> antes de estrenarlo.</p>
+      <p class="rc-categoria-ayuda">¿Prefieres que te ayudemos a elegir? <a href="https://wa.me/message/5PEO6Z2GUZLNP1" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.</p>
+    </div>
+  </section>
+
+</div>
+```
