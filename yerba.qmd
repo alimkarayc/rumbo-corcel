@@ -1,0 +1,57 @@
+---
+title: "Yerba"
+pagetitle: "Yerba mate Baldo 1 kg"
+description: "Yerba mate Baldo de 1 kg: molienda pareja, sabor equilibrado y buen rendimiento. Precio y stock al día, retiro en Rancagua y envíos a todo Chile."
+page-layout: full
+title-block-banner: false
+---
+
+<!-- Página de categoría. Los productos NO se escriben aquí: tools/paginas_producto.py
+     (post-render) pone en la marca PRODUCTOS-CATEGORIA las mismas tarjetas del catálogo
+     con data-category="yerba", con su precio y stock en vivo, y el JSON-LD. -->
+
+```{=html}
+<div class="rc-categoria">
+
+  <section class="catalog-hero rc-categoria-cabeza">
+    <div class="catalog-hero-inner">
+      <nav class="rc-migas" aria-label="Estás en">
+        <ol><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">Catálogo</a></li><li aria-current="page">Yerba</li></ol>
+      </nav>
+      <h1>Yerba mate</h1>
+      <p>Trabajamos con yerba Baldo de 1 kg, la misma que va en varios de nuestros kits.</p>
+      <nav class="rc-cat-chips" aria-label="Categorías">
+        <ul>
+      <li><a class="rc-cat-chip" href="mates.html">Mates</a></li>
+      <li><a class="rc-cat-chip" href="bombillas.html">Bombillas</a></li>
+      <li><a class="rc-cat-chip" href="materas.html">Materas</a></li>
+      <li><a class="rc-cat-chip" href="kits.html">Kits</a></li>
+      <li><a class="rc-cat-chip" aria-current="page" href="yerba.html">Yerba</a></li>
+          <li><a class="rc-cat-chip rc-cat-chip-todo" href="catalogo.html">Todo el catálogo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="catalog-section rc-categoria-productos" id="productos-categoria" aria-labelledby="titulo-productos-yerba">
+    <div class="section-container">
+      <h2 id="titulo-productos-yerba" class="rc-categoria-subtitulo">Nuestra yerba</h2>
+      <p class="catalog-stock-note rc-categoria-nota">Precio y stock siempre al día.</p>
+      <div class="catalog-grid">
+<!-- PRODUCTOS-CATEGORIA yerba -->
+      </div>
+    </div>
+  </section>
+
+  <section class="rc-categoria-guia" aria-labelledby="titulo-guia-yerba">
+    <div class="rc-categoria-guia-inner">
+      <h2 id="titulo-guia-yerba">Cómo prepararla</h2>
+      <p>La Baldo tiene molienda pareja, sabor equilibrado y rinde bien en cada cebada, así que sirve tanto para el mate de todos los días como para la ronda.</p>
+      <p>Llena el mate con yerba hasta un poco más de la mitad, inclínalo para que quede hacia un lado y pon la bombilla en el lado libre. Echa el agua por ese mismo lado, a unos 70 a 80 °C, sin que hierva. La yerba usada y húmeda también te sirve para curar un mate nuevo de calabaza o algarrobo.</p>
+      <p class="rc-categoria-enlaces">Si es tu primera vez, en <a href="tu-primer-mate.html">Tu primer mate</a> te explicamos todo paso a paso. Y si te falta el mate, mira los <a href="kits.html">kits que ya traen yerba</a>.</p>
+      <p class="rc-categoria-ayuda">¿Prefieres que te ayudemos a elegir? <a href="https://wa.me/message/5PEO6Z2GUZLNP1" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.</p>
+    </div>
+  </section>
+
+</div>
+```

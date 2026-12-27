@@ -1,0 +1,57 @@
+---
+title: "Mates"
+pagetitle: "Mates de calabaza, algarrobo y acero"
+description: "Mates imperiales, camioneros y torpedo de calabaza, algarrobo y acero inoxidable. Precio y stock al día, retiro en Rancagua y envíos a todo Chile."
+page-layout: full
+title-block-banner: false
+---
+
+<!-- Página de categoría. Los productos NO se escriben aquí: tools/paginas_producto.py
+     (post-render) pone en la marca PRODUCTOS-CATEGORIA las mismas tarjetas del catálogo
+     con data-category="mates", con su precio y stock en vivo, y el JSON-LD. -->
+
+```{=html}
+<div class="rc-categoria">
+
+  <section class="catalog-hero rc-categoria-cabeza">
+    <div class="catalog-hero-inner">
+      <nav class="rc-migas" aria-label="Estás en">
+        <ol><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">Catálogo</a></li><li aria-current="page">Mates</li></ol>
+      </nav>
+      <h1>Mates de calabaza, algarrobo y acero</h1>
+      <p>Imperiales forrados en cuero, camioneros de boca ancha y torpedos cincelados. De cada mate hay una sola pieza y las fotos son nuestras, así que ves el mate tal como te llega.</p>
+      <nav class="rc-cat-chips" aria-label="Categorías">
+        <ul>
+      <li><a class="rc-cat-chip" aria-current="page" href="mates.html">Mates</a></li>
+      <li><a class="rc-cat-chip" href="bombillas.html">Bombillas</a></li>
+      <li><a class="rc-cat-chip" href="materas.html">Materas</a></li>
+      <li><a class="rc-cat-chip" href="kits.html">Kits</a></li>
+      <li><a class="rc-cat-chip" href="yerba.html">Yerba</a></li>
+          <li><a class="rc-cat-chip rc-cat-chip-todo" href="catalogo.html">Todo el catálogo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="catalog-section rc-categoria-productos" id="productos-categoria" aria-labelledby="titulo-productos-mates">
+    <div class="section-container">
+      <h2 id="titulo-productos-mates" class="rc-categoria-subtitulo">Nuestros mates</h2>
+      <p class="catalog-stock-note rc-categoria-nota">Precio y stock siempre al día.</p>
+      <div class="catalog-grid">
+<!-- PRODUCTOS-CATEGORIA mates -->
+      </div>
+    </div>
+  </section>
+
+  <section class="rc-categoria-guia" aria-labelledby="titulo-guia-mates">
+    <div class="rc-categoria-guia-inner">
+      <h2 id="titulo-guia-mates">¿Qué mate elegir?</h2>
+      <p>Lo que más importa es el material de adentro. El de <strong>acero inoxidable</strong> no necesita curado: lo enjuagas y lo estrenas al tiro. El de <strong>calabaza</strong> es el mate de siempre, el de la ronda, y se cura 3 días antes del primer uso. El de <strong>algarrobo</strong> es madera firme para el uso diario y se cura en 1 a 2 días.</p>
+      <p>Imperial, camionero y torpedo son formas, no materiales. El imperial va forrado en cuero y lleva una virola de metal en la boca, de acero o de alpaca; el camionero es de boca ancha y el torpedo tiene una forma más alargada. Si es tu primer mate, parte por uno de algarrobo o de acero. Si ya sabes que lo vas a usar todos los días y quieres uno para muchos años, sube a un imperial.</p>
+      <p class="rc-categoria-enlaces">¿Te quedan dudas? Lee <a href="primer-mate-que-material-elegir.html">qué mate comprar si nunca has tenido uno</a> y <a href="curar-y-cuidar-mate.html">cómo curar tu mate</a>, o sigue la <a href="guia-curado.html">guía de curado paso a paso</a>.</p>
+      <p class="rc-categoria-ayuda">¿Prefieres que te ayudemos a elegir? <a href="https://wa.me/message/5PEO6Z2GUZLNP1" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.</p>
+    </div>
+  </section>
+
+</div>
+```

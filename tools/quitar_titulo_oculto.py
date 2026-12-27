@@ -186,6 +186,9 @@ for html in docs.rglob("*.html"):
     nuevo = patron_diferible.sub(diferir, nuevo)
     # El botón del menú de Quarto trae role="menu", que no corresponde a un botón.
     nuevo = nuevo.replace('aria-controls="navbarCollapse" role="menu"', 'aria-controls="navbarCollapse"')
+    # Quarto le suma las clases de Bootstrap "figure" y "blockquote" a las
+    # opiniones de la portada, que cambian su aspecto: se quitan.
+    nuevo = nuevo.replace('class="h-opinion figure"', 'class="h-opinion"').replace('class="h-opinion-texto blockquote"', 'class="h-opinion-texto"')
     if nuevo != texto:
         html.write_text(nuevo, encoding="utf-8")
 
@@ -260,3 +263,17 @@ def indice_productos():
     print(f"Índice del buscador de productos: {len(productos)} productos")
 
 indice_productos()
+
+# 6) Hojas propias sin comentarios ni espacios de más (pesan ~30 % menos y
+#    bloquean menos el primer dibujo). Solo se quitan comentarios y espacios
+#    alrededor de { } ;, sin tocar selectores ni valores.
+for nombre in ("styles.css", "hallmark-inicio.css", "mejoras.css", "checkout.css"):
+    hoja = docs / nombre
+    if not hoja.exists():
+        continue
+    css = hoja.read_text(encoding="utf-8")
+    min_css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    min_css = re.sub(r"\s+", " ", min_css)
+    min_css = re.sub(r"\s*([{};])\s*", r"\1", min_css).strip() + "\n"
+    if min_css != css:
+        hoja.write_text(min_css, encoding="utf-8")

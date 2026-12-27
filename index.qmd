@@ -574,6 +574,17 @@ include-in-header:
         Ver catálogo completo
       </a>
 
+      <nav class="rc-inicio-categorias" aria-label="Compra por categoría">
+        <p>O ve directo a lo que buscas:</p>
+        <ul>
+          <li><a class="rc-cat-chip" href="mates.html">Mates</a></li>
+          <li><a class="rc-cat-chip" href="bombillas.html">Bombillas</a></li>
+          <li><a class="rc-cat-chip" href="materas.html">Materas</a></li>
+          <li><a class="rc-cat-chip" href="kits.html">Kits</a></li>
+          <li><a class="rc-cat-chip" href="yerba.html">Yerba</a></li>
+        </ul>
+      </nav>
+
 
     </div>
 

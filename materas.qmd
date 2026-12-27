@@ -1,0 +1,57 @@
+---
+title: "Materas"
+pagetitle: "Materas de cuero para termo y mate"
+description: "Materas de cuero y símil cuero con 4 compartimientos para llevar termo, mate, yerba y bombilla. Retiro en Rancagua y envíos a todo Chile."
+page-layout: full
+title-block-banner: false
+---
+
+<!-- Página de categoría. Los productos NO se escriben aquí: tools/paginas_producto.py
+     (post-render) pone en la marca PRODUCTOS-CATEGORIA las mismas tarjetas del catálogo
+     con data-category="materas", con su precio y stock en vivo, y el JSON-LD. -->
+
+```{=html}
+<div class="rc-categoria">
+
+  <section class="catalog-hero rc-categoria-cabeza">
+    <div class="catalog-hero-inner">
+      <nav class="rc-migas" aria-label="Estás en">
+        <ol><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">Catálogo</a></li><li aria-current="page">Materas</li></ol>
+      </nav>
+      <h1>Materas de cuero</h1>
+      <p>Para llevar el termo, el mate, la yerba y la bombilla juntos, donde vayas.</p>
+      <nav class="rc-cat-chips" aria-label="Categorías">
+        <ul>
+      <li><a class="rc-cat-chip" href="mates.html">Mates</a></li>
+      <li><a class="rc-cat-chip" href="bombillas.html">Bombillas</a></li>
+      <li><a class="rc-cat-chip" aria-current="page" href="materas.html">Materas</a></li>
+      <li><a class="rc-cat-chip" href="kits.html">Kits</a></li>
+      <li><a class="rc-cat-chip" href="yerba.html">Yerba</a></li>
+          <li><a class="rc-cat-chip rc-cat-chip-todo" href="catalogo.html">Todo el catálogo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="catalog-section rc-categoria-productos" id="productos-categoria" aria-labelledby="titulo-productos-materas">
+    <div class="section-container">
+      <h2 id="titulo-productos-materas" class="rc-categoria-subtitulo">Nuestras materas</h2>
+      <p class="catalog-stock-note rc-categoria-nota">Precio y stock siempre al día.</p>
+      <div class="catalog-grid">
+<!-- PRODUCTOS-CATEGORIA materas -->
+      </div>
+    </div>
+  </section>
+
+  <section class="rc-categoria-guia" aria-labelledby="titulo-guia-materas">
+    <div class="rc-categoria-guia-inner">
+      <h2 id="titulo-guia-materas">¿Qué matera elegir?</h2>
+      <p>Las de cuero genuino vienen en negro y en vino, con 4 compartimientos para el termo, el mate, la yerba y tus accesorios. La negra tiene espacio para un termo de hasta 1 litro. La de símil cuero es más liviana y también trae 4 compartimientos.</p>
+      <p>Si es para regalar, el kit <strong>Matera Lista</strong> trae matera, mate, bombilla y yerba, y <strong>El Maestro</strong> junta un mate imperial cincelado, un bombillón de alpaca curvo, la matera de cuero negra y 1 kg de yerba Baldo.</p>
+      <p class="rc-categoria-enlaces">Mira todos los <a href="kits.html">kits materos</a> o las <a href="regalo-para-matero.html">ideas de regalo por presupuesto</a>.</p>
+      <p class="rc-categoria-ayuda">¿Prefieres que te ayudemos a elegir? <a href="https://wa.me/message/5PEO6Z2GUZLNP1" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.</p>
+    </div>
+  </section>
+
+</div>
+```

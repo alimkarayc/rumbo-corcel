@@ -27,13 +27,21 @@ from urllib.parse import quote
 
 BASE = "https://rumbocorcel.cl/"
 
+# Categoría de la tarjeta (data-category) -> (nombre, página de la categoría).
+# Las páginas mates.html, bombillas.html, etc. salen de mates.qmd, bombillas.qmd...
+# y aquí se les ponen sus productos (ver generar_categorias).
 CATEGORIAS = {
-    "mates": ("Mates", "mates"),
-    "bombillas": ("Bombillas", "bombillas"),
-    "materas": ("Materas", "materas"),
-    "kits": ("Kits", "kits"),
-    "yerba": ("Yerba", "yerba"),
+    "mates": ("Mates", "mates.html"),
+    "bombillas": ("Bombillas", "bombillas.html"),
+    "materas": ("Materas", "materas.html"),
+    "kits": ("Kits", "kits.html"),
+    "yerba": ("Yerba", "yerba.html"),
 }
+
+
+def sku_jsonld(sku):
+    """El JSON-LD del catálogo guarda los kits sin -REC/-LOR/-CUR (ver generar_jsonld.py)."""
+    return re.sub(r"-(REC|LOR|CUR)$", "", sku.upper())
 
 
 # ---------------------------------------------------------------------------
@@ -145,7 +153,7 @@ def generar(docs):
         nombre = texto_plano(h3.group(1))
         cat = re.search(r'data-category="([^"]+)"', tarjeta)
         cat = cat.group(1) if cat else ""
-        cat_nombre, cat_ancla = CATEGORIAS.get(cat, ("Catálogo", ""))
+        cat_nombre, cat_pagina = CATEGORIAS.get(cat, ("Catálogo", ""))
         cuerpo = tarjeta[tarjeta.find('<div class="catalog-body">'):]
         descripcion = ""
         for p in re.findall(r"<p\b(?![^>]*(?:stock-status|variant-detail))[^>]*>(.*?)</p>", cuerpo, re.S):
@@ -173,7 +181,7 @@ def generar(docs):
             '<nav class="rc-migas producto-migas" aria-label="Estás en">'
             '<ol><li><a href="index.html">Inicio</a></li>'
             '<li><a href="catalogo.html">Catálogo</a></li>'
-            + (f'<li><a href="catalogo.html#categoria-{cat_ancla}">{cat_nombre}</a></li>' if cat_ancla else "")
+            + (f'<li><a href="{cat_pagina}">{cat_nombre}</a></li>' if cat_pagina else "")
             + f'<li aria-current="page">{html_mod.escape(nombre)}</li></ol></nav>'
         )
 
@@ -200,12 +208,12 @@ def generar(docs):
 
         volver = (
             '<p class="producto-volver">'
-            + (f'<a class="button button-secondary" href="catalogo.html#categoria-{cat_ancla}">Ver más {cat_nombre.lower()}</a>' if cat_ancla else "")
+            + (f'<a class="button button-secondary" href="{cat_pagina}">Ver más {cat_nombre.lower()}</a>' if cat_pagina else "")
             + '<a class="button button-secondary" href="catalogo.html">Volver al catálogo</a></p>'
         )
 
         ld = []
-        item = dict(productos_ld.get(sku, {}))
+        item = dict(productos_ld.get(sku_jsonld(sku), {}))
         url = BASE + pagina
         if item:
             item = {"@context": "https://schema.org", **item, "url": url}
@@ -214,7 +222,9 @@ def generar(docs):
             ld.append(item)
         miga_ld = [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": BASE},
                    {"@type": "ListItem", "position": 2, "name": "Catálogo", "item": BASE + "catalogo.html"}]
-        miga_ld.append({"@type": "ListItem", "position": 3, "name": nombre, "item": url})
+        if cat_pagina:
+            miga_ld.append({"@type": "ListItem", "position": 3, "name": cat_nombre, "item": BASE + cat_pagina})
+        miga_ld.append({"@type": "ListItem", "position": len(miga_ld) + 1, "name": nombre, "item": url})
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": miga_ld})
         jsonld = "".join(
             '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in ld)
@@ -281,6 +291,82 @@ def generar(docs):
         indice.write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print(f"Páginas de producto: {len(generadas)}")
+
+    estilo_catalogo = t[t.rfind("<style", 0, estilo):fin_estilo]
+    generar_categorias(docs, t, estilo_catalogo, script_catalogo)
+
+
+# ---------------------------------------------------------------------------
+# Páginas por categoría (mates.html, bombillas.html, materas.html, kits.html, yerba.html)
+#
+# Cada <categoria>.qmd trae su título, descripción, H1 y textos, y en el lugar de
+# los productos la marca <!-- PRODUCTOS-CATEGORIA mates -->. Aquí se reemplaza por
+# las mismas tarjetas del catálogo con esa categoría (data-category), en el mismo
+# orden: así el precio y el stock siguen saliendo en vivo de la planilla
+# (script.js) y nada se escribe a mano. Se agrega el JSON-LD ItemList (con la
+# página de cada producto) y BreadcrumbList. Se puede correr de nuevo: el bloque
+# queda entre <!-- PRODUCTOS-CATEGORIA x --> y <!-- /PRODUCTOS-CATEGORIA -->.
+
+MARCA_CATEGORIA = re.compile(
+    r"<!-- PRODUCTOS-CATEGORIA ([a-z]+) -->(?:.*?<!-- /PRODUCTOS-CATEGORIA -->)?", re.S)
+
+
+def generar_categorias(docs, t, estilo_catalogo, script_catalogo):
+    tarjetas = {}
+    for art in re.finditer(r'<article\b[^>]*data-product-sku="[^"]+"[^>]*>.*?</article>', t, re.S):
+        cat = re.search(r'data-category="([^"]+)"', art.group(0))
+        if cat:
+            tarjetas.setdefault(cat.group(1), []).append(art.group(0))
+
+    hechas = []
+    for cat, (cat_nombre, cat_pagina) in CATEGORIAS.items():
+        ruta = docs / cat_pagina
+        if not ruta.exists():
+            continue
+        html = ruta.read_text(encoding="utf-8")
+        m = MARCA_CATEGORIA.search(html)
+        if not m or m.group(1) != cat:
+            print(f"Categorías: {cat_pagina} no tiene la marca PRODUCTOS-CATEGORIA {cat}")
+            continue
+
+        lista = tarjetas.get(cat, [])
+        bloque = []
+        elementos = []
+        for i, tarjeta in enumerate(lista):
+            if i == 0:
+                # La primera foto es lo primero que se ve: sin carga diferida
+                tarjeta = re.sub(r'(<img\b[^>]*?)loading="lazy"', r'\1loading="eager" fetchpriority="high"',
+                                 tarjeta, count=1, flags=re.S)
+            # "Mira las otras materas" apuntaba a la categoría dentro del catálogo
+            tarjeta = re.sub(r'href="#categoria-([a-z]+)"',
+                             lambda mm: 'href="#productos-categoria"' if mm.group(1) == cat
+                             else f'href="{CATEGORIAS.get(mm.group(1), ("", "catalogo.html"))[1]}"', tarjeta)
+            bloque.append(tarjeta)
+            enlace = re.search(r'<a class="producto-enlace" href="(producto-[a-z0-9-]+\.html)">(.*?)</a>', tarjeta, re.S)
+            if enlace:
+                elementos.append({"@type": "ListItem", "position": len(elementos) + 1,
+                                  "url": BASE + enlace.group(1), "name": texto_plano(enlace.group(2))})
+
+        ld = [
+            {"@context": "https://schema.org", "@type": "ItemList",
+             "name": f"{cat_nombre} de Rumbo Corcel", "url": BASE + cat_pagina,
+             "numberOfItems": len(elementos), "itemListElement": elementos},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Inicio", "item": BASE},
+                {"@type": "ListItem", "position": 2, "name": "Catálogo", "item": BASE + "catalogo.html"},
+                {"@type": "ListItem", "position": 3, "name": cat_nombre, "item": BASE + cat_pagina}]},
+        ]
+        jsonld = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>"
+                         for x in ld)
+        nuevo = (f"<!-- PRODUCTOS-CATEGORIA {cat} -->\n" + estilo_catalogo + "\n"
+                 + "\n".join(bloque) + "\n" + script_catalogo + "\n" + jsonld
+                 + "\n<!-- /PRODUCTOS-CATEGORIA -->")
+        html = html[:m.start()] + nuevo + html[m.end():]
+        ruta.write_text(html, encoding="utf-8")
+        hechas.append(f"{cat_pagina} ({len(lista)})")
+
+    if hechas:
+        print("Páginas de categoría: " + ", ".join(hechas))
 
 
 if __name__ == "__main__":

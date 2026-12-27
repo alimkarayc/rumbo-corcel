@@ -9,6 +9,8 @@ project:
     - python3 tools/quitar_titulo_oculto.py
     # Una página por producto (producto-*.html) desde las tarjetas del catálogo
     - python3 tools/paginas_producto.py
+    # Miniaturas de 160 px para las fotos chicas de las fichas
+    - python3 tools/miniaturas.py
     - python3 tools/imagen_compartir.py
 
 resources:
