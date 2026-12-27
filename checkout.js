@@ -274,6 +274,8 @@ document.addEventListener("DOMContentLoaded", () => {
     calle: 70,
     numero: 10,
     depto: 20,
+    // Desde el 27-dic-2026 depto y referencia van en un solo campo
+    // ("referencia"); se mantiene el largo de Blue Express.
     referencia: 60
   });
 
@@ -456,7 +458,13 @@ document.addEventListener("DOMContentLoaded", () => {
       ?.addEventListener("submit", submitReservation);
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      if (
+        event.key === "Escape" &&
+        document.body.classList.contains("checkout-is-open") &&
+        (!window.rcCapa ||
+          window.rcCapa.arriba() ===
+            document.querySelector("[data-checkout-panel]"))
+      ) {
         closeCheckout();
       }
     });
@@ -1513,31 +1521,18 @@ function handleAppsScriptMessage(event) {
             </div>
 
             <label class="checkout-field">
-              <span>Departamento / Oficina (opcional)</span>
+              <span>Depto, oficina o referencia (opcional)</span>
 
               <input
                 type="text"
-                name="depto"
-                maxlength="${BLUE_EXPRESS_LARGOS.depto}"
+                name="referencia"
+                maxlength="${BLUE_EXPRESS_LARGOS.referencia}"
                 autocomplete="address-line2"
-                placeholder="Ej.: 93 A"
+                placeholder="Ej.: Depto 93 A, frente a la plaza"
                 data-shipping-optional
                 disabled>
             </label>
           </div>
-
-          <label class="checkout-field">
-            <span>Referencia para encontrar la dirección (opcional)</span>
-
-            <input
-              type="text"
-              name="referencia"
-              maxlength="${BLUE_EXPRESS_LARGOS.referencia}"
-              autocomplete="off"
-              placeholder="Ej.: Entre calle Totoral y calle Lautaro"
-              data-shipping-optional
-              disabled>
-          </label>
 
           <div class="shipping-note">
             <strong data-shipping-note-title>Envío por pagar vía Blue Express</strong>
@@ -3330,6 +3325,8 @@ function handleAppsScriptMessage(event) {
   function openCheckout() {
     document.body.classList.add("checkout-is-open");
 
+    window.rcCapa?.abrir(document.querySelector("[data-checkout-panel]"));
+
     document
       .querySelector("[data-checkout-overlay]")
       ?.setAttribute("aria-hidden", "false");
@@ -3341,6 +3338,8 @@ function handleAppsScriptMessage(event) {
     }
 
     document.body.classList.remove("checkout-is-open");
+
+    window.rcCapa?.cerrar(document.querySelector("[data-checkout-panel]"));
 
     document
       .querySelector("[data-checkout-overlay]")

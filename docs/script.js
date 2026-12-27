@@ -1,5 +1,12 @@
 "use strict";
 
+/* Desplazamiento suave, salvo que el teléfono pida menos movimiento. */
+function rcDesplazamiento() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =======================================================
@@ -105,14 +112,14 @@ document.addEventListener("DOMContentLoaded", () => {
       previousButton.addEventListener("click", () => {
         track.scrollBy({
           left: -getScrollDistance(),
-          behavior: "smooth"
+          behavior: rcDesplazamiento()
         });
       });
 
       nextButton.addEventListener("click", () => {
         track.scrollBy({
           left: getScrollDistance(),
-          behavior: "smooth"
+          behavior: rcDesplazamiento()
         });
       });
 
@@ -149,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
         button.addEventListener("click", () => {
           track.scrollTo({
             left: card.offsetLeft - track.offsetLeft,
-            behavior: "smooth"
+            behavior: rcDesplazamiento()
           });
         });
         dots.appendChild(button);
@@ -265,7 +272,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const grid = document.querySelector(".catalog-grid");
         if (grid) {
           const top = grid.getBoundingClientRect().top + window.scrollY - 140;
-          window.scrollTo({ top: top, behavior: "smooth" });
+          window.scrollTo({ top: top, behavior: rcDesplazamiento() });
         }
       }
 

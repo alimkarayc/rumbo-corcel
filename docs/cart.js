@@ -1,5 +1,126 @@
 "use strict";
 
+/* =========================================================
+   CAPAS (carrito, checkout): una sola forma de abrirlas.
+   Bloquea el desplazamiento del fondo, lleva el foco adentro,
+   lo mantiene adentro con Tab y lo devuelve al cerrar.
+   Escape lo maneja cada capa, pero solo la de más arriba.
+   ========================================================= */
+window.rcCapa = window.rcCapa || (() => {
+  const pila = [];
+  const ENFOCABLES =
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), ' +
+    'select:not([disabled]), textarea:not([disabled]), summary, iframe, ' +
+    '[tabindex]:not([tabindex="-1"])';
+
+  const visibles = (capa) =>
+    [...capa.querySelectorAll(ENFOCABLES)].filter(
+      (el) =>
+        !el.closest("[hidden], [inert]") &&
+        (el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0)
+    );
+
+  document.addEventListener("keydown", (event) => {
+    const arriba = pila[pila.length - 1];
+    if (event.key !== "Tab" || !arriba) {
+      return;
+    }
+    const lista = visibles(arriba.capa);
+    if (!lista.length) {
+      event.preventDefault();
+      arriba.capa.focus({ preventScroll: true });
+      return;
+    }
+    const primero = lista[0];
+    const ultimo = lista[lista.length - 1];
+    const activo = document.activeElement;
+    const fuera = !arriba.capa.contains(activo);
+    if (event.shiftKey && (activo === primero || activo === arriba.capa || fuera)) {
+      event.preventDefault();
+      ultimo.focus();
+    } else if (!event.shiftKey && (activo === ultimo || fuera)) {
+      event.preventDefault();
+      primero.focus();
+    }
+  }, true);
+
+  return {
+    abrir(capa) {
+      if (!capa || pila.some((c) => c.capa === capa)) {
+        return;
+      }
+      const activo = document.activeElement;
+      pila.push({
+        capa,
+        volverA: activo && activo !== document.body ? activo : null
+      });
+      document.documentElement.classList.add("rc-capa-abierta");
+      if (!capa.hasAttribute("tabindex")) {
+        capa.setAttribute("tabindex", "-1");
+      }
+      /* Al panel mismo, no a un campo: así no se abre el teclado del celular. */
+      /* Reintenta unos cuadros: algunos paneles se hacen visibles con transición. */
+      let intentos = 0;
+      const enfocar = () => {
+        if (!pila.length || pila[pila.length - 1].capa !== capa) {
+          return;
+        }
+        if (!capa.contains(document.activeElement)) {
+          capa.focus({ preventScroll: true });
+        }
+        if (!capa.contains(document.activeElement) && intentos++ < 20) {
+          window.requestAnimationFrame(enfocar);
+        }
+      };
+      window.requestAnimationFrame(enfocar);
+    },
+    cerrar(capa) {
+      const i = pila.findIndex((c) => c.capa === capa);
+      if (i === -1) {
+        return;
+      }
+      const [{ volverA }] = pila.splice(i, 1);
+      if (!pila.length) {
+        document.documentElement.classList.remove("rc-capa-abierta");
+      }
+      if (volverA && volverA.isConnected && volverA.offsetParent !== null) {
+        volverA.focus({ preventScroll: true });
+      } else if (pila.length) {
+        pila[pila.length - 1].capa.focus({ preventScroll: true });
+      }
+    },
+    arriba() {
+      return pila.length ? pila[pila.length - 1].capa : null;
+    }
+  };
+})();
+
+/* "✓ Agregado" por 1 segundo en el botón que se tocó. Aguanta toques
+   seguidos: el texto original se guarda una sola vez. */
+window.rcMarcarAgregado = window.rcMarcarAgregado || function (boton) {
+  if (!boton) {
+    return;
+  }
+  if (!boton.classList.contains("rc-agregado")) {
+    boton.dataset.rcTextoOriginal = boton.innerHTML;
+    boton.style.minWidth = boton.getBoundingClientRect().width + "px";
+    boton.innerHTML = "✓ Agregado";
+  }
+  boton.classList.remove("rc-agregado-pulso");
+  void boton.offsetWidth;
+  boton.classList.add("rc-agregado", "rc-agregado-pulso");
+  window.clearTimeout(boton._rcAgregadoTimer);
+  boton._rcAgregadoTimer = window.setTimeout(() => {
+    /* Si el stock cambió el botón mientras tanto, se deja lo nuevo. */
+    if (boton.innerHTML === "✓ Agregado" && boton.dataset.rcTextoOriginal) {
+      boton.innerHTML = boton.dataset.rcTextoOriginal;
+    }
+    delete boton.dataset.rcTextoOriginal;
+    boton.style.minWidth = "";
+    boton.classList.remove("rc-agregado", "rc-agregado-pulso");
+  }, 1000);
+};
+
 document.addEventListener(
   "DOMContentLoaded",
   () => {
@@ -103,7 +224,12 @@ document.addEventListener(
           return;
         }
 
-        addProductFromCard(card);
+        if (addProductFromCard(card)) {
+          window.rcMarcarAgregado(button);
+          window.dispatchEvent(
+            new CustomEvent("rumbo:agregado", { detail: { boton: button } })
+          );
+        }
       }
     );
 
@@ -155,6 +281,8 @@ document.addEventListener(
           data-clarity-mask="true"
           data-cart-drawer
           aria-hidden="true"
+          role="dialog"
+          aria-modal="true"
           aria-label="Carrito de compras">
 
           <header class="cart-header">
@@ -301,7 +429,14 @@ document.addEventListener(
       document.addEventListener(
         "keydown",
         (event) => {
-          if (event.key === "Escape") {
+          /* Solo si el carrito es la capa de arriba: con el checkout
+             abierto encima, Escape cierra el checkout y nada más. */
+          if (
+            event.key === "Escape" &&
+            document.body.classList.contains("cart-is-open") &&
+            window.rcCapa.arriba() ===
+              document.querySelector("[data-cart-drawer]")
+          ) {
             closeCart();
           }
         }
@@ -554,13 +689,22 @@ cart.push(newItem);
         `${name} agregado al carrito.`
       );
 
-      /* La foto vuela al ícono del carrito y después se abre
-         (mejoras.js). Si no está, se abre de inmediato. */
+      /* La foto vuela al ícono del carrito (mejoras.js) y el carrito
+         se abre al segundo, para que alcance a verse "✓ Agregado". */
+      const inicio = Date.now();
+      const abrirAlSegundo = () => {
+        window.setTimeout(
+          openCart,
+          Math.max(0, 1000 - (Date.now() - inicio))
+        );
+      };
       if (typeof window.rcVolarAlCarrito === "function") {
-        window.rcVolarAlCarrito(card, openCart);
+        window.rcVolarAlCarrito(card, abrirAlSegundo);
       } else {
-        openCart();
+        abrirAlSegundo();
       }
+
+      return true;
     }
 
 
@@ -1589,6 +1733,10 @@ personalizaciones:
         "cart-is-open"
       );
 
+      window.rcCapa.abrir(
+        document.querySelector("[data-cart-drawer]")
+      );
+
       document
         .querySelector(
           "[data-cart-drawer]"
@@ -1612,6 +1760,10 @@ personalizaciones:
     function closeCart() {
       document.body.classList.remove(
         "cart-is-open"
+      );
+
+      window.rcCapa.cerrar(
+        document.querySelector("[data-cart-drawer]")
       );
 
       document
