@@ -822,6 +822,19 @@
       }
       if (event.key === "Escape") {
         cerrar();
+      } else if (event.key === "Tab") {
+        /* El foco da vueltas dentro de la foto ampliada */
+        const botones = [...caja.querySelectorAll("button")].filter(
+          (b) => !b.hidden && !b.disabled && b.offsetParent !== null
+        );
+        if (botones.length) {
+          const i = botones.indexOf(document.activeElement);
+          const siguienteFoco = event.shiftKey
+            ? botones[(i <= 0 ? botones.length : i) - 1]
+            : botones[(i + 1) % botones.length];
+          event.preventDefault();
+          siguienteFoco.focus();
+        }
       } else if (event.key === "ArrowRight") {
         mostrar(estado.indice + 1);
       } else if (event.key === "ArrowLeft") {
@@ -940,6 +953,13 @@
         return;
       }
       cta.click();
+      /* El texto "✓ Agregado" llega solo (pintar copia el del botón de la
+         ficha); el pulso se da también acá, que es donde se tocó. */
+      if (cta.classList.contains("rc-agregado-pulso")) {
+        boton.classList.remove("rc-agregado-pulso");
+        void boton.offsetWidth;
+        boton.classList.add("rc-agregado-pulso");
+      }
     });
 
     alCambiar(card, pintar);

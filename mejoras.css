@@ -624,3 +624,168 @@ body:has(.rc-permiso) .rc-barra-compra {
   border-radius: 0.35rem;
   font-size: 0.8rem;
 }
+
+
+/* =========================================================
+   Uso en el celular (27-dic-2026)
+   Botones de 44 px, capas que bloquean el fondo, "✓ Agregado"
+   y animaciones cortas. Los dibujos no cambian de tamaño:
+   se agranda el área que se puede tocar con un ::after invisible.
+   ========================================================= */
+
+/* --- 1. Área táctil mínima de 44 x 44 px --- */
+
+.cart-close,
+.cart-remove,
+.cart-quantity button,
+.checkout-close,
+.navbar-toggler,
+.aa-DetachedSearchButton {
+  position: relative;
+}
+
+.catalog-gallery-button::after,
+.rc-lupa::after,
+.cart-close::after,
+.cart-remove::after,
+.cart-quantity button::after,
+.checkout-close::after,
+.navbar-toggler::after,
+.aa-DetachedSearchButton::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.aa-DetachedSearchButton::after,
+.navbar-toggler::after {
+  border-radius: 0;
+}
+
+/* La caja de cantidad recortaba lo que sobresale: sin esto el área
+   de − y + no pasaba de 31 px. */
+.cart-quantity {
+  overflow: visible;
+}
+
+/* Puntos del carrusel de la portada: mismo punto, botón de 44 px */
+body #productos .carousel-puntos {
+  gap: 0;
+}
+
+body #productos .carousel-puntos button,
+body #productos .carousel-puntos button[aria-current="true"] {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+}
+
+/* Botones de texto y casillas: alto mínimo de 44 px */
+.cart-clear,
+.checkout-ayuda-wsp a,
+.checkout-field .checkout-sin-numero,
+.checkout-optin {
+  min-height: 44px;
+}
+
+.checkout-ayuda-wsp a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.art-faq summary,
+.checkout-resumen-detalle summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.product-ask {
+  padding-block: 0.9rem;
+  margin-block: -0.35rem -0.9rem;
+}
+
+.nav-footer .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.cart-nav-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+
+/* --- 2. "✓ Agregado" en el botón que se tocó (cart.js) --- */
+
+.rc-agregado {
+  white-space: nowrap;
+}
+
+.rc-agregado-pulso {
+  animation: rc-agregado-pulso 280ms ease-out;
+}
+
+@keyframes rc-agregado-pulso {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+
+/* --- 4. Capas: el fondo no se desplaza mientras están abiertas --- */
+
+html.rc-capa-abierta {
+  overflow: hidden;
+}
+
+.cart-content,
+.checkout-panel {
+  overscroll-behavior: contain;
+}
+
+[data-cart-drawer]:focus,
+[data-checkout-panel]:focus {
+  outline: none;
+}
+
+
+/* --- 5. Lo que se usa mucho responde en menos de 150 ms --- */
+
+.catalog-filter,
+.carousel-arrow,
+body #productos .carousel-arrow,
+body #productos .carousel-puntos button::before {
+  transition-duration: 120ms;
+}
+
+.rc-favorito svg path {
+  transition-duration: 120ms;
+}
+
+/* Corazón: cambio corto de escala y opacidad del ícono (antes, latido de 0,45 s) */
+.rc-favorito.is-latido {
+  animation: none;
+}
+
+.rc-favorito.is-latido svg {
+  animation: rc-favorito-cambio 140ms ease-out;
+}
+
+@keyframes rc-favorito-cambio {
+  from { transform: scale(0.8); opacity: 0.55; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-agregado-pulso,
+  .rc-favorito.is-latido svg {
+    animation: none;
+  }
+}
